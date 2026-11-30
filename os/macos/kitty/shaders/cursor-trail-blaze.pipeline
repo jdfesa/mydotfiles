@@ -1,0 +1,8 @@
+# Magenta fill and violet accent in linear RGB.
+startgroup
+    animation_start cursor-trail-move
+    animation_stop cursor-trail-stop
+    var float4 TRAIL_COLOR = float4(0.9473, 0.0742, 1.0000, 1.0)
+    var float4 TRAIL_COLOR_ACCENT = float4(0.3140, 0.1946, 0.9647, 1.0)
+    shaders cursor-trail-blaze
+endgroup

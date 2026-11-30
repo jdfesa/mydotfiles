@@ -49,6 +49,14 @@ los ADR.
 
 ## Desktop Trial
 
+- [ ] **Aceptar visualmente la apariencia de Kitty en macOS.**
+  - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
+    capa macOS, sin modificar Linux, tmux ni los atajos existentes.
+  - Evidencia técnica: `scripts/test-linux-terminal KittyTests` analiza las
+    opciones por plataforma; el shader requiere Kitty ≥ 0.49.
+  - Cierre: comprobar la estela, la transparencia y las pestañas en una instancia
+    nueva, sin cerrar sesiones activas, y aceptar el resultado antes de integrar.
+
 - [ ] **Validar la distribución numérica de AeroSpace en uso real.**
   - Alcance: cinco workspaces `1`–`5`, atajos Hyper/Meh, las reglas existentes
     por aplicación y los ítems de Sketchybar. La distribución es experimental y
