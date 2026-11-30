@@ -220,9 +220,29 @@ for platform in ("linux", "macos"):
         require(mapping is None or (not mapping.is_sequence and not mapping.definition),
                 platform + " intercepted " + shortcut)
     options.append(o)
-for key in ("font_family", "font_size", "foreground", "background",
-            "background_opacity", "tab_bar_style", "window_padding_width"):
+for key in ("font_family", "font_size", "tab_bar_style", "window_padding_width"):
     require(getattr(options[0], key) == getattr(options[1], key), key)
+linux, macos = options
+require(int(linux.foreground) == 0xd8ffd8, "Linux foreground changed")
+require(int(linux.background) == 0x000000, "Linux background changed")
+require(linux.background_opacity == 0.85, "Linux opacity changed")
+require(linux.background_blur == 5, "Linux blur changed")
+require(int(macos.foreground) == 0xffffff, "macOS foreground")
+require(int(macos.background) == 0x0a0a0a, "macOS background")
+require(int(macos.cursor) == 0xf94dff, "macOS cursor")
+require(int(macos.active_tab_background) == 0x10492d, "macOS active tab")
+require(macos.background_opacity == 0.75, "macOS opacity")
+require(macos.dynamic_background_opacity, "macOS dynamic opacity")
+require(macos.background_blur == 0, "macOS blur")
+pipeline = f"{os.environ['HOME']}/mydotfiles/os/macos/kitty/shaders/cursor-trail-blaze.pipeline"
+require(tuple(os.path.expandvars(p) for p in macos.custom_shaders) == (pipeline,),
+        "macOS shader pipeline")
+require(not linux.custom_shaders, "macOS shader leaked into Linux")
+require(os.path.isfile(pipeline), "missing shader pipeline")
+for o in options:
+    require(o.cursor_trail == 1, "native cursor trail")
+    require(o.cursor_trail_decay == (0.01, 0.5), "cursor trail decay")
+    require(o.cursor_trail_start_threshold in (0, (0, 0)), "cursor trail threshold")
 for shortcut in ("ctrl+h", "ctrl+j", "ctrl+k", "ctrl+l"):
     mapping = effective_mapping(options[0], shortcut)
     require(mapping is not None and "nvim|tmux" in mapping.definition, shortcut)
