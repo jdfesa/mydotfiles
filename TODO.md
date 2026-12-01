@@ -49,13 +49,16 @@ los ADR.
 
 ## Desktop Trial
 
-- [ ] **Aceptar visualmente la apariencia de Kitty en macOS.**
+- [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
     capa macOS, sin modificar Linux, tmux ni los atajos existentes.
-  - Evidencia técnica: `scripts/test-linux-terminal KittyTests` analiza las
-    opciones por plataforma; el shader requiere Kitty ≥ 0.49.
-  - Cierre: comprobar la estela, la transparencia y las pestañas en una instancia
-    nueva, sin cerrar sesiones activas, y aceptar el resultado antes de integrar.
+  - Evidencia técnica: [pruebas de terminal](scripts/test-linux-terminal) analizan
+    ambos entrypoints; el shader requiere Kitty ≥ 0.49.
+  - Resultado: estela Blaze, transparencia y pestañas verificadas en macOS con
+    Kitty 0.51.1 en una instancia nueva, sin cerrar sesiones activas. Se conservan
+    los títulos y atajos; Linux no cambia. Reproducción:
+    [Verification](os/macos/kitty/README.md#verification).
+  - La integración se comprueba por separado en el [PR #24](https://github.com/jdfesa/mydotfiles/pull/24).
 
 - [ ] **Validar la distribución numérica de AeroSpace en uso real.**
   - Alcance: cinco workspaces `1`–`5`, atajos Hyper/Meh, las reglas existentes
