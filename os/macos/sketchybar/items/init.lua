@@ -21,6 +21,9 @@ end
 if is_enabled("front_app") then
   safe_require("items.front_app.front_app")
 end
+if is_enabled("log_warning") then
+  safe_require("items.log_warning.log_warning")
+end
 if is_enabled("calendar") then
   safe_require("items.calendar.calendar")
 end
