@@ -1,6 +1,9 @@
 import fcntl
+import os
 from pathlib import Path
 import runpy
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -40,6 +43,31 @@ class LogWarningTests(unittest.TestCase):
                 self.assertFalse(check(state, self.root, today))
                 self.resize(name, (self.root / name).stat().st_size + threshold)
                 self.assertTrue(check(state, self.root, today))
+
+    def test_cli_checks_each_log_under_homebrew_prefix(self):
+        prefix = self.root / "test Homebrew"
+        log_dir = prefix / "var/log/sketchybar"
+        log_dir.mkdir(parents=True)
+        env = {**os.environ, "HOMEBREW_PREFIX": str(prefix)}
+
+        for grown in (out, err):
+            with self.subTest(grown=grown):
+                state = self.root / "Application Support" / f"{grown}.state"
+                command = [sys.executable, str(WIDGET / "check-logs.py"), str(state)]
+                for name in (out, err):
+                    (log_dir / name).write_bytes(b"sample")
+                baseline = subprocess.run(command, env=env, check=True, capture_output=True, text=True)
+                self.assertEqual(baseline.stdout.strip(), "off")
+
+                with (log_dir / grown).open("ab") as log:
+                    log.truncate(len(b"sample") + threshold)
+                detected = subprocess.run(command, env=env, check=True, capture_output=True, text=True)
+                self.assertEqual(detected.stdout.strip(), "on")
+                sizes = {name: (log_dir / name).stat().st_size for name in (out, err)}
+                expected = {name: len(b"sample") + (threshold if name == grown else 0) for name in (out, err)}
+                self.assertEqual(sizes, expected)
+                sampled = MODULE["read_state"](state)[3]
+                self.assertEqual({name: sample[2] for name, sample in sampled.items()}, expected)
 
     def test_small_growth_is_not_a_warning(self):
         self.resize(out, 0)

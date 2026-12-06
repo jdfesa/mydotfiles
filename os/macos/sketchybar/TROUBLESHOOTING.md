@@ -285,6 +285,10 @@ lua os/macos/sketchybar/tests/test-log-warning.lua
 python3 os/macos/sketchybar/tests/test-log-warning.py
 ```
 
+La prueba de Python también ejecuta el checker como un proceso independiente,
+con un prefijo de Homebrew temporal. Aumenta cada log de prueba por separado
+y verifica que ambos disparen el aviso sin modificar los archivos.
+
 ### Known Log Messages
 
 Si el log contiene muchas líneas como esta:
