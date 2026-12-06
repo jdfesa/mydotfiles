@@ -44,6 +44,9 @@ jobs:
       - name: Test asynchronous Sketchybar workspace initialization
         run: lua5.4 os/macos/sketchybar/tests/test-aerospace.lua
 
+      - name: Test Sketchybar front-app icon selection
+        run: lua5.4 os/macos/sketchybar/tests/test-front-app.lua
+
       - name: Validate repository metadata and profile graph
         run: |
           scripts/test-profile-resolve

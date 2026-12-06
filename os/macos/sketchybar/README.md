@@ -93,7 +93,8 @@ Esta configuración carga un solo entorno Lua, lo que reduce drásticamente el u
   - **`spaces/window_managers/macos_native.lua`**: Módulo para Spaces nativos de macOS (no activo).
   - **`weather/`**: Script híbrido para el clima (`weather.lua` + `weather.sh`).
   - **`monitor/`**: Scripts de sistema (CPU, RAM, Wifi).
-  - **`front_app/`**: Muestra la app activa con su icono real.
+  - **`front_app/`**: Muestra la app activa con un ícono local o nativo y usa
+    un glifo si no hay imagen disponible.
 - **`helpers/`**: Funciones de utilidad y tablas de iconos.
 
 ---
