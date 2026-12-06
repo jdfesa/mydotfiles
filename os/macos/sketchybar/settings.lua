@@ -42,6 +42,7 @@ MODULES = {
   menus = { enable = true },
   spaces = { enable = true },
   front_app = { enable = true },
+  log_warning = { enable = true },
   calendar = { enable = true },
   battery = { enable = false, style = "icon" },
   wifi = { enable = true },

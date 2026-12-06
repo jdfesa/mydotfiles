@@ -258,6 +258,35 @@ tail -n 80 /usr/local/var/log/sketchybar/sketchybar.out.log
 df -h /usr/local/var/log/sketchybar
 ```
 
+### Log Growth Warning
+
+**Log Warning** aparece en rojo cuando `sketchybar.out.log` o
+`sketchybar.err.log` crece al menos 2 MiB respecto de su propia lectura
+anterior. La primera lectura deja una línea base; un archivo grande pero
+estable no enciende el aviso. Si el archivo cambia de inodo o reduce su
+tamaño, se toma una nueva línea base para ese archivo.
+
+El ítem comprueba los tamaños al iniciar la barra y luego cada 12 horas
+mientras siga activa. El estado se guarda en
+`~/Library/Application Support/sketchybar-log-warning.state` y limita las
+comprobaciones a dos por día local, incluso si se inicia la barra varias
+veces. El módulo usa el temporizador de SketchyBar y su script termina al
+finalizar la lectura de metadatos. No requiere otro servicio de fondo ni lee,
+borra o rota los logs. El checker usa el Python 3 de las herramientas de
+línea de comandos de macOS.
+
+El aviso se oculta en la siguiente comprobación sin crecimiento. Puedes
+desactivar el ítem con `MODULES.log_warning.enable = false` en
+[`settings.lua`](settings.lua). Para probar el indicador y el checker sin
+reiniciar la barra ni leer los logs reales:
+
+```bash
+lua os/macos/sketchybar/tests/test-log-warning.lua
+python3 os/macos/sketchybar/tests/test-log-warning.py
+```
+
+### Known Log Messages
+
 Si el log contiene muchas líneas como esta:
 
 ```text

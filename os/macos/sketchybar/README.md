@@ -95,6 +95,7 @@ Esta configuración carga un solo entorno Lua, lo que reduce drásticamente el u
   - **`monitor/`**: Scripts de sistema (CPU, RAM, Wifi).
   - **`front_app/`**: Muestra la app activa con un ícono local o nativo y usa
     un glifo si no hay imagen disponible.
+  - **`log_warning/`**: Muestra un aviso rojo si crecen los logs de la barra.
 - **`helpers/`**: Funciones de utilidad y tablas de iconos.
 
 ---

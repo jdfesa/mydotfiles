@@ -47,6 +47,11 @@ jobs:
       - name: Test Sketchybar front-app icon selection
         run: lua5.4 os/macos/sketchybar/tests/test-front-app.lua
 
+      - name: Test the local Sketchybar log warning
+        run: |
+          lua5.4 os/macos/sketchybar/tests/test-log-warning.lua
+          python3 os/macos/sketchybar/tests/test-log-warning.py
+
       - name: Validate repository metadata and profile graph
         run: |
           scripts/test-profile-resolve
