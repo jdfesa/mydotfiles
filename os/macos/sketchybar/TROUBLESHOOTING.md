@@ -268,6 +268,38 @@ el ruido viene del módulo de Brew intentando borrar ítems `brew.package.*` aun
 
 También se detectó ruido desde el módulo de música cuando `media-control get` devolvía `null`, generando errores repetidos sobre `music.anchor` y artwork ausente.
 
+### Missing Front-App Icons
+
+Si aparecen avisos `Image: Invalid application name` al cambiar de app,
+revisa [`front_app.lua`](items/front_app/front_app.lua). Este módulo usa PNG
+locales para `scrcpy` y `qemu-system-x86_64`: SketchyBar necesita la ruta de la
+imagen, no busca archivos por nombre cuando recibe `app.<nombre>`.
+
+Para las otras apps, el módulo consulta Launch Services de forma asíncrona y
+solo solicita un ícono nativo si obtiene un identificador de bundle resoluble.
+Si falta la imagen local o no hay bundle, muestra un glifo sin enviar una
+ruta inválida. Las consultas se recuerdan mientras se ejecuta la configuración.
+
+Los PNG están en [`items/front_app/icons/`](items/front_app/icons/), con sus
+fuentes SVG. Para regenerar un PNG transparente de 64 × 64 px desde esa carpeta,
+usa `rsvg-convert` (solo se necesita para editar los recursos):
+
+```bash
+rsvg-convert --width 64 --height 64 --output scrcpy.png scrcpy.svg
+```
+
+La prueba de regresión no requiere recargar la barra:
+
+```bash
+lua os/macos/sketchybar/tests/test-front-app.lua
+```
+
+Después de aplicar el cambio de forma controlada, abre un seguimiento con
+`tail -n 0 -F /usr/local/var/log/sketchybar/sketchybar.out.log` y alterna entre
+`scrcpy`, QEMU y una app como Finder. Los íconos deben cambiar sin nuevos
+avisos de ese tipo. Esto no borra el log existente ni lo rota, y no corrige
+avisos de ítems duplicados.
+
 ### Causas observadas
 
 1. El módulo `brew` ejecutaba `brew update && brew outdated` y dejaba que parte del output terminara en el log de Sketchybar.
