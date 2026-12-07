@@ -79,7 +79,15 @@ automáticamente las ventanas que ya estaban abiertas al recargar.
 
 `scrcpy` también abre en `3` para las pruebas con un teléfono conectado por USB.
 Su ejecutable no tiene bundle ID, así que la regla compara el nombre exacto de la
-aplicación. Tras recargar, ábrelo desde otro workspace y comprueba que aparece en
+aplicación. Tras recargar AeroSpace, ejecuta desde otro workspace:
+
+```bash
+scrcpy -d --turn-screen-off -K
+```
+
+`-d` selecciona el único dispositivo USB aunque ADB también detecte un emulador.
+`--turn-screen-off` apaga la pantalla del teléfono sin cortar la duplicación y
+`-K` usa el teclado en modo UHID. Comprueba que `scrcpy` aparece en
 `aerospace list-windows --workspace 3 --format '%{app-name}'`.
 
 ### 4: Finder and Utilities
