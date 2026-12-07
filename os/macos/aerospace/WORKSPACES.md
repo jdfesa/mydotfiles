@@ -17,7 +17,7 @@ la barra en una sesión real; véase [Repository Tasks](../../../TODO.md#desktop
 |---|---|---|
 | `1` | Navegadores y referencias web | Chrome, Safari, Firefox Developer Edition, qutebrowser, Brave, Zen |
 | `2` | Trabajo y terminales | Codex, VS Code, Ghostty, Kitty, Terminal, Kiro, Antigravity |
-| `3` | Notas y documentos | Obsidian, Notes, Typora, TeXShop, PDFelement |
+| `3` | Notas y documentos | Obsidian, Notes, Typora, TeXShop, PDFelement, scrcpy |
 | `4` | Finder y utilidades | Finder, Activity Monitor, Windows App, Vial, CrossOver |
 | `5` | Calendario, comunicación y multimedia | Calendar, Telegram, Discord, YouTube Music, VLC |
 
@@ -40,9 +40,8 @@ las combinaciones reales con Hyper y Meh, no solo el parseo del TOML.
 ## Automatic Routing
 
 Las reglas viven en [aerospace.toml](aerospace.toml) bajo
-`[[on-window-detected]]`. Se conservan todos los bundle IDs existentes; solo
-cambia el destino. Estas reglas no constituyen un renombrado de workspaces ni
-una migración automática de todas las ventanas ya abiertas.
+`[[on-window-detected]]`. Se aplican al detectar ventanas nuevas; no trasladan
+automáticamente las ventanas que ya estaban abiertas al recargar.
 
 ### 1: Browsers
 
@@ -77,6 +76,11 @@ una migración automática de todas las ventanas ya abiertas.
 | `com.apple.Notes` | Notes |
 | `TeXShop` | TeXShop |
 | `com.wondershare.PDFelement` | PDFelement |
+
+`scrcpy` también abre en `3` para las pruebas con un teléfono conectado por USB.
+Su ejecutable no tiene bundle ID, así que la regla compara el nombre exacto de la
+aplicación. Tras recargar, ábrelo desde otro workspace y comprueba que aparece en
+`aerospace list-windows --workspace 3 --format '%{app-name}'`.
 
 ### 4: Finder and Utilities
 
@@ -144,7 +148,7 @@ sin imponer la lista numérica antes de la recarga.
 
 ## Adding an Application
 
-1. Buscar el bundle ID:
+1. Buscar el bundle ID o, si aparece `NULL-APP-BUNDLE-ID`, el nombre exacto:
 
 ```bash
 aerospace list-apps --format '%{app-bundle-id} | %{app-name}'
