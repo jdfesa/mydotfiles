@@ -65,12 +65,12 @@ class WorkspaceConfigTests(unittest.TestCase):
         self.assertEqual(sorted(destinations), sorted(WORKSPACES * 2))
 
     def test_all_application_rules_keep_the_agreed_destinations(self):
-        expected = {app: f"move-node-to-workspace {workspace}"
-                    for workspace, apps in ROUTES.items() for app in apps}
-        rules = self.config["on-window-detected"]
-        self.assertEqual(len(rules), len(expected))
-        self.assertEqual({rule["if"]["app-id"]: rule["run"] for rule in rules},
-                         expected)
+        expected = [
+            {"if": {"app-id": app}, "run": f"move-node-to-workspace {workspace}"}
+            for workspace, apps in ROUTES.items() for app in apps
+        ]
+        expected.append({"if": "test %{app-name} = scrcpy", "run": "move-node-to-workspace 3"})
+        self.assertCountEqual(self.config["on-window-detected"], expected)
 
     def test_window_navigation_and_modes_remain_available(self):
         main = self.config["mode"]["main"]["binding"]
