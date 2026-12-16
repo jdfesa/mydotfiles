@@ -56,6 +56,7 @@ unzip
 # Graphical foundation used by both X11 and Wayland
 kitty
 ghostty
+ttf-jetbrains-mono-nerd
 gnome-keyring
 libsecret
 seahorse

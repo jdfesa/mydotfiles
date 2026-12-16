@@ -1,12 +1,40 @@
 # VS Code
 
-Configuracion activa de VS Code, enlazada desde:
+## macOS
+
+El perfil `macos-main` enlaza la configuración general de VS Code:
 
 ```bash
 ~/Library/Application Support/Code/User/settings.json -> ~/mydotfiles/shared/vscode/settings.json
 ```
 
 La version actual adopta solo la parte segura de la estetica del repo `dotfiles-main`: color theme Catppuccin Mocha, pero iconos nativos de VS Code y sin CSS externo activo.
+
+La lista de fuentes del terminal ya incluye `JetBrainsMono Nerd Font Mono`.
+La fuente se instala con el cask `font-jetbrains-mono-nerd` del
+[Brewfile esencial](../../os/macos/packages/homebrew/10-essential/Brewfile).
+
+## Arch Linux
+
+El perfil opcional `arch-vscode` enlaza la [configuración mínima de Linux](../../os/linux/vscode/settings.json)
+a `~/.config/Code/User/settings.json`. Solo fija la fuente del terminal
+integrado para que se vean los símbolos del prompt; no aplica los ajustes de macOS.
+La fuente se instala con `ttf-jetbrains-mono-nerd`, incluido en el
+[manifiesto base de Arch](../../os/linux/packages/lists/10-workstation-base.txt).
+
+Desde la raíz del clon, con VS Code y la fuente instalados:
+
+```sh
+scripts/link --dry-run arch-vscode
+scripts/link arch-vscode
+scripts/doctor arch-vscode
+fc-match -f '%{family}\n' 'JetBrainsMono Nerd Font Mono'
+```
+
+Si ya existe un `settings.json` local, el instalador no lo reemplaza. En ese
+caso, ajusta `terminal.integrated.fontFamily` en los **ajustes de usuario (JSON)**
+a `JetBrainsMono Nerd Font Mono` sin borrar otras preferencias. Comprueba que
+`fc-match` devuelva esa familia y que los símbolos se vean en un terminal integrado nuevo.
 
 ## Archivos
 
