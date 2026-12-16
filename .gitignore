@@ -6,3 +6,7 @@ hardware/silakka54/__pycache__/
 hardware/silakka54/.render.*/
 tmp/
 shared/zsh/local.zsh
+/shared/zsh/local.zsh.bak*
+
+# Legacy local copy; the maintained guide lives in shared/tmux/.
+/tmux/tmux-cheatsheet.md
