@@ -38,6 +38,7 @@ configuracion. Los perfiles superiores expresan roles completos:
 |---|---|
 | `macos-main` | Contrato activo del Hackintosh de produccion |
 | `arch-workstation` | Base Arch de usuario, sin elegir X11 o Wayland |
+| `arch-vscode` | Ajuste opcional de fuente para el terminal de [VS Code](../shared/vscode/README.md#arch-linux) |
 | `arch-dwm` | Base Arch más DWM y utilidades X11 |
 | `arch-hyprland` | Base Arch más Hyprland y utilidades Wayland |
 | `arch-hyprland-quattro-lab` | Hyprland estable más una sesion Lua Quattro canary aislada |
