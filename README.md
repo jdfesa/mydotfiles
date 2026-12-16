@@ -2,6 +2,10 @@
 
 [![Lint](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml)
 [![Perfiles de instalación](https://img.shields.io/badge/Install-profiles-blue)](profiles/README.md)
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6)
+![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=archlinux&logoColor=white)
+![Debian](https://img.shields.io/badge/Debian-A81D33?logo=debian&logoColor=white)
 
 Repositorio central de configuraciones reproducibles para macOS, GNU/Linux y
 Windows. Los archivos versionados son la fuente de verdad y se despliegan en las
