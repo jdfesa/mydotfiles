@@ -7,6 +7,12 @@
 - Como excepción, los documentos convencionales de la raíz llevan el nombre base en mayúsculas y la extensión habitual en minúsculas: `AGENTS.md`, `README.md`, `TODO.md`, `CHANGELOG.md`, etc. Respeta también los nombres exactos que exijan las herramientas.
 - Mantén el repositorio como referencia técnica, no como bitácora de conversaciones. Documenta qué hace el cambio, por qué se tomó la decisión y cómo reproducir o verificar el resultado. No incluyas transcripciones, anécdotas personales ni referencias a conversaciones privadas en la documentación, los commits o los PR.
 
+## Platform Check
+
+- Al iniciar **cualquier trabajo**, identifica la máquina, el sistema operativo, su versión y la arquitectura (`uname -snrm`). En Linux comprueba `ID` y, si existe, `VERSION_ID` en `/etc/os-release` para distinguir Arch de Debian; en macOS usa `sw_vers`. No deduzcas la distribución del hostname.
+- Distingue el sistema donde trabajas del sistema de destino. Para trabajo gráfico comprueba `XDG_SESSION_TYPE` y `XDG_CURRENT_DESKTOP` en Linux. Si no hay sesión gráfica identificable (por ejemplo, por SSH), no supongas Wayland, X11 ni un escritorio.
+- Tras sincronizar Git, contrasta el inventario de `hosts/` si existe, los perfiles pertinentes (`scripts/profile-resolve`) y los enlaces locales (`scripts/doctor`). Un perfil disponible no implica que esté aplicado. Para otro sistema usa pruebas aisladas, sin modificar sus configuraciones activas ni presentar los resultados como validación nativa.
+
 ## Cross-Machine Synchronization
 
 - GitHub (`origin`) es la fuente de verdad para los cambios compartidos. `main` es la base común una vez integrados los cambios; una rama de trabajo no actualiza `main` por sí sola.
@@ -44,6 +50,6 @@
 ## Configuration and Deployment
 
 - Distingue entre la fuente del repo, el archivo instalado o enlazado y la configuración que está usando el proceso. Revisa los tres cuando corresponda; un `pull` no recarga una aplicación ni instala enlaces nuevos.
-- Mantén la configuración común en `shared/` y las diferencias de Arch/Linux y macOS en `os/linux/` y `os/macos/`. Respeta los perfiles y las capas existentes. Comprueba las rutas, herramientas y atajos en el sistema afectado antes de aplicar un cambio compartido.
+- Mantén la configuración común en `shared/` y las diferencias de Linux y macOS en `os/linux/` y `os/macos/`. Separa lo exclusivo de [Arch y Debian](os/linux/README.md#linux-layers) de los módulos de sesión y de la infraestructura Wayland/X11. Comprueba las rutas, herramientas y atajos en el sistema afectado antes de aplicar un cambio compartido.
 - En una auditoría, trabaja en solo lectura sobre las configuraciones activas. Para probar cambios de tmux o Kitty, prefiere una instancia aislada; no reinicies ni cierres aplicaciones o sesiones de trabajo como parte de una prueba. Si la configuración activa es un enlace al repo, ten en cuenta que actualizar el clon puede cambiar lo que se cargará en la próxima apertura o recarga.
 - Si esta máquina tiene `$HOME/.codex/RTK.md`, respeta sus instrucciones para los comandos locales.

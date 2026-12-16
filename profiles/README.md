@@ -43,10 +43,19 @@ configuracion. Los perfiles superiores expresan roles completos:
 | `arch-hyprland` | Base Arch más Hyprland y utilidades Wayland |
 | `arch-hyprland-quattro-lab` | Hyprland estable más una sesion Lua Quattro canary aislada |
 | `arch-hyprland-preview` | Subconjunto canary ya aplicado en el laboratorio |
+| `debian-workstation` | Base mínima sin sesión gráfica: configuración de Starship |
+| `debian-kde` | Base Debian para Plasma sobre Wayland, sin ajustes gráficos todavía |
+| `debian-sway` | Base Debian para Sway opcional, sin ajustes gráficos todavía |
 
 `arch-desktop` es un alias de compatibilidad para el antiguo perfil DWM. El
 hostname remoto puede seguir siendo `arch-desktop`, pero la automatizacion nueva
 debe usar nombres funcionales.
+
+Los [perfiles de Debian](../os/linux/debian/README.md) no incluyen perfiles
+de Arch. KDE y Sway comparten el mismo `$HOME`: cada destino debe tener una
+única fuente compatible. El resolver detecta conflictos dentro de un perfil;
+la [prueba de convivencia](../.github/workflows/lint.yml) enlaza ambos sin
+`--repair` en el mismo hogar temporal.
 
 ## Commands
 

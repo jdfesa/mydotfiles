@@ -28,13 +28,15 @@ rutas esperadas por cada aplicacion mediante symlinks.
 | Ver los enlaces de macOS | [`profiles/macos-main.links`](profiles/macos-main.links) |
 | Diagnosticar los symlinks | `scripts/doctor macos-main` |
 | Probar Hyprland en Arch | `scripts/doctor arch-hyprland-preview` |
+| Preparar Debian con Plasma y Sway | [Debian](os/linux/debian/README.md) |
 
 ## Platform Status
 
 | Plataforma | Estado |
 |---|---|
 | macOS | Produccion: enlaces declarados en `macos-main`; no se modifica durante experimentos |
-| Arch Linux | Canary: Hyprland/Wayland activo, XFCE X11 y XRDP de recuperacion |
+| [Arch Linux](os/linux/arch/README.md) | Canary: Hyprland/Wayland activo, XFCE X11 y XRDP de recuperacion |
+| [Debian](os/linux/debian/README.md) | Perfiles iniciales para Plasma sobre Wayland y Sway opcional; falta la validación nativa |
 | Windows | Planificada; sin perfil activo todavia |
 
 ## Conventions
@@ -65,7 +67,13 @@ mydotfiles/
   os/
     macos/                   # AeroSpace, Sketchybar, Hammerspoon, Borders
       packages/homebrew/     # manifiestos de Homebrew
-    linux/                   # DWM, display managers, X11 y paquetes de Linux
+    linux/                   # módulos de Linux
+      arch/                  # diferencias de Arch; paquetes existentes en linux/packages/
+      debian/                # diferencias de Debian
+      x11/                   # infraestructura X11
+      wayland/               # infraestructura Wayland
+      kde/                   # módulo de Plasma
+      sway/                  # módulo opcional de Sway
     windows/                 # configuracion nativa futura
   profiles/                  # roles instalables y capas de composicion
   hosts/                     # inventario y riesgo de maquinas fisicas
@@ -88,6 +96,7 @@ categorias estables.
 | Script portable | `shared/scripts/<name>/` | CPU Watch y futuras utilidades personales |
 | Solo macOS | `os/macos/<tool>/` | AeroSpace, Sketchybar, Hammerspoon |
 | Solo Linux | `os/linux/<tool>/` | DWM, i3, X11, Wayland |
+| Distribución Linux | `os/linux/<distribution>/` | `arch/`, `debian/` |
 | Solo Windows | `os/windows/<tool>/` | PowerShell, Windows Terminal |
 | Rol instalable | `profiles/<role>.links` | `arch-workstation`, `arch-hyprland` |
 | Fragmento de perfil | `profiles/layers/` | terminal compartida, Wayland, DWM/X11 |

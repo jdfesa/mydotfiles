@@ -1,9 +1,13 @@
 # Wayland
 
-Infraestructura de sesion reutilizable por Hyprland, Sway u otros compositores
-Wayland. Los compositores siguen viviendo como herramientas propias bajo
-`os/linux/<compositor>/`; esta carpeta evita duplicar barras, launchers,
-notificaciones y scripts que no dependen de uno solo.
+Infraestructura de sesión Wayland. Los compositores viven en módulos propios
+bajo `os/linux/<compositor>/`. La ubicación de un componente no garantiza
+compatibilidad con todas las sesiones.
+
+La [capa de Hyprland](../../../profiles/layers/linux-hyprland-wayland.links)
+incluye módulos de Waybar para Hyprland, un menú que invoca `hyprlock` y un
+`PATH` de usuario preparado para Arch. Los [perfiles de Debian](../debian/README.md)
+no heredan esa capa.
 
 ## Componentes iniciales
 
@@ -22,7 +26,7 @@ pero los archivos son configuraciones propias y no dependen de comandos
 - Kitty separa sus entrypoints en `os/linux/kitty/` y `os/macos/kitty/`, con
   una base portable en `shared/kitty/common.conf`.
 - Hyprlock e Hypridle viven con Hyprland porque pertenecen a su ecosistema.
-- Los paquetes se declaran en `../packages/lists/30-wayland-desktop.txt`.
+- En Arch, los paquetes se declaran en `../packages/lists/30-wayland-desktop.txt`.
 - No se guardan fondos descargados sin licencia clara; la primera iteracion usa
   un fondo solido y deja el sistema de wallpapers para una etapa posterior.
 
