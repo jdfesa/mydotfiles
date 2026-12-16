@@ -1,0 +1,2 @@
+# KDE Plasma on Wayland. No Plasma settings managed before native validation.
+@include debian-workstation

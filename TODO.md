@@ -49,6 +49,16 @@ los ADR.
 
 ## Desktop Trial
 
+- [ ] **Validar los perfiles en la máquina Debian.**
+  - Alcance: [base y Plasma sobre Wayland](os/linux/debian/README.md) primero;
+    [Sway](os/linux/sway/README.md) solo si se decide instalarlo.
+  - Motivo: las pruebas de enlaces aisladas no confirman versiones, rutas,
+    paquetes ni compatibilidad de los servicios gráficos del equipo.
+  - Cierre: documentar el inventario sin secretos y las dependencias comprobadas,
+    revisar los destinos locales antes de enlazar y verificar el perfil en
+    Plasma. Si se incorpora Sway, comprobar ambas sesiones con el mismo usuario
+    sin reemplazar enlaces ni activar servicios de una en la otra.
+
 - [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
     capa macOS, sin modificar Linux, tmux ni los atajos existentes.

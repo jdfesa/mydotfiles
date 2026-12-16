@@ -83,6 +83,8 @@ Este repositorio cubre actualmente:
 
 - macOS/Hackintosh como produccion;
 - Arch Linux con capas X11 y Wayland como laboratorio;
+- [Debian](../os/linux/debian/README.md) en preparación para Plasma sobre
+  Wayland y Sway opcional, sin asignar todavía un host ni un nivel de riesgo;
 - Windows 11 de forma incremental y secundaria.
 
 NixOS queda fuera del alcance actual. Si se adopta, tendra un repositorio

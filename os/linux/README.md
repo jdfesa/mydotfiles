@@ -5,6 +5,19 @@ Configuraciones y utilidades especificas de GNU/Linux.
 Esta capa es para piezas que pertenecen al setup Linux y que no deberian vivir
 en la raiz compartida del repo.
 
+## Linux Layers
+
+| Responsabilidad | Ubicación |
+|---|---|
+| Distribución | [Arch](arch/README.md) y [Debian](debian/README.md); los [paquetes existentes](packages/README.md) son exclusivos de Arch |
+| Protocolo gráfico | [X11](x11/README.md) y [Wayland](wayland/README.md) |
+| Sesión | [DWM](dwm/README.md), [Hyprland](hyprland/README.md), [KDE Plasma](kde/README.md) y [Sway](sway/README.md) |
+| Selección de componentes | [Perfiles y capas](../../profiles/README.md) |
+
+La distribución no determina la sesión. Compartir Wayland tampoco implica
+que dos sesiones deban usar la misma barra, lanzador o gestor de bloqueo.
+Véase el [ADR 0009](../../docs/adr/0009-separate-linux-distributions-and-sessions.md).
+
 ## Compatibility Disclaimer
 
 Las configuraciones graficas se desarrollan y validan incrementalmente sobre
@@ -42,43 +55,13 @@ y procedimientos claros. Dentro de esa documentacion, los identificadores
 tecnicos, rutas, nombres de archivos y nombres de directorios permanecen en
 ingles.
 
-## Regla principal
+## Placement Rules
 
-Los window managers viven como herramientas propias dentro de `os/linux/`,
-aunque dependan de X11 o Wayland.
-
-Ejemplos:
-
-- `dwm/`: configuracion, fuentes, parches, scripts de build y notas de DWM;
-- `dwmblocks/`: barra de estado compilada, configuracion y scripts de instalacion;
-- `display-managers/`: decision y diagnostico de SDDM, LightDM, GDM y sesiones;
-- `audio/`: diagnostico y recuperacion de ALSA, PipeWire y WirePlumber;
-- `i3/`: configuracion, scripts y notas de i3;
-- `bspwm/`, `openbox/`, `sway/` o similares si se prueban mas adelante.
-- `hyprland/`: configuracion modular del compositor Wayland, mantenida como
-  sesion opcional mientras XFCE siga siendo el entorno de recuperacion.
-
-`x11/` y `wayland/` quedan para infraestructura compartida por varias sesiones,
-no para esconder un window manager importante dentro de una tecnologia base.
-
-Ejemplos de infraestructura:
-
-- `x11/scripts/start-x11vnc.sh`;
-- scripts de `xrandr`, `xrdb`, `Xephyr` o display debugging;
-- utilidades de Wayland compartidas por Sway, Hyprland u otros compositores.
-- Waybar, Mako, Wofi y scripts Wayland reutilizables viven en `wayland/`, no
-  dentro de `hyprland/`.
-
-## Que pertenece a esta capa
-
-- DWM, i3 y otros window managers de Linux;
-- ST, Dmenu y otras herramientas graficas de Linux que pueden reutilizarse
-  entre varios window managers;
-- X11 y Wayland;
-- Pacman, Yay y paquetes del sistema;
-- servicios o scripts que dependan de una sesion grafica Linux.
-
-## Que no pertenece a esta capa
+Los escritorios y compositores tienen módulos propios. `x11/` y `wayland/`
+agrupan herramientas de cada protocolo, no sesiones completas. Por ejemplo,
+el lanzador Wofi está en `wayland/`, pero la decisión de usarlo corresponde al
+perfil de cada sesión. Revisa también las dependencias de cada herramienta:
+un instalador que usa AUR no es portable a Debian.
 
 Las herramientas compartidas, como Neovim, Git, Starship, Tmux, Yazi, Btop,
 Fzf, Ripgrep o Zoxide, deben seguir en sus carpetas principales salvo que
@@ -88,52 +71,33 @@ Tampoco deben guardarse secretos, contrasenas, tokens ni claves privadas en Git.
 Las credenciales locales deben vivir fuera del repo, por ejemplo en `~/.vnc/`,
 `~/.ssh/` o archivos locales ignorados.
 
-## Estructura esperada
+## Linux Tree
 
 ```text
-linux/
-  audio/            # audio Linux compartido por X11 y Wayland
-    README.md
+os/linux/
+  arch/             # diferencias de Arch
+  debian/           # diferencias de Debian
+  packages/         # manifiestos, instaladores y Reflector de Arch
 
-  dwm/              # DWM como herramienta principal
-    README.md
-    src/
-    patches/
-    scripts/
+  display-managers/ # inicio de sesión y selección de escritorio
+  x11/              # herramientas de X11 y acceso remoto
+  wayland/          # Waybar, Mako, Wofi y utilidades de sesión
+  dwm/              # gestor de ventanas X11
+  hyprland/         # compositor Wayland y laboratorio Quattro
+  kde/              # Plasma sobre Wayland, en preparación
+  sway/             # compositor Wayland opcional, en preparación
 
-  st/               # terminal suckless, independiente de DWM
-    README.md
-    src/
-
-  dmenu/            # lanzador suckless, independiente de DWM
-    README.md
-    src/
-
-  dwmblocks/        # barra de estado modular, independiente de DWM
-    README.md
-    src/
-    scripts/
-
-  display-managers/ # login grafico y descubrimiento de sesiones
-    README.md
-
-  i3/               # futuro i3 si se prueba
-    README.md
-    config
-    scripts/
-
-  x11/              # piezas transversales de X11
-    README.md
-    scripts/        # x11vnc, Xephyr, xrandr, xrdb, etc.
-
-  packages/         # pacman, yay, makepkg y paquetes instalables
-    README.md
-    pacman/
-    yay/
-
-  wayland/          # piezas transversales de Wayland si aparecen
-    README.md
-    scripts/
+  audio/            # diagnóstico y recuperación de audio
+  codex/            # integración de la CLI en Linux
+  dmenu/            # lanzador
+  dwmblocks/        # barra de estado
+  helium/           # instalación desde AUR en Arch
+  kitty/            # configuración de entrada para Linux
+  st/               # terminal de suckless
+  system-monitor/   # métricas de Linux para varias sesiones
+  tmux/             # ajustes propios de Linux
+  vscode/           # fuente del terminal integrado
+  xdg/              # selección de terminal
 ```
 
 ## Rutas en la maquina

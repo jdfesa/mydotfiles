@@ -26,12 +26,12 @@ instalaciones pendientes del roadmap.
 | Editores | [Neovim/LazyVim](shared/nvim/README.md) vive en `shared/nvim/` y configura [diagnósticos PHP con Intelephense](shared/nvim/README.md#php-diagnostics), cuya instalación y conexión deben verificarse por máquina; [VS Code](shared/vscode/README.md) mantiene una configuración propia. No se presupone una migración completa entre editores. |
 | Paquetes macOS | Hay [Brewfiles por capas](os/macos/packages/homebrew/README.md). Su existencia está resuelta; el curado y la comprobación de recuperación siguen siendo trabajo independiente. |
 | Despliegue de dotfiles | Los [perfiles y capas](profiles/README.md) se resuelven, enlazan y diagnostican con los [scripts del repositorio](scripts/README.md), sin depender de Stow. |
+| Debian | [Base y perfiles de sesión](os/linux/debian/README.md) para Plasma y Sway opcional. Solo seleccionan Starship; no gestionan aún el escritorio ni paquetes de APT. |
 | Verificación automatizada | [CI](.github/workflows/lint.yml) ejecuta ShellCheck, validadores, reconstrucción de perfiles en hogares aislados y pruebas de terminal Linux. |
 
 ## Current Focus
 
-El foco inmediato es el mantenimiento documental, sin cambios de configuración
-ni despliegues asociados:
+Las prioridades actuales no implican despliegues automáticos:
 
 1. Mantener explícita la sincronización desde GitHub antes de cualquier trabajo
    en cada máquina, según [AGENTS.md](AGENTS.md#cross-machine-synchronization).
@@ -41,6 +41,8 @@ ni despliegues asociados:
    fuente canónica, perfil, dependencias y verificación reproducible.
 4. Alinear la documentación de restauración y los manifiestos sin presentar un
    inventario importado como una recuperación completa ya validada.
+5. Validar primero la base de Debian en Plasma sobre Wayland y evaluar Sway
+   por separado, sin sustituir la sesión existente.
 
 ## Future Capabilities
 

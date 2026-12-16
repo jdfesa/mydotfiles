@@ -74,3 +74,14 @@ jobs:
             HOME="$test_home" scripts/link "$profile"
             HOME="$test_home" scripts/doctor "$profile"
           done
+
+      - name: Check Debian session profiles together in one isolated HOME
+        shell: bash
+        run: |
+          test_home=$(mktemp -d)
+          for profile in debian-workstation debian-kde debian-sway; do
+            test "$(scripts/profile-resolve "$profile")" = 'shared/starship/starship.toml|$HOME/.config/starship.toml'
+            HOME="$test_home" scripts/link "$profile"
+            HOME="$test_home" scripts/doctor "$profile"
+          done
+          test -L "$test_home/.config/starship.toml"

@@ -57,14 +57,18 @@ mydotfiles/
       packages/
         homebrew/
     linux/
+      arch/
+      debian/
       dwm/
       st/
       dmenu/
       dwmblocks/
-      i3/
+      hyprland/
+      kde/
+      sway/
       x11/
       wayland/
-      packages/
+      packages/              # paquetes de Arch, ruta histórica
     windows/
       powershell/
       windows-terminal/
@@ -76,6 +80,9 @@ mydotfiles/
     arch-workstation.links
     arch-dwm.links
     arch-hyprland.links
+    debian-workstation.links
+    debian-kde.links
+    debian-sway.links
 
   hosts/                     # inventario y seleccion por maquina fisica
     main-workstation/
@@ -209,10 +216,15 @@ Los compositores y window managers viven como modulos hermanos, por ejemplo
 `os/linux/dwm/` y `os/linux/hyprland/`. Una herramienta no se mueve entre X11 y
 Wayland solamente porque una sesion concreta la consuma.
 
-La administracion de paquetes actual es Arch-especifica. Cuando se incorpore
-otra distribucion dentro de este repositorio, esa responsabilidad se movera a
-un namespace explicito como `os/linux/arch/`; no se simulara portabilidad con
-scripts llenos de condicionales.
+Las diferencias de distribución viven en [Arch](../os/linux/arch/README.md)
+y [Debian](../os/linux/debian/README.md). La ruta existente `os/linux/packages/`
+sigue siendo exclusiva de Arch para conservar sus consumidores. No se
+selecciona una sesión ni se instala software por detectar una distribución.
+
+Los perfiles `debian-kde` y `debian-sway` incluyen `debian-workstation` por
+separado. Las fuentes de sesión pertenecen a `os/linux/kde/` y `os/linux/sway/`,
+no al árbol de una distribución. Véase el
+[ADR 0009](adr/0009-separate-linux-distributions-and-sessions.md).
 
 DWM comienza directamente en `os/linux/dwm/`; no se crea una carpeta DWM en la
 raiz ni dentro de la documentacion de una maquina.
@@ -280,7 +292,8 @@ La instalacion de paquetes vive bajo el sistema que la administra:
 
 ```text
 os/macos/packages/homebrew/
-os/linux/packages/
+os/linux/packages/           # Arch
+os/linux/debian/             # diferencias de Debian; sin manifiestos APT aún
 os/windows/packages/
 ```
 
