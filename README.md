@@ -1,6 +1,7 @@
 # mydotfiles
 
 [![Lint](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml)
+[![Perfiles de instalación](https://img.shields.io/badge/Install-profiles-blue)](profiles/README.md)
 
 Repositorio central de configuraciones reproducibles para macOS, GNU/Linux y
 Windows. Los archivos versionados son la fuente de verdad y se despliegan en las
