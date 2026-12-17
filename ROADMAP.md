@@ -19,14 +19,14 @@ instalaciones pendientes del roadmap.
 |---|---|
 | Shell y utilidades CLI | Zsh integra Starship, `eza`, `bat`, `ripgrep`, `fzf` y `zoxide`; véase [Zsh](shared/zsh/README.md). |
 | Entorno de ventanas macOS | AeroSpace, Sketchybar y Borders tienen fuentes bajo `os/macos/` y destinos en el [perfil macOS](profiles/macos-main.links). La [distribución numérica 1–5](os/macos/aerospace/WORKSPACES.md) está en prueba y requiere aceptación de uso real; no acredita despliegue. |
-| Terminales | [Ghostty](shared/ghostty/README.md) tiene configuración compartida; Kitty separa sus entrypoints de [macOS](os/macos/kitty/README.md) y [Linux](os/linux/kitty/README.md). La [apariencia macOS](os/macos/kitty/README.md#appearance) tiene paleta y estela Blaze propias (Kitty ≥ 0.49); no implica despliegue ni aceptación visual en otros sistemas. |
+| Terminales | [Ghostty](shared/ghostty/README.md) tiene configuración compartida; Kitty separa sus entrypoints de [macOS](os/macos/kitty/README.md) y [Linux](os/linux/kitty/README.md). La [apariencia macOS](os/macos/kitty/README.md#appearance) tiene paleta y estela Blaze propias (Kitty ≥ 0.49); [Debian](os/linux/debian/kitty/README.md) la reutiliza y Arch conserva la apariencia Linux. |
 | Sesiones de terminal | [Tmux](shared/tmux/README.md) tiene capas macOS/Linux, guías de uso diario, entrenamiento y recuperación de disposiciones. |
 | Git y navegación | [Lazygit](shared/lazygit/README.md) y [Yazi](shared/yazi/README.md) tienen configuración y destinos en los perfiles macOS y Arch. |
 | Monitorización | [Btop](shared/btop/README.md) y [Fastfetch](shared/fastfetch/README.md) tienen fuentes compartidas y destinos declarados por perfil. |
 | Editores | [Neovim/LazyVim](shared/nvim/README.md) vive en `shared/nvim/` y configura [diagnósticos PHP con Intelephense](shared/nvim/README.md#php-diagnostics), cuya instalación y conexión deben verificarse por máquina; [VS Code](shared/vscode/README.md) mantiene una configuración propia. No se presupone una migración completa entre editores. |
 | Paquetes macOS | Hay [Brewfiles por capas](os/macos/packages/homebrew/README.md). Su existencia está resuelta; el curado y la comprobación de recuperación siguen siendo trabajo independiente. |
 | Despliegue de dotfiles | Los [perfiles y capas](profiles/README.md) se resuelven, enlazan y diagnostican con los [scripts del repositorio](scripts/README.md), sin depender de Stow. |
-| Debian | [Base y perfiles de sesión](os/linux/debian/README.md) para Plasma y Sway opcional. Solo seleccionan Starship; no gestionan aún el escritorio ni paquetes de APT. |
+| Debian | [Base y perfiles de sesión](os/linux/debian/README.md) para Plasma y Sway opcional. Seleccionan Starship, Zsh y Kitty con la apariencia de macOS. [Debian Apps](os/linux/debian/debian-apps.md) registra la instalación de cada herramienta y un script instala los paquetes APT estables; el escritorio aún no se gestiona. |
 | Verificación automatizada | [CI](.github/workflows/lint.yml) ejecuta ShellCheck, validadores, reconstrucción de perfiles en hogares aislados y pruebas de terminal Linux. |
 
 ## Current Focus

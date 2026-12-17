@@ -27,8 +27,9 @@ hay que cerrar y volver a abrir Kitty cuando no haya trabajo pendiente.
 
 ## Appearance
 
-`appearance.conf` se carga después de la base compartida y aplica únicamente
-en macOS:
+`appearance.conf` se carga después de la base compartida. Lo usan macOS y el
+[entrypoint de Debian](../../linux/debian/kitty/README.md), así que un cambio
+aquí también se aplica en Debian:
 
 - Paleta de fondo casi negro, texto blanco, acentos cian/violeta y cursor magenta
   en `active-theme.conf`.
@@ -41,8 +42,8 @@ en macOS:
 
 La fuente, el tamaño, el padding, los atajos, tmux, el shell y las sesiones no
 cambian. No se cargan renderizadores de pestañas, watchers, indicadores de
-agentes ni scripts externos. Linux conserva su tema y sus opciones actuales;
-la paleta compartida no se modifica.
+agentes ni scripts externos. El entrypoint Linux genérico, que usa Arch,
+conserva su tema y sus opciones actuales; la paleta compartida no se modifica.
 
 ## Requirements
 
