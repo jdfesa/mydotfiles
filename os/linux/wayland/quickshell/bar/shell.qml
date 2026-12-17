@@ -58,6 +58,7 @@ Scope {
                             Tray {}
                             Volume {}
                             Network {}
+                            PowerMode {}
                             DoNotDisturb {}
                             Updates {}
                         }

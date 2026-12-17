@@ -26,6 +26,7 @@ Cada bloque tiene su archivo:
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
+| [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
 | [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | pronóstico en el navegador | pronóstico en el navegador | |
@@ -51,6 +52,11 @@ for key in VolumeOsd MuteOsd MicrophoneSensitivityOsd; do
   kwriteconfig6 --notify --file plasmaparc --group General --key "$key" --delete
 done
 ```
+
+El modo de energía es el de Plasma, que lo aplica con `power-profiles-daemon` y lo
+guarda. `Super+B` pasa al siguiente y muestra su nombre en el centro de la pantalla; es un
+atajo de Plasma y no depende del panel inferior. Cambia cuánto prioriza el procesador la
+velocidad sobre el consumo: en una PC de escritorio, equilibrado alcanza para casi todo.
 
 Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo del
 extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la
