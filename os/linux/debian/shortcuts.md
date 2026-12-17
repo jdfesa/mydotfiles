@@ -10,6 +10,7 @@ modificador indica el alcance.
 |---|---|---|
 | Kitty | [`kitty/kitty.conf`](kitty/kitty.conf) y las capas que incluye | enlace del perfil; `Ctrl+Super+,` recarga |
 | Plasma | [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | D-Bus, igual que Preferencias del sistema |
+| Krohnkite | atajos por defecto y los que asigna [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | al [activar el mosaico](../kde/README.md#tiling) |
 | Fuzzel | atajos por defecto; config en [`fuzzel.ini`](../wayland/fuzzel/fuzzel.ini) | enlace del perfil |
 
 ## Navigation Scheme
@@ -18,7 +19,7 @@ modificador indica el alcance.
 |---|---|
 | `Ctrl` | splits de Neovim, tmux y Kitty |
 | `Super+Alt` | pestañas (`H`/`L`) y scroll (`J`/`K`) de Kitty |
-| `Super`, `Super+Shift`, `Super+Ctrl` | reservado para el tiling de ventanas; todavía no está asignado |
+| `Super` / `Super+Shift` / `Super+Ctrl` | enfocar / mover / redimensionar [ventanas en mosaico](#window-tiling) |
 
 ## Kitty
 
@@ -40,7 +41,7 @@ de una pestaña o split, Kitty pide confirmación (`confirm_os_window_close 2`).
 | `Super+Alt+W` | cerrar la ventana (split) |
 | `Ctrl+H/J/K/L` | moverse entre splits, o enviar la tecla a Neovim o tmux |
 | `Ctrl+Shift+H` / `Ctrl+Shift+L` | ventana anterior / siguiente |
-| `Ctrl+Super+H` | intercambiar ventanas |
+| `Super+Alt+X` | intercambiar ventanas (splits). En Debian reemplaza a `Ctrl+Super+H`, que usa el mosaico |
 | `Ctrl+Super+Alt+H/J/K/L` | redimensionar el split |
 | `Ctrl+Super+Alt+U` / `I` / `O` | layout tall / fat / stack |
 | `Ctrl+Shift+C` / `Ctrl+Shift+V` | copiar / pegar |
@@ -64,6 +65,9 @@ asigna los de la segunda.
 | `Meta+Alt+S` | lector de pantalla | Kitty: pegar la selección; evita activarlo por error |
 | `Meta+Alt+P` | foco entre paneles | Kitty: prefijo de los *hints* |
 | `Meta+Q` | selector de actividades | Plasma: cerrar la ventana |
+| `Meta+T` | mosaico simple de Krohnkite | Kitty: nueva pestaña |
+| `Meta+B` | siguiente modo de energía, con un cartel en el centro | Barra superior: lo mismo, con el cartel debajo de su ícono |
+| `Meta+L` | bloquear la sesión, que pasa a `Meta+Ctrl+Q` | Krohnkite: enfocar a la derecha |
 
 ### Assigned Shortcuts
 
@@ -72,6 +76,23 @@ asigna los de la segunda.
 | `Meta+Q`, además de `Alt+F4` | cerrar la ventana enfocada, en cualquier aplicación |
 | `Meta+Return` | abrir Kitty, la terminal predeterminada |
 | `Meta+Space` | abrir Fuzzel, el lanzador de aplicaciones |
+| `Meta+B` | siguiente modo de energía (ahorro, equilibrado, rendimiento), que muestra la [barra superior](../wayland/quickshell/README.md#layout) |
+| `Meta+Ctrl+Q`, además de la tecla de bloqueo | bloquear la sesión, como `Ctrl+Cmd+Q` en macOS |
+
+## Window Tiling
+
+| Atajo | Acción de Krohnkite |
+|---|---|
+| `Meta+H/J/K/L` | enfocar la ventana de la izquierda, abajo, arriba o derecha |
+| `Meta+Shift+H/J/K/L` | mover la ventana en esa dirección |
+| `Meta+Ctrl+H` / `Meta+Ctrl+L` | achicar / agrandar el ancho |
+| `Meta+Ctrl+K` / `Meta+Ctrl+J` | achicar / agrandar el alto |
+| `Meta+F` / `Meta+Shift+F` | hacer flotar la ventana / todas, o devolverlas al mosaico |
+| `Meta+M` | una ventana a la vez, a pantalla completa |
+| `Meta+\` / `Meta+\|` | distribución siguiente / anterior |
+| `Meta+Shift+Return` | pasar la ventana al lugar principal |
+| `Meta+I` / `Meta+Shift+I` | más / menos ventanas en el lugar principal |
+| `Meta+,` | enfocar la ventana anterior |
 
 ## Fuzzel
 
@@ -88,7 +109,6 @@ Atajos de Plasma que siguen activos:
 
 | Atajo | Acción |
 |---|---|
-| `Meta+L` | bloquear la sesión |
 | `Alt+Space` / `Alt+F2` | KRunner |
 | `Meta+G` | vista en cuadrícula de escritorios y ventanas |
 | `Ctrl+F9` / `Ctrl+F10` | ventanas del escritorio actual / de todos |
@@ -97,7 +117,8 @@ Atajos de Plasma que siguen activos:
 | `Meta+flechas` | acomodar la ventana en un lado o en una esquina |
 | `Meta+PgUp` / `Meta+PgDown` | maximizar / minimizar |
 | `Meta+Ctrl+←` / `Meta+Ctrl+→` | escritorio virtual anterior / siguiente |
-| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del panel |
+| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del [dock](../kde/README.md#dock) |
+| `Meta+V` | historial del portapapeles |
 
 ## Adding a Shortcut
 

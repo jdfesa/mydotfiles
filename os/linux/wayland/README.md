@@ -15,6 +15,7 @@ no heredan esa capa.
 - `mako/`: daemon de notificaciones;
 - `wofi/`: launcher de aplicaciones de Hyprland;
 - `fuzzel/`: launcher de aplicaciones de Debian, en Plasma y Sway;
+- [`quickshell/`](quickshell/README.md): barra superior de Debian en Plasma;
 - `scripts/wayland-screenshot`: captura con Grim, Slurp y wl-clipboard;
 - `scripts/wayland-power-menu`: menu de bloqueo, salida y energia.
 

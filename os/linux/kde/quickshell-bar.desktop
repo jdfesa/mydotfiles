@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Quickshell Bar
+Comment=Top bar for the Plasma session
+# KWin matches the full path of the program to grant the window list below.
+Exec=/usr/bin/quickshell -c bar
+TryExec=/usr/bin/quickshell
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-Wayland-Interfaces=org_kde_plasma_window_management

@@ -14,6 +14,10 @@ debian-workstation            → layers/shared-terminal → ~/.config/starship.
 │                             → ~/.zshrc, ~/.zprofile
 ├── debian-kde                → KDE Plasma sobre Wayland + layers/debian-kitty, layers/debian-fuzzel
 │                             → ~/.local/share/applications/fuzzel.desktop
+│                             → ~/.local/share/applications/power-mode.desktop
+│                             → ~/.config/quickshell/bar
+│                             → ~/.config/autostart/quickshell-bar.desktop
+│                             → ~/.local/share/applications/quickshell-bar.desktop
 └── debian-sway               → Sway sobre Wayland (opcional) + layers/debian-kitty, layers/debian-fuzzel
 ```
 
@@ -21,8 +25,9 @@ Los dos perfiles de sesión incluyen la misma base, con Starship y Zsh, y la
 mismas capas de Kitty y Fuzzel. Enlazan configuración, pero **no instalan programas** ni
 cambian la sesión de inicio: los programas se instalan según
 [Debian Apps](debian-apps.md). El shell de login
-se cambia aparte, como indica [Login Shell](#login-shell). Los enlaces son
-idénticos para ambas sesiones.
+se cambia aparte, como indica [Login Shell](#login-shell). Los enlaces de
+la base y de esas capas son idénticos para ambas sesiones; la
+[barra superior](../wayland/quickshell/README.md) es solo de Plasma.
 El perfil de [Plasma](../kde/README.md) no requiere [Sway](../sway/README.md)
 ni viceversa.
 

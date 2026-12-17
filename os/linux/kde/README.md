@@ -10,6 +10,68 @@ qué archivos reescribe el escritorio. Selecciona solo preferencias
 reproducibles; no enlaces `~/.config` en bloque ni guardes el estado de la
 sesión. Conserva los paneles, notificaciones y bloqueo de Plasma al probar Sway.
 
+## Top Bar
+
+La barra superior es una configuración de
+[Quickshell](../wayland/quickshell/README.md), no un panel de Plasma. El perfil
+la inicia con la sesión mediante [`quickshell-bar.desktop`](quickshell-bar.desktop).
+[`setup-bar.sh`](setup-bar.sh) la deja lista en un sistema nuevo:
+
+```bash
+os/linux/kde/setup-bar.sh
+os/linux/kde/setup-bar.sh --execute
+```
+
+## Dock
+
+[`setup-dock.sh`](setup-dock.sh) convierte el panel inferior de Plasma en un dock: solo
+las aplicaciones ancladas, las abiertas y el portapapeles, centrado y oculto hasta que el
+puntero llega al borde inferior de la pantalla.
+
+```bash
+os/linux/kde/setup-dock.sh
+os/linux/kde/setup-dock.sh --execute
+```
+
+Reutiliza el panel existente, así que conserva lo que ya estaba anclado, y los demás
+widgets los reemplaza la [barra superior](#top-bar). Se puede repetir sin efectos
+adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock → anclar o
+desanclar, y arrastrar para ordenar; `Meta+1` … `Meta+9` las abre en ese orden. Plasma
+guarda esa selección en un archivo que reescribe, por eso no se versiona.
+
+El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
+`Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
+sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`.
+
+Para volver al panel original: quitar el dock desde su modo de edición y después, con
+clic derecho en el escritorio, agregar el panel predeterminado.
+
+## Tiling
+
+[Krohnkite](https://codeberg.org/anametologin/Krohnkite) acomoda las ventanas en mosaico.
+Se instala [a mano](../debian/debian-apps.md#krohnkite), y
+[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa:
+
+```bash
+os/linux/kde/setup-tiling.sh
+os/linux/kde/setup-tiling.sh --execute
+os/linux/kde/apply-shortcuts.sh --execute
+```
+
+Los [atajos](../debian/shortcuts.md#window-tiling) se aplican después, porque Krohnkite
+los registra al cargar. Las ventanas se separan 8 píxeles; una sola ocupa toda la
+pantalla. La barra superior se excluye: si no, Krohnkite la toma por una ventana y la
+mueve.
+
+Una ventana maximizada queda fuera del mosaico y tapa a las demás: `Meta+PgUp` la
+maximiza o la devuelve. Los diálogos flotan siempre. Para apagar el mosaico sin
+desinstalarlo, y volver a encenderlo con `setup-tiling.sh --execute`:
+
+```bash
+kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
+```
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales

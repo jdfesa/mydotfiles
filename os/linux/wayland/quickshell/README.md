@@ -1,0 +1,139 @@
+# Quickshell Bar
+
+Barra superior para Plasma sobre Wayland, escrita en QML. Toma el diseño de la
+[SketchyBar de linkarzu](https://github.com/linkarzu/dotfiles-latest/tree/main/sketchybar),
+que solo funciona en macOS: se reutiliza el aspecto, no sus scripts.
+
+Se eligió Quickshell porque permite dibujar bloques y menús propios y deja toda
+la configuración en el repo. Plasma reescribe el archivo de sus paneles, y la
+[Waybar](../README.md) del repo depende de módulos de Hyprland.
+
+## Layout
+
+[`shell.qml`](bar/shell.qml) ubica los bloques y crea una barra por pantalla.
+Cada bloque tiene su archivo:
+
+| Bloque | Muestra | Clic | Clic derecho | Rueda |
+|---|---|---|---|---|
+| [`Logo`](bar/Logo.qml) | Debian | abre Fuzzel | abre Fuzzel | |
+| [`FrontApp`](bar/FrontApp.qml) | ícono de la ventana activa | | | |
+| [`Microphone`](bar/Microphone.qml) | entrada y nivel, sobre la salida | silencia el micrófono | dispositivos de audio | nivel ±5 % |
+| [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | | | |
+| [`Countdown`](bar/Countdown.qml) | ciclos *Sit/Stand* y temporizadores | menú | menú | |
+| [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
+| [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
+| [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | monitor del sistema | monitor del sistema | |
+| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
+| [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
+| [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
+| [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
+| [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
+| [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
+| [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | pronóstico en el navegador | pronóstico en el navegador | |
+| [`Clock`](bar/Clock.qml) | fecha y hora | | | |
+
+`Media` y `Sessions` se ocultan cuando no hay nada que mostrar. En los gráficos,
+cada recuadro muestra el último minuto: el área violeta es el uso y la azul, la
+swap en RAM y el tiempo de sistema en CPU. `G`, `R` y `C` agregan la temperatura
+de la GPU, la swap usada y la temperatura de la CPU. El uso pasa a amarillo desde
+el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y 85°.
+
+El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
+predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
+elección.
+
+El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
+del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
+los dos segundos si el puntero no está encima. Reemplaza los carteles que Plasma
+muestra en el centro de la pantalla. Para recuperarlos:
+
+```bash
+for key in VolumeOsd MuteOsd MicrophoneSensitivityOsd; do
+  kwriteconfig6 --notify --file plasmaparc --group General --key "$key" --delete
+done
+```
+
+El modo de energía es el de Plasma, que lo aplica con `power-profiles-daemon` y lo
+guarda. Cambia cuánto prioriza el procesador la velocidad sobre el consumo: en una PC de
+escritorio, equilibrado alcanza para casi todo. `Super+B` pasa al siguiente y muestra su
+nombre debajo del ícono durante dos segundos. Plasma no permite apagar su propio cartel,
+el del centro de la pantalla, sin apagar todos los demás; por eso
+[`apply-shortcuts.sh`](../../kde/apply-shortcuts.sh) le quita el atajo y se lo da a
+[`power-mode.desktop`](../../kde/power-mode.desktop), que llama a la barra:
+
+```bash
+quickshell -c bar ipc call powerMode next
+```
+
+Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo del
+extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la
+oculta; la cruz la descarta también del historial. Con el puntero encima no se cierran,
+y las críticas (borde rojo) esperan un clic. La duración, las aplicaciones silenciadas
+y las excepciones de No molestar son las de Preferencias del sistema → Notificaciones.
+La barra las muestra solo si no lo hace un [panel de Plasma](#bottom-panel).
+
+El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual
+que en la [barra de macOS](../../../macos/sketchybar/README.md). Se actualiza cada 20
+minutos y, si falla la conexión, reintenta cada minuto y conserva el último dato. El
+lugar es fijo: se cambia en `latitude` y `longitude` de
+[`Weather.qml`](bar/Weather.qml).
+
+Los colores, la fuente y las medidas están en [`Theme.qml`](bar/Theme.qml);
+para otra variante visual se cambia solo ese archivo. Los colores siguen el
+tema activo de Kitty. Ahí también se define, en `outputNames`, el nombre con que se
+muestra una salida de audio cuando el del hardware no dice qué es.
+
+## Plasma Integration
+
+La barra reutiliza módulos QML que ya trae Plasma: sensores (`ksystemstats`),
+gráficos, notificaciones y lista de ventanas. Por eso no necesita otros paquetes,
+pero tampoco funciona completa en otro escritorio.
+
+- KWin solo comparte la lista de ventanas con los programas que la piden en un
+  archivo `.desktop` de aplicaciones, identificados por su ruta completa. Por eso
+  el perfil enlaza [`quickshell-bar.desktop`](../../kde/quickshell-bar.desktop)
+  también en `~/.local/share/applications`. El permiso se lee al conectar, por lo que
+  `setup-bar.sh` reinicia la barra después de enlazarlo.
+- `Tray` usa los menús de cada aplicación, que necesitan `UseQApplication`. Quickshell
+  lee esa línea de `shell.qml` solo al iniciar, no al recargar.
+- `Meters` usa `gpu/gpu1`. En un equipo con otra GPU, el identificador se busca con
+  `busctl --user --json=short call org.kde.ksystemstats1 /org/kde/ksystemstats1 org.kde.ksystemstats1 allSensors`.
+
+## Install
+
+En un sistema nuevo, desde la raíz del clon y dentro de una sesión de Plasma:
+
+```bash
+os/linux/debian/install-apps.sh --execute
+os/linux/kde/setup-bar.sh --execute
+```
+
+El primero instala Quickshell junto con los demás paquetes de
+[Debian Apps](../../debian/debian-apps.md#apt-packages); la fuente de los íconos se
+instala [a mano](../../debian/debian-apps.md#font).
+[`setup-bar.sh`](../../kde/setup-bar.sh) enlaza el perfil `debian-kde`, apaga los
+carteles de volumen de Plasma y abre la barra, o la reinicia si ya estaba abierta. Se
+puede repetir sin efectos adversos y, sin `--execute`, solo muestra lo que haría.
+Desde el siguiente inicio de sesión, la barra
+[arranca sola](../../kde/quickshell-bar.desktop).
+
+## Use
+
+```bash
+quickshell -c bar -d
+quickshell -c bar log
+quickshell -c bar kill
+```
+
+El primer comando inicia la barra en segundo plano, el segundo muestra el
+registro y el último la cierra. Al guardar un archivo `.qml`, la barra se
+recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
+
+## Bottom Panel
+
+Un solo programa a la vez puede recibir las notificaciones. Mientras exista un panel de
+Plasma con bandeja del sistema, las recibe y muestra ese panel, y el historial de la
+barra queda vacío. [`setup-dock.sh`](../../kde/README.md#dock) quita esa bandeja y deja el
+panel como un dock que se oculta solo. Después reinicia `plasmashell` y la barra, porque
+`plasmashell` no suelta las notificaciones hasta que se reinicia y la barra solo las toma
+al arrancar.
