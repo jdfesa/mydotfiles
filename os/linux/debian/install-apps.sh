@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# Install the Debian tools whose APT packages should stay stable for years.
+# Third-party releases are documented in debian-apps.md and only checked here.
+set -Eeuo pipefail
+
+usage() {
+  printf 'Usage: %s [--execute]\n' "$0" >&2
+  exit 2
+}
+
+execute=0
+if [[ ${1-} == '--execute' ]]; then
+  execute=1
+  shift
+fi
+[[ $# -eq 0 ]] || usage
+
+# Installation order for a fresh system; keep it in sync with debian-apps.md.
+packages=(
+  git        # version control, needed to clone this repository
+  curl       # downloads for the manual installs in debian-apps.md
+  gnupg      # verifies the Kitty release signature
+  xz-utils   # extracts the Kitty and Nerd Fonts archives
+  zsh        # login shell and the shell Kitty opens
+  starship   # prompt configured by shared/starship
+  shellcheck # used by scripts/lint-shell
+  kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
+)
+
+# shellcheck source=/dev/null
+. /etc/os-release
+[[ ${ID-} == debian ]] || {
+  printf 'ERROR: this script targets Debian, not %s.\n' "${ID:-unknown}" >&2
+  exit 1
+}
+
+unavailable=()
+for package in "${packages[@]}"; do
+  apt-cache show "$package" >/dev/null 2>&1 || unavailable+=("$package")
+done
+(( ${#unavailable[@]} == 0 )) || {
+  printf 'ERROR: packages unavailable in the enabled APT sources:\n' >&2
+  printf '  %s\n' "${unavailable[@]}" >&2
+  exit 1
+}
+
+printf 'Debian %s packages, in installation order:\n' "${VERSION_ID:-unknown}"
+for package in "${packages[@]}"; do
+  # shellcheck disable=SC2016 # dpkg-query fields, not shell variables
+  if [[ $(dpkg-query -W -f='${Status}' "$package" 2>/dev/null) == 'install ok installed' ]]; then
+    # shellcheck disable=SC2016
+    printf '  %-10s installed %s\n' "$package" "$(dpkg-query -W -f='${Version}' "$package")"
+  else
+    printf '  %-10s missing\n' "$package"
+  fi
+done
+
+# Third-party releases can change their format, so these are only reported:
+# a missing one points to its section and never makes the script fail.
+report_manual() {
+  local name=$1 anchor=$2
+  shift 2
+  if "$@" >/dev/null 2>&1; then
+    printf '  %-28s present\n' "$name"
+  else
+    printf '  %-28s missing, see os/linux/debian/debian-apps.md#%s\n' "$name" "$anchor"
+  fi
+}
+printf '\nManual installs, checked but never installed here:\n'
+report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
+report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
+report_manual 'JetBrainsMono Nerd Font Mono' font fc-list -q 'JetBrainsMono Nerd Font Mono'
+
+if (( execute == 0 )); then
+  printf '\nPLAN_ONLY: no packages changed.\n'
+  exit 0
+fi
+
+sudo -v
+sudo apt-get update
+sudo apt-get install "${packages[@]}"
+printf '\nAPT_PACKAGES_OK\nNext steps: os/linux/debian/debian-apps.md\n'

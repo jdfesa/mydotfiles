@@ -1,0 +1,3 @@
+# Debian zsh login shells skip ~/.profile, which adds ~/.local/bin to PATH.
+# SDDM starts Plasma through the login shell, so keep that environment.
+[[ -r $HOME/.profile ]] && emulate sh -c '. "$HOME/.profile"'

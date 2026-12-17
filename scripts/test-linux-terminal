@@ -246,6 +246,20 @@ for o in options:
 for shortcut in ("ctrl+h", "ctrl+j", "ctrl+k", "ctrl+l"):
     mapping = effective_mapping(options[0], shortcut)
     require(mapping is not None and "nvim|tmux" in mapping.definition, shortcut)
+# Debian composes the Linux bindings with the macOS appearance.
+bad = []
+debian = load_config(f"{root}/os/linux/debian/kitty/kitty.conf", accumulate_bad_lines=bad)
+require(not bad, str(bad))
+for key in ("foreground", "background", "cursor", "active_tab_background"):
+    require(int(getattr(debian, key)) == int(getattr(macos, key)), "Debian " + key)
+for key in ("background_opacity", "background_blur", "custom_shaders", "startup_session"):
+    require(getattr(debian, key) == getattr(macos, key), "Debian " + key)
+require(debian.hide_window_decorations == 0, "Debian must keep Plasma title bars")
+require(debian.kitty_mod == linux.kitty_mod, "Debian modifiers")
+for shortcut in ("ctrl+h", "ctrl+j", "ctrl+k", "ctrl+l", "ctrl+shift+v"):
+    mapping = effective_mapping(debian, shortcut)
+    require(mapping is not None and mapping.definition == effective_mapping(linux, shortcut).definition,
+            "Debian " + shortcut)
 '''
         with tempfile.TemporaryDirectory(prefix="mydotfiles-kitty-") as work:
             (Path(work) / "mydotfiles").symlink_to(ROOT, target_is_directory=True)

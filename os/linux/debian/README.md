@@ -1,20 +1,27 @@
 # Debian
 
 Esta carpeta se reserva para diferencias de Debian, como paquetes de APT y
-rutas propias de la distribución. No hay instalador de paquetes, inventario
-de hardware ni configuración gráfica desplegada por estos perfiles.
+rutas propias de la distribución. [`debian-apps.md`](debian-apps.md) registra
+cada herramienta instalada, en orden, con su comando; [`install-apps.sh`](install-apps.sh)
+instala las que vienen de APT. No hay inventario de hardware. La única
+configuración gráfica que despliegan los perfiles de sesión es
+[Kitty](kitty/README.md), igual en Plasma y en Sway.
 
 ## Profile Tree
 
 ```text
 debian-workstation            → layers/shared-terminal → ~/.config/starship.toml
-├── debian-kde                → KDE Plasma sobre Wayland
-└── debian-sway               → Sway sobre Wayland (opcional)
+│                             → ~/.zshrc, ~/.zprofile
+├── debian-kde                → KDE Plasma sobre Wayland + layers/debian-kitty
+└── debian-sway               → Sway sobre Wayland (opcional) + layers/debian-kitty
 ```
 
-Los dos perfiles de sesión incluyen la misma base. Por ahora **solo enlazan
-la configuración de Starship**: no instalan el programa, no lo activan en el
-shell ni cambian la sesión de inicio. El enlace es idéntico para ambas sesiones.
+Los dos perfiles de sesión incluyen la misma base, con Starship y Zsh, y la
+misma capa de Kitty. Enlazan configuración, pero **no instalan programas** ni
+cambian la sesión de inicio: los programas se instalan según
+[Debian Apps](debian-apps.md). El shell de login
+se cambia aparte, como indica [Login Shell](#login-shell). Los enlaces son
+idénticos para ambas sesiones.
 El perfil de [Plasma](../kde/README.md) no requiere [Sway](../sway/README.md)
 ni viceversa.
 
@@ -27,7 +34,7 @@ los destinos sin modificar el equipo:
 uname -snrm
 grep -E '^(ID|VERSION_ID)=' /etc/os-release
 printf '%s / %s\n' "$XDG_SESSION_TYPE" "$XDG_CURRENT_DESKTOP"
-command -v starship
+command -v starship zsh kitty
 scripts/profile-resolve debian-kde
 scripts/link --dry-run debian-kde
 scripts/doctor debian-kde
@@ -38,10 +45,32 @@ primero las dependencias o el conflicto. No uses `--repair` para cambiar de
 sesión. Antes de aplicar, confirma también que el destino bajo `~/.config`
 corresponda a la ruta que usa el programa en esa máquina.
 
+## Login Shell
+
+Con Zsh y Starship instalados por [`install-apps.sh`](debian-apps.md#apt-packages),
+Zsh pasa a ser el shell de login:
+
+```sh
+chsh -s /usr/bin/zsh
+```
+
+El cambio se aplica al volver a iniciar sesión. SDDM inicia Plasma a través del
+shell de login, y zsh no lee `~/.profile`, que es donde Debian agrega
+`~/.local/bin` al `PATH`. Por eso el perfil enlaza [`zsh/zprofile`](zsh/zprofile)
+como `~/.zprofile`, que carga `~/.profile` en modo `sh`. Para comprobarlo después
+de iniciar sesión:
+
+```sh
+getent passwd "$USER" | cut -d: -f7
+command -v kitty gh starship
+```
+
 ## Adding Components
 
 - Comprueba versiones, rutas y paquetes en Debian. No ejecutes los scripts de
   [Arch](../arch/README.md) ni copies listas de `pacman` como manifiestos de APT.
+- Registra cada herramienta en [Debian Apps](debian-apps.md#adding-a-tool); solo
+  los paquetes APT estables entran en `install-apps.sh`.
 - Agrega a `debian-workstation` solo herramientas válidas para ambas sesiones.
   Reutiliza capas existentes cuando todas sus entradas sean compatibles.
 - Reserva cada ajuste gráfico para su perfil. Si ambos necesitan el mismo

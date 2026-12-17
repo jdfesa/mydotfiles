@@ -1,0 +1,3 @@
+# Debian Kitty: Linux bindings with the macOS appearance, for every session.
+os/linux/debian/kitty/kitty.conf|$HOME/.config/kitty/kitty.conf
+shared/kitty/pass_keys.py|$HOME/.config/kitty/pass_keys.py

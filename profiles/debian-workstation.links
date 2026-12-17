@@ -1,2 +1,5 @@
-# Debian baseline: prompt only, independent of shell and desktop selection.
+# Debian baseline: prompt and Zsh, independent of desktop selection.
 @include layers/shared-terminal
+
+shared/zsh/zshrc|$HOME/.zshrc
+os/linux/debian/zsh/zprofile|$HOME/.zprofile
