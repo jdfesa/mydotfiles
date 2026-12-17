@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import org.kde.kitemmodels
 import org.kde.notificationmanager as NotificationManager
 
 // Plasma's own Do Not Disturb, with the number of unread notifications.
@@ -22,7 +23,7 @@ Block {
         // moves the block, and the menu closes with it.
         onVisibleChanged: {
             if (visible)
-                entries.positionViewAtEnd();
+                entries.positionViewAtBeginning();
             else
                 Notifier.history.lastRead = undefined;
         }
@@ -37,9 +38,14 @@ Block {
             implicitWidth: 480
             implicitHeight: Math.min(contentHeight, 360)
             clip: true
-            model: Notifier.history
-            // The model is in order of arrival; this puts the newest at the top.
-            verticalLayoutDirection: ListView.BottomToTop
+            // Newest first. The ungrouped model ignores its own sort options and
+            // always leaves jobs at the end.
+            model: KSortFilterProxyModel {
+                id: newestFirst
+                sourceModel: Notifier.history
+                sortRoleName: "created"
+                sortOrder: Qt.DescendingOrder
+            }
 
             delegate: MenuRow {
                 required property var model
@@ -49,7 +55,7 @@ Block {
                 text: `${Qt.formatDateTime(model.updated || model.created, "HH:mm")}  ${model.applicationName}: ${model.summary}`
                 onClicked: {
                     if (model.hasDefaultAction)
-                        Notifier.history.invokeDefaultAction(Notifier.history.index(index, 0), NotificationManager.Notifications.Close);
+                        Notifier.history.invokeDefaultAction(newestFirst.mapToSource(newestFirst.index(index, 0)), NotificationManager.Notifications.Close);
                 }
             }
         }
