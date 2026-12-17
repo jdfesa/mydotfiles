@@ -103,6 +103,27 @@ Además, las aplicaciones se ven a color en los menús, donde el original usa un
 gris. Para probar otros colores se edita ese archivo, se repite el script y se cierra la
 sesión. El repo guarda solo la paleta, no los íconos.
 
+Cada tipo de carpeta tiene su color, definido en la lista `folders` del script:
+
+| Carpeta | Color |
+|---|---|
+| Escritorio, Documentos | azul |
+| Descargas | verde claro |
+| Imágenes | violeta |
+| Música | rojo |
+| Videos | naranja |
+| Público | amarillo |
+| Plantillas | lavanda |
+| Código, proyectos | verde |
+| Git | naranja oscuro |
+| GitHub | negro |
+| Juegos | violeta oscuro |
+
+Las demás, incluida la de inicio, siguen el color de acento de Plasma. Plasma reconoce por
+sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en Dolphin, desde
+*Propiedades*, que lo guarda en un archivo `.directory` dentro de ella. El script lo hace
+con `~/github` si existe y todavía no tiene ese archivo.
+
 [Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
 paquete conserva su propio ícono.
 

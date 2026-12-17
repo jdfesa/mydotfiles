@@ -87,7 +87,7 @@ los ADR.
 
 - [x] **Reemplazar los íconos predeterminados de Plasma.**
   - Resultado: [Gruvbox Plus con colores vivos](os/linux/kde/README.md#icons) en Plasma,
-    GTK, el dock, la barra y Fuzzel.
+    GTK, el dock, la barra y Fuzzel, con un color por tipo de carpeta.
   - Evidencia: [`setup-icons.sh`](os/linux/kde/setup-icons.sh) y la
     [instalación](os/linux/debian/debian-apps.md#gruvbox-plus) con checksum, aplicados en
     Debian 13 con Plasma 6.3.
