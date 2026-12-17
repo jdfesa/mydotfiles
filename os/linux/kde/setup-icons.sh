@@ -21,7 +21,7 @@ source=$icons/Gruvbox-Plus-Dark
 theme=Gruvbox-Plus-Vivid
 
 # kind=color. The pack draws each kind of folder in 25 colors; see places/scalable.
-# The rest, and the plain folder, follow the Plasma accent color.
+# The rest, and the plain folder, are light blue.
 folders=(
   documents=jade
   download=citron
@@ -33,6 +33,19 @@ folders=(
   code=green development=green projects=green script=green
   git=rust github=black
   games=purple
+)
+# Below 32 px a place is a one-color glyph, as in Dolphin's sidebar. It gets a lighter
+# tone of its folder's color; the ones not listed here are light blue.
+declare -A glyph=(
+  [jade]=#4da3ff [citron]=#7ee03a [violet]=#cb8cff [firebrick]=#ff6b62
+  [orange]=#ff9f3f [gold]=#ffd83d [lavender]=#d59cff [green]=#4ade80
+  [rust]=#ff7a00 [black]=#eef1f6 [purple]=#af7bff
+)
+glyphs=(
+  user-desktop=#4da3ff
+  folder-network=#2fd6c0 network-workgroup=#2fd6c0
+  document-open-recent=#ffd83d folder-open-recent=#ffd83d
+  user-trash=#ff8fa3 user-trash-full=#ff8fa3
 )
 
 [[ -f $source/index.theme ]] || {
@@ -64,8 +77,21 @@ sed -i '/^\[apps\/scalable/,/^$/s/^MinSize=.*/MinSize=16/' "$build/index.theme"
 rm -f -- "$build/icon-theme.cache"
 # Helium asks for "helium" and the pack names it after its full name.
 ln -sfn helium-browser.svg "$build/apps/scalable/helium.svg"
+# The pack's own default, "plasma", takes the selection color instead.
+find "$build/places/scalable" -type l -lname 'folder-plasma*' -print0 |
+  while IFS= read -r -d '' link; do
+    ln -sfn "$(readlink "$link" | sed 's/plasma/blue/')" "$link"
+  done
+paint() {
+  sed -i "s/class=\"ColorScheme-Text\"//g; s/currentColor/$1/g" "${@:2}"
+}
+for entry in "${glyphs[@]}"; do
+  paint "${entry#*=}" "$build/places/16/${entry%=*}.svg"
+done
 for entry in "${folders[@]}"; do
   kind=${entry%=*} color=${entry#*=} found=0
+  small=$build/places/16/folder-$kind.svg
+  [[ ! -f $small || -L $small ]] || paint "${glyph[$color]}" "$small"
   for name in "$kind" "$kind-open"; do
     [[ -e $build/places/scalable/folder-$color-$name.svg ]] || continue
     ln -sfn "folder-$color-$name.svg" "$build/places/scalable/folder-$name.svg"
@@ -76,6 +102,8 @@ for entry in "${folders[@]}"; do
     exit 1
   }
 done
+find "$build/places/16" "$build/devices/16" -type f -name '*.svg' -exec \
+  sed -i 's/class="ColorScheme-Text"//g; s/currentColor/#64c1ff/g' {} +
 ln -sfn user-sapphire-desktop.svg "$build/places/scalable/user-desktop.svg"
 chmod 755 "$build"
 rm -rf -- "${icons:?}/$theme"

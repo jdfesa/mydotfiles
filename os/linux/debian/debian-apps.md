@@ -188,6 +188,8 @@ Con las herramientas instaladas, desde la raíz del clon:
 9. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
    [Dock](../kde/README.md#dock).
 10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
+11. Colores y estilo del dock: `os/linux/kde/setup-theme.sh --execute`; ver
+    [Theme](../kde/README.md#theme).
 
 ## Adding a Tool
 

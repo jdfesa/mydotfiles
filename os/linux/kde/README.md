@@ -39,6 +39,11 @@ adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock �
 desanclar, y arrastrar para ordenar. Plasma guarda esa selección en un archivo que
 reescribe, por eso no se versiona.
 
+Debajo de cada ícono, un punto indica que la aplicación está abierta, uno más tenue que
+está minimizada y una marca violeta que es la activa; con varias ventanas hay un punto a
+cada lado. Un fondo amarillo pide atención y uno verde muestra el progreso de una tarea.
+Esa apariencia es del [tema](#theme). Plasma no agranda los íconos al pasar el puntero.
+
 El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
 `Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
 sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`.
@@ -85,6 +90,34 @@ solo los ocupados. El perfil enlaza sus dos archivos, porque KWin no sigue una c
 enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
 `apply-shortcuts.sh`.
 
+## Theme
+
+[`setup-theme.sh`](setup-theme.sh) aplica los colores de la barra, Kitty y Fuzzel al resto
+del sistema. El perfil `debian-kde` enlaza sus dos partes:
+
+- [`BlackViolet.colors`](theme/BlackViolet.colors): Breeze Dark con fondo casi negro y
+  acento violeta. Plasma lo pasa también a las aplicaciones GTK.
+- [`plasma/`](theme/plasma/): estilo de Plasma con el panel redondeado y translúcido y los
+  indicadores del [dock](#dock). Lo demás lo toma del estilo predeterminado, con los
+  colores del sistema.
+
+```bash
+os/linux/kde/setup-theme.sh
+os/linux/kde/setup-theme.sh --execute
+```
+
+Para volver a los colores originales:
+
+```bash
+plasma-apply-colorscheme BreezeDark
+plasma-apply-desktoptheme breeze-dark
+```
+
+Plasma copia los colores al aplicarlos y guarda los dibujos en una caché. Después de
+editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; después de
+editar un SVG, aumentar `Version` en `metadata.json` y reiniciar Plasma con
+`systemctl --user restart plasma-plasmashell.service`.
+
 ## Icons
 
 [`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de
@@ -119,10 +152,11 @@ Cada tipo de carpeta tiene su color, definido en la lista `folders` del script:
 | GitHub | negro |
 | Games | violeta oscuro |
 
-Las demás, incluida Home, siguen el color de acento de Plasma. Plasma reconoce por
-sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en Dolphin, desde
-*Properties*, que lo guarda en un archivo `.directory` dentro de ella. El script lo hace
-con `~/github` si existe y todavía no tiene ese archivo.
+Las demás, incluida Home, son celestes. En tamaños chicos, como *Places* en Dolphin, el
+paquete usa siluetas blancas; el script les da un tono claro del mismo color. Plasma
+reconoce por sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en
+Dolphin, desde *Properties*, que lo guarda en un archivo `.directory` dentro de ella. El
+script lo hace con `~/github` si existe y todavía no tiene ese archivo.
 
 [Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
 paquete conserva su propio ícono.

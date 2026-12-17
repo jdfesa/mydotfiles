@@ -92,6 +92,12 @@ los ADR.
     [instalación](os/linux/debian/debian-apps.md#gruvbox-plus) con checksum, aplicados en
     Debian 13 con Plasma 6.3.
 
+- [x] **Unificar los colores de Plasma con la barra y Kitty.**
+  - Resultado: [colores Black Violet](os/linux/kde/README.md#theme) en las ventanas, GTK y
+    Plasma, dock redondeado y translúcido con indicadores, e íconos de color en *Places*.
+  - Evidencia: [`setup-theme.sh`](os/linux/kde/setup-theme.sh), probado en una sesión
+    aislada de Plasma y aplicado en Debian 13 con Plasma 6.3.
+
 - [ ] **Comprobar la sesión de Plasma después de reiniciar.**
   - Alcance: barra, dock, mosaico y atajos en Debian, que hasta ahora se activaron en una
     sesión ya abierta.

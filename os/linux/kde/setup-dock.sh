@@ -29,7 +29,7 @@ const extra = widgets.filter(w => !keep.includes(w.type));
 const missing = keep.filter(type => !widgets.some(w => w.type === type));"
 
 state=$(plasma "$find_dock
-print(extra.length ? 'panel' : missing.length || dock.hiding !== 'autohide' ? 'incomplete' : 'dock');") || {
+print(extra.length ? 'panel' : missing.length || dock.hiding !== 'autohide' || dock.height !== 68 ? 'incomplete' : 'dock');") || {
   printf 'ERROR: run this inside a KDE Plasma session.\n' >&2
   exit 1
 }
@@ -52,7 +52,7 @@ target.location = 'bottom';
 target.alignment = 'center';
 target.lengthMode = 'fit';
 target.floating = true;
-target.height = 56;
+target.height = 68;
 target.hiding = 'autohide';" >/dev/null
 
 # Plasma keeps receiving the notifications until it restarts, and the bar only
