@@ -126,15 +126,7 @@ recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
 
 Un solo programa a la vez puede recibir las notificaciones. Mientras exista un panel de
 Plasma con bandeja del sistema, las recibe y muestra ese panel, y el historial de la
-barra queda vacío. Al quitarlo, `plasmashell` las sigue recibiendo sin mostrarlas hasta
-que se reinicia, y la barra solo las toma al arrancar. Por eso, después de quitar el
-panel hay que cerrar la sesión y volver a entrar, o ejecutar:
-
-```bash
-systemctl --user restart plasma-plasmashell.service
-os/linux/kde/setup-bar.sh --execute
-```
-
-La barra no tiene lista de ventanas ni aplicaciones ancladas, por lo que `Meta+1` …
-`Meta+9` dejan de funcionar sin el panel. La
-[tarea pendiente](../../../../TODO.md#desktop-trial) define cuándo retirarlo.
+barra queda vacío. [`setup-dock.sh`](../../kde/README.md#dock) quita esa bandeja y deja el
+panel como un dock que se oculta solo. Después reinicia `plasmashell` y la barra, porque
+`plasmashell` no suelta las notificaciones hasta que se reinicia y la barra solo las toma
+al arrancar.

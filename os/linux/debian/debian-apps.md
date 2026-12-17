@@ -139,6 +139,8 @@ Con las herramientas instaladas, desde la raíz del clon:
    [Debian Shortcuts](shortcuts.md).
 7. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
    [Quickshell Bar](../wayland/quickshell/README.md#install).
+8. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
+   [Dock](../kde/README.md#dock).
 
 ## Adding a Tool
 

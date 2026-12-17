@@ -60,13 +60,12 @@ los ADR.
     sin reemplazar enlaces ni activar servicios de una en la otra.
 
 - [ ] **Completar la barra superior de Plasma y retirar el panel inferior.**
-  - Alcance: [barra de Quickshell](os/linux/wayland/quickshell/README.md) en
-    Debian. La bandeja y las notificaciones están implementadas; falta decidir
-    si se agrega una lista de ventanas y retirar el panel.
-  - Motivo: mientras exista el panel, las notificaciones las muestra Plasma y no
-    la barra. Sin él se pierden la lista de ventanas y `Meta+1` … `Meta+9`.
-  - Cierre: se decide si hace falta la lista de ventanas, y la sesión se usa sin
-    el panel tras reiniciar, con las notificaciones en la barra.
+  - Alcance: [barra de Quickshell](os/linux/wayland/quickshell/README.md) y
+    [dock](os/linux/kde/README.md#dock) en Debian. El dock reemplaza al panel y hace de
+    lista de ventanas; las notificaciones las muestra la barra.
+  - Motivo: falta comprobar que la sesión arranca igual después de reiniciar.
+  - Cierre: tras reiniciar, el dock se oculta y aparece en el borde inferior, la barra
+    muestra las notificaciones, y `Meta+V` y `Meta+1` … `Meta+9` funcionan.
 
 - [ ] **Probar Krohnkite para el mosaico de ventanas en Plasma.**
   - Alcance: [Krohnkite](https://codeberg.org/anametologin/Krohnkite), script de

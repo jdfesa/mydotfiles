@@ -22,6 +22,30 @@ os/linux/kde/setup-bar.sh
 os/linux/kde/setup-bar.sh --execute
 ```
 
+## Dock
+
+[`setup-dock.sh`](setup-dock.sh) convierte el panel inferior de Plasma en un dock: solo
+las aplicaciones ancladas, las abiertas y el portapapeles, centrado y oculto hasta que el
+puntero llega al borde inferior de la pantalla.
+
+```bash
+os/linux/kde/setup-dock.sh
+os/linux/kde/setup-dock.sh --execute
+```
+
+Reutiliza el panel existente, así que conserva lo que ya estaba anclado, y los demás
+widgets los reemplaza la [barra superior](#top-bar). Se puede repetir sin efectos
+adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock → anclar o
+desanclar, y arrastrar para ordenar; `Meta+1` … `Meta+9` las abre en ese orden. Plasma
+guarda esa selección en un archivo que reescribe, por eso no se versiona.
+
+El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
+`Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
+sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`.
+
+Para volver al panel original: quitar el dock desde su modo de edición y después, con
+clic derecho en el escritorio, agregar el panel predeterminado.
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales

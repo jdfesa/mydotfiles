@@ -97,7 +97,9 @@ Atajos de Plasma que siguen activos:
 | `Meta+flechas` | acomodar la ventana en un lado o en una esquina |
 | `Meta+PgUp` / `Meta+PgDown` | maximizar / minimizar |
 | `Meta+Ctrl+←` / `Meta+Ctrl+→` | escritorio virtual anterior / siguiente |
-| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del panel |
+| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del [dock](../kde/README.md#dock) |
+| `Meta+V` | historial del portapapeles |
+| `Meta+B` | siguiente modo de energía: ahorro, equilibrado o rendimiento |
 
 ## Adding a Shortcut
 
