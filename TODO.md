@@ -68,6 +68,30 @@ los ADR.
   - Cierre: se decide si hace falta la lista de ventanas, y la sesión se usa sin
     el panel tras reiniciar, con las notificaciones en la barra.
 
+- [ ] **Probar Krohnkite para el mosaico de ventanas en Plasma.**
+  - Alcance: [Krohnkite](https://codeberg.org/anametologin/Krohnkite), script de
+    KWin para Plasma 6, en el [módulo de KDE](os/linux/kde/README.md). Se instala
+    por usuario con `kpackagetool6`; no está en los repositorios de Debian 13.
+  - Motivo: `Super`, `Super+Shift` y `Super+Ctrl` están
+    [reservados para el mosaico](os/linux/debian/shortcuts.md) y hoy nada los usa.
+    Los atajos predeterminados de Krohnkite chocan con `Meta+T`, `Meta+Return`,
+    `Meta+Ctrl+H` (Kitty), `Meta+L` (bloqueo) y `Meta+D` (escritorio).
+  - Cierre: atajos sin conflictos, asignados con `apply-shortcuts.sh` y registrados;
+    configuración e instalación reproducibles; y uso comprobado con la barra
+    superior, varios escritorios y ventanas flotantes tras reiniciar la sesión.
+
+- [ ] **Probar esquinas redondeadas en las ventanas de Plasma.**
+  - Alcance: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners),
+    efecto compilado para KWin. El proyecto prueba Debian 13 con Plasma 6.3 y ofrece
+    un `.deb`; también se compila con `kwin-dev`. No está en los repositorios de
+    Debian 13.
+  - Motivo: solo carga en la versión de KWin para la que se compiló. Con el `.deb`,
+    `apt upgrade` retiene las actualizaciones de KWin y `apt full-upgrade` quita el
+    efecto.
+  - Cierre: se elige entre `.deb` y compilación, con la forma de actualizarlo y de
+    quitarlo documentada; radio y borde siguen el [tema de la barra](os/linux/wayland/quickshell/bar/Theme.qml);
+    y el escritorio arranca bien con el efecto y sin él.
+
 - [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
     capa macOS, sin modificar Linux, tmux ni los atajos existentes.

@@ -68,6 +68,9 @@ requiere un alcance propio, validación y aceptación antes de integrarse.
 - **Stow, Yabai, Warp y frameworks de Zsh:** no tienen una adopción programada en
   este roadmap. Una reconsideración debe justificar una necesidad concreta y
   documentar convivencia o sustitución, verificación y recuperación.
+- **Krohnkite y KDE Rounded Corners:** candidatos para el mosaico y las esquinas
+  de las ventanas en Plasma. Se prueban en Debian según las
+  [tareas del escritorio](TODO.md#desktop-trial) antes de sumarlos al perfil.
 - **Plugins y nuevas capas de Hyprland:** se ensayan en el canary; no se activan
   implícitamente en perfiles estables ni se trasladan a macOS.
 
