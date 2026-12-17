@@ -71,6 +71,7 @@ printf '\nManual installs, checked but never installed here:\n'
 report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
 report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
 report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
+report_manual 'Quickshell' quickshell test -x /usr/bin/quickshell
 
 if (( execute == 0 )); then
   printf '\nPLAN_ONLY: no packages changed.\n'

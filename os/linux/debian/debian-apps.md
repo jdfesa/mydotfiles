@@ -20,6 +20,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 5 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
 | 6 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
 | 7 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 8 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [Quickshell](#quickshell) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -44,8 +45,8 @@ instala ni falla por ellas.
 
 ## Manual Installs
 
-Cada una se instala sin `sudo` en `~/.local` y no se actualiza sola: para
-actualizar se repiten los mismos pasos. `~/.local/bin` tiene que estar en el
+Salvo [Quickshell](#quickshell), cada una se instala sin `sudo` en `~/.local` y
+no se actualiza sola: para actualizar se repiten los mismos pasos. `~/.local/bin` tiene que estar en el
 `PATH` de la sesión gráfica, no solo en el del shell; ver
 [Login Shell](README.md#login-shell).
 
@@ -116,6 +117,24 @@ cp x/MesloLGMNerdFontMono-*.ttf ~/.local/share/fonts/MesloNerdFontMono/
 fc-cache -f ~/.local/share/fonts/MesloNerdFontMono
 fc-match 'MesloLGM Nerd Font Mono'
 ```
+
+### Quickshell
+
+Dibuja la [barra superior](../wayland/quickshell/README.md) de Plasma. Debian 13
+solo lo ofrece en `trixie-backports`, que un sistema nuevo no trae habilitado;
+por eso `install-apps.sh` lo comprueba pero no lo instala:
+
+```bash
+echo 'deb https://deb.debian.org/debian trixie-backports main' | sudo tee /etc/apt/sources.list.d/trixie-backports.list
+sudo apt-get update
+sudo apt-get install quickshell/trixie-backports
+quickshell --version
+```
+
+Habilitar backports no actualiza otros paquetes: APT solo toma de ahí lo que se
+pide de forma explícita y, después, las actualizaciones de esos paquetes. El
+paquete exige la versión exacta de Qt con la que se compiló, así que APT avisa
+del conflicto en lugar de dejar la barra rota tras un cambio de Qt.
 
 ## Configuration
 
