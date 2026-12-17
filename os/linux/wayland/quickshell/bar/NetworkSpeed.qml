@@ -20,16 +20,37 @@ Block {
         updateRateLimit: 2000
     }
 
-    Column {
+    component Speed: Row {
+        id: row
+
+        property string icon
+        property real bits
+
+        spacing: Theme.gap
+
         Label {
-            text: "\u{f0120} " + human(download.value ?? 0)
+            height: value.height
+            verticalAlignment: Text.AlignVCenter
+            text: row.icon
             color: Theme.green
-            font.pixelSize: Theme.smallSize
+            font.pixelSize: Theme.smallSize + 6
         }
         Label {
-            text: "\u{f011d} " + human(upload.value ?? 0)
+            id: value
+            text: human(row.bits)
             color: Theme.green
-            font.pixelSize: Theme.smallSize
+            font.pixelSize: Theme.smallSize + 1
+        }
+    }
+
+    Column {
+        Speed {
+            icon: "\u{f0120}"
+            bits: download.value ?? 0
+        }
+        Speed {
+            icon: "\u{f011d}"
+            bits: upload.value ?? 0
         }
     }
 }
