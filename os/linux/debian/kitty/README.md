@@ -6,9 +6,16 @@ capas existentes sin modificarlas:
 
 - los modificadores y atajos del [entrypoint Linux](../../kitty/README.md)
   (`kitty_mod super+alt`, `Ctrl+Shift+C/V`, navegación hacia Neovim y tmux),
-  que a su vez carga la base `shared/kitty/common.conf`;
+  que a su vez carga la base `shared/kitty/common.conf`, más la navegación de
+  pestañas con `hjkl` descrita en [Debian Shortcuts](../shortcuts.md);
 - la [apariencia de macOS](../../../macos/kitty/README.md#appearance): paleta,
   opacidad y estela Blaze.
+
+La fuente es MesloLGM Nerd Font Mono a 11.5, en lugar de JetBrains Mono a 15
+de la base compartida. Meslo deriva de Menlo y se parece más a la terminal de
+macOS. macOS calcula los puntos a 72 dpi y Linux a 96, así que 11.5 aquí se ve
+de un tamaño parecido a 15 en macOS. Kitty trae los íconos de Nerd Font
+incorporados, por lo que los de Starship se ven con cualquier fuente.
 
 A diferencia de macOS, Debian conserva la barra de título de la ventana. En
 Plasma, `hide_window_decorations yes` obliga a Kitty a usar decoraciones propias
@@ -26,7 +33,7 @@ incluyen `debian-kde` y `debian-sway`.
 | Dependencia | Motivo | Instalación |
 |---|---|---|
 | Kitty ≥ 0.49 | `custom_shaders` de la estela Blaze; Debian 13 empaqueta 0.41 | [binario oficial en `~/.local`](../debian-apps.md#kitty) |
-| JetBrainsMono Nerd Font Mono | `font_family` de la base compartida | [Nerd Fonts en `~/.local`](../debian-apps.md#font) |
+| MesloLGM Nerd Font Mono | `font_family` del entrypoint de Debian | [Nerd Fonts en `~/.local`](../debian-apps.md#font) |
 | Zsh | la base abre `zsh --login` | [`install-apps.sh`](../debian-apps.md#apt-packages) |
 
 `~/.local/bin` tiene que estar en el `PATH` de la sesión gráfica, no solo en el

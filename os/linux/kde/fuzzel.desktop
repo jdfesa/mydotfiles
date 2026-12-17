@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Fuzzel
+Comment=Application launcher, opened with Super+Space
+Exec=fuzzel
+Icon=system-search
+NoDisplay=true

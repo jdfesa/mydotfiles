@@ -25,6 +25,7 @@ packages=(
   starship   # prompt configured by shared/starship
   shellcheck # used by scripts/lint-shell
   kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
+  fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
 )
 
 # shellcheck source=/dev/null
@@ -69,7 +70,7 @@ report_manual() {
 printf '\nManual installs, checked but never installed here:\n'
 report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
 report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
-report_manual 'JetBrainsMono Nerd Font Mono' font fc-list -q 'JetBrainsMono Nerd Font Mono'
+report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
 
 if (( execute == 0 )); then
   printf '\nPLAN_ONLY: no packages changed.\n'
