@@ -4,6 +4,8 @@
 @include layers/debian-fuzzel
 # Plasma binds Super+Space to this entry; see os/linux/kde/apply-shortcuts.sh.
 os/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop
+# Same for Super+B, which asks the top bar for the next power mode.
+os/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop
 # Top bar; see os/linux/wayland/quickshell/README.md. The desktop entry starts it
 # with the session, and from applications/ it lets KWin share the window list.
 os/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar

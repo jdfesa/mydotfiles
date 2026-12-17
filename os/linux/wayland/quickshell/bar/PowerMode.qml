@@ -1,7 +1,8 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell.Services.UPower
 
-// Plasma's power mode. Click: choose it. Super+B, from Plasma, cycles the modes.
+// Plasma's power mode. Click: choose it. Super+B: next one, with its name below.
 Block {
     id: root
 
@@ -12,7 +13,10 @@ Block {
     ]
     readonly property var mode: modes.find(m => m.profile === PowerProfiles.profile)
 
-    onClicked: Menus.toggle(menu)
+    onClicked: {
+        name.visible = false;
+        Menus.toggle(menu);
+    }
 
     Menu {
         id: menu
@@ -33,6 +37,33 @@ Block {
                 checked: modelData.profile === PowerProfiles.profile
                 onClicked: PowerProfiles.profile = modelData.profile
             }
+        }
+    }
+
+    TimedPopup {
+        id: name
+        anchor.item: root
+
+        RowLayout {
+            Layout.margins: Theme.gap
+            spacing: Theme.margin
+
+            Label {
+                text: root.mode.icon
+                color: root.mode.color
+                font.pixelSize: Theme.iconSize
+            }
+            Label {
+                text: root.mode.name
+                color: root.mode.color
+            }
+        }
+    }
+    Connections {
+        target: PowerKey
+
+        function onPressed(): void {
+            name.show();
         }
     }
 

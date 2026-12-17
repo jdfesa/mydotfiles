@@ -25,6 +25,7 @@ cleared=(
   'plasmashell|cycle-panels|Super+Alt+P'
   'plasmashell|manage activities|Super+Q'
   'kwin|KrohnkiteTileLayout|Super+T'
+  'org_kde_powerdevil|powerProfile|Super+B'
 )
 
 # component|action|keys|Qt key codes, which is what Plasma stores. Runs after
@@ -35,6 +36,7 @@ assigned=(
   'kwin|Window Close|Alt+F4 and Super+Q|[([150994995, 0, 0, 0],), ([268435537, 0, 0, 0],)]'
   'kitty.desktop|_launch|Super+Enter|[([285212676, 0, 0, 0],)]'
   'fuzzel.desktop|_launch|Super+Space|[([268435488, 0, 0, 0],)]'
+  'power-mode.desktop|_launch|Super+B|[([268435522, 0, 0, 0],)]'
   'ksmserver|Lock Session|Super+Ctrl+Q and Screensaver|[([335544401, 0, 0, 0],), ([16777402, 0, 0, 0],)]'
   'kwin|KrohnkiteFocusRight|Super+L|[([268435532, 0, 0, 0],)]'
   'kwin|KrohnkiteSetMaster|Super+Shift+Enter|[([318767108, 0, 0, 0],)]'

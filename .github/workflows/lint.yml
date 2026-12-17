@@ -82,7 +82,7 @@ jobs:
           base=$'shared/starship/starship.toml|$HOME/.config/starship.toml\nshared/zsh/zshrc|$HOME/.zshrc\nos/linux/debian/zsh/zprofile|$HOME/.zprofile'
           kitty=$'\nos/linux/debian/kitty/kitty.conf|$HOME/.config/kitty/kitty.conf\nshared/kitty/pass_keys.py|$HOME/.config/kitty/pass_keys.py'
           fuzzel=$'\nos/linux/wayland/fuzzel/fuzzel.ini|$HOME/.config/fuzzel/fuzzel.ini'
-          launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop'
+          launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop\nos/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop'
           bar=$'\nos/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar\nos/linux/kde/quickshell-bar.desktop|$HOME/.config/autostart/quickshell-bar.desktop\nos/linux/kde/quickshell-bar.desktop|$HOME/.local/share/applications/quickshell-bar.desktop'
           for profile in debian-workstation debian-kde debian-sway; do
             expected=$base
@@ -96,6 +96,7 @@ jobs:
           test -L "$test_home/.config/kitty/kitty.conf"
           test -L "$test_home/.config/fuzzel/fuzzel.ini"
           test -L "$test_home/.local/share/applications/fuzzel.desktop"
+          test -L "$test_home/.local/share/applications/power-mode.desktop"
           test -L "$test_home/.config/quickshell/bar"
           test -L "$test_home/.config/autostart/quickshell-bar.desktop"
           test -L "$test_home/.local/share/applications/quickshell-bar.desktop"

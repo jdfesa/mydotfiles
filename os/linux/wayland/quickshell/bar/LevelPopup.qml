@@ -3,24 +3,15 @@ import QtQuick.Controls.Basic as Controls
 import QtQuick.Layouts
 import Quickshell.Services.Pipewire
 
-// Level slider below a block, in place of Plasma's popup in the middle of the
-// screen. Any change of level or mute opens it, also from the keyboard.
-Menu {
+// Level slider below a block. Any change of level or mute opens it, also from
+// the keyboard.
+TimedPopup {
     id: root
 
     required property PwNode node
     readonly property string level: node?.ready && node.audio ? `${Math.round(node.audio.volume * 100)} ${node.audio.muted}` : ""
     property string previous: ""
 
-    function show(): void {
-        if (Menus.current?.visible)
-            return;
-        visible = true;
-        if (!hover.hovered)
-            timeout.restart();
-    }
-
-    grabFocus: false
     onLevelChanged: {
         // The first value of a device is not a change.
         if (previous && level)
@@ -28,20 +19,9 @@ Menu {
         previous = level;
     }
 
-    Timer {
-        id: timeout
-        interval: 2000
-        running: root.visible && !hover.hovered
-        onTriggered: root.visible = false
-    }
-
     RowLayout {
         Layout.margins: Theme.gap
         spacing: Theme.margin
-
-        HoverHandler {
-            id: hover
-        }
 
         Controls.Slider {
             id: slider

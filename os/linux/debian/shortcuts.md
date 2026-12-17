@@ -66,6 +66,7 @@ asigna los de la segunda.
 | `Meta+Alt+P` | foco entre paneles | Kitty: prefijo de los *hints* |
 | `Meta+Q` | selector de actividades | Plasma: cerrar la ventana |
 | `Meta+T` | mosaico simple de Krohnkite | Kitty: nueva pestaña |
+| `Meta+B` | siguiente modo de energía, con un cartel en el centro | Barra superior: lo mismo, con el cartel debajo de su ícono |
 | `Meta+L` | bloquear la sesión, que pasa a `Meta+Ctrl+Q` | Krohnkite: enfocar a la derecha |
 
 ### Assigned Shortcuts
@@ -75,6 +76,7 @@ asigna los de la segunda.
 | `Meta+Q`, además de `Alt+F4` | cerrar la ventana enfocada, en cualquier aplicación |
 | `Meta+Return` | abrir Kitty, la terminal predeterminada |
 | `Meta+Space` | abrir Fuzzel, el lanzador de aplicaciones |
+| `Meta+B` | siguiente modo de energía (ahorro, equilibrado, rendimiento), que muestra la [barra superior](../wayland/quickshell/README.md#layout) |
 | `Meta+Ctrl+Q`, además de la tecla de bloqueo | bloquear la sesión, como `Ctrl+Cmd+Q` en macOS |
 
 ## Window Tiling
@@ -117,7 +119,6 @@ Atajos de Plasma que siguen activos:
 | `Meta+Ctrl+←` / `Meta+Ctrl+→` | escritorio virtual anterior / siguiente |
 | `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del [dock](../kde/README.md#dock) |
 | `Meta+V` | historial del portapapeles |
-| `Meta+B` | siguiente modo de energía: ahorro, equilibrado o rendimiento |
 
 ## Adding a Shortcut
 

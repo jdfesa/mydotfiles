@@ -54,9 +54,16 @@ done
 ```
 
 El modo de energía es el de Plasma, que lo aplica con `power-profiles-daemon` y lo
-guarda. `Super+B` pasa al siguiente y muestra su nombre en el centro de la pantalla; es un
-atajo de Plasma y no depende del panel inferior. Cambia cuánto prioriza el procesador la
-velocidad sobre el consumo: en una PC de escritorio, equilibrado alcanza para casi todo.
+guarda. Cambia cuánto prioriza el procesador la velocidad sobre el consumo: en una PC de
+escritorio, equilibrado alcanza para casi todo. `Super+B` pasa al siguiente y muestra su
+nombre debajo del ícono durante dos segundos. Plasma no permite apagar su propio cartel,
+el del centro de la pantalla, sin apagar todos los demás; por eso
+[`apply-shortcuts.sh`](../../kde/apply-shortcuts.sh) le quita el atajo y se lo da a
+[`power-mode.desktop`](../../kde/power-mode.desktop), que llama a la barra:
+
+```bash
+quickshell -c bar ipc call powerMode next
+```
 
 Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo del
 extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la

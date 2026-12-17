@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Next Power Mode
+Comment=Next power mode, shown by the top bar, with Super+B
+Exec=quickshell -c bar ipc call powerMode next
+Icon=battery-profile-performance
+StartupNotify=false
+NoDisplay=true
