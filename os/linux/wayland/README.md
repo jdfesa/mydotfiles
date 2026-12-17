@@ -13,7 +13,8 @@ no heredan esa capa.
 
 - `waybar/`: barra modular;
 - `mako/`: daemon de notificaciones;
-- `wofi/`: launcher de aplicaciones;
+- `wofi/`: launcher de aplicaciones de Hyprland;
+- `fuzzel/`: launcher de aplicaciones de Debian, en Plasma y Sway;
 - `scripts/wayland-screenshot`: captura con Grim, Slurp y wl-clipboard;
 - `scripts/wayland-power-menu`: menu de bloqueo, salida y energia.
 

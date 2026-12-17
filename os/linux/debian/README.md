@@ -3,21 +3,22 @@
 Esta carpeta se reserva para diferencias de Debian, como paquetes de APT y
 rutas propias de la distribución. [`debian-apps.md`](debian-apps.md) registra
 cada herramienta instalada, en orden, con su comando; [`install-apps.sh`](install-apps.sh)
-instala las que vienen de APT. No hay inventario de hardware. La única
-configuración gráfica que despliegan los perfiles de sesión es
-[Kitty](kitty/README.md), igual en Plasma y en Sway.
+instala las que vienen de APT. No hay inventario de hardware. Los perfiles de
+sesión despliegan [Kitty](kitty/README.md) y [Fuzzel](../wayland/fuzzel/fuzzel.ini),
+iguales en Plasma y en Sway; los atajos están en [Debian Shortcuts](shortcuts.md).
 
 ## Profile Tree
 
 ```text
 debian-workstation            → layers/shared-terminal → ~/.config/starship.toml
 │                             → ~/.zshrc, ~/.zprofile
-├── debian-kde                → KDE Plasma sobre Wayland + layers/debian-kitty
-└── debian-sway               → Sway sobre Wayland (opcional) + layers/debian-kitty
+├── debian-kde                → KDE Plasma sobre Wayland + layers/debian-kitty, layers/debian-fuzzel
+│                             → ~/.local/share/applications/fuzzel.desktop
+└── debian-sway               → Sway sobre Wayland (opcional) + layers/debian-kitty, layers/debian-fuzzel
 ```
 
 Los dos perfiles de sesión incluyen la misma base, con Starship y Zsh, y la
-misma capa de Kitty. Enlazan configuración, pero **no instalan programas** ni
+mismas capas de Kitty y Fuzzel. Enlazan configuración, pero **no instalan programas** ni
 cambian la sesión de inicio: los programas se instalan según
 [Debian Apps](debian-apps.md). El shell de login
 se cambia aparte, como indica [Login Shell](#login-shell). Los enlaces son

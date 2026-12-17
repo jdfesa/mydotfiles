@@ -255,6 +255,14 @@ for key in ("foreground", "background", "cursor", "active_tab_background"):
 for key in ("background_opacity", "background_blur", "custom_shaders", "startup_session"):
     require(getattr(debian, key) == getattr(macos, key), "Debian " + key)
 require(debian.hide_window_decorations == 0, "Debian must keep Plasma title bars")
+require(debian.confirm_os_window_close[0] == 2, "Debian must confirm closing several tabs")
+require(debian.font_family.created_from_string == "MesloLGM Nerd Font Mono" and debian.font_size == 11.5,
+        "Debian must use Meslo at 11.5")
+for shortcut, action in (("super+alt+h", "previous_tab"), ("super+alt+l", "next_tab"),
+                         ("super+alt+j", "scroll_line_down"), ("super+alt+k", "scroll_line_up"),
+                         ("super+t", "new_tab_with_cwd"), ("super+w", "close_tab")):
+    mapping = effective_mapping(debian, shortcut)
+    require(mapping is not None and mapping.definition.startswith(action), "Debian " + shortcut)
 require(debian.kitty_mod == linux.kitty_mod, "Debian modifiers")
 for shortcut in ("ctrl+h", "ctrl+j", "ctrl+k", "ctrl+l", "ctrl+shift+v"):
     mapping = effective_mapping(debian, shortcut)

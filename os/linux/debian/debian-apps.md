@@ -16,9 +16,10 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 1 | Git, curl, GnuPG, xz | APT | [`install-apps.sh`](#apt-packages) |
 | 2 | Zsh, Starship, ShellCheck | APT | [`install-apps.sh`](#apt-packages) |
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
-| 4 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 5 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 6 | JetBrainsMono Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
+| 5 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 6 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 7 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -93,25 +94,27 @@ aviso y abre sin la estela Blaze.
 
 ### Font
 
-JetBrainsMono Nerd Font Mono, la fuente de la configuración de Kitty, desde el
-release oficial de Nerd Fonts y verificando el checksum:
+MesloLGM Nerd Font Mono, la fuente de Kitty y Fuzzel en Debian, desde el
+release oficial de Nerd Fonts y verificando el checksum. Meslo deriva de Menlo,
+la fuente monoespaciada clásica de macOS:
 
 ```bash
 TAG=$(curl -s https://api.github.com/repos/ryanoasis/nerd-fonts/releases/latest | grep -m1 '"tag_name"' | cut -d'"' -f4)
 cd "$(mktemp -d)"
-curl -sSLO https://github.com/ryanoasis/nerd-fonts/releases/download/$TAG/JetBrainsMono.tar.xz
+curl -sSLO https://github.com/ryanoasis/nerd-fonts/releases/download/$TAG/Meslo.tar.xz
 curl -sSLO https://github.com/ryanoasis/nerd-fonts/releases/download/$TAG/SHA-256.txt
-grep ' JetBrainsMono.tar.xz$' SHA-256.txt | sha256sum -c -
+grep ' Meslo.tar.xz$' SHA-256.txt | sha256sum -c -
 ```
 
-Solo si `sha256sum` responde `OK`, se instala la variante `Mono`:
+Solo si `sha256sum` responde `OK`, se instala la variante `LGM` (interlineado
+medio) en su versión `Mono`:
 
 ```bash
-mkdir -p x ~/.local/share/fonts/JetBrainsMonoNerdFontMono
-tar -xJf JetBrainsMono.tar.xz -C x
-cp x/JetBrainsMonoNerdFontMono-*.ttf ~/.local/share/fonts/JetBrainsMonoNerdFontMono/
-fc-cache -f ~/.local/share/fonts/JetBrainsMonoNerdFontMono
-fc-match 'JetBrainsMono Nerd Font Mono'
+mkdir -p x ~/.local/share/fonts/MesloNerdFontMono
+tar -xJf Meslo.tar.xz -C x
+cp x/MesloLGMNerdFontMono-*.ttf ~/.local/share/fonts/MesloNerdFontMono/
+fc-cache -f ~/.local/share/fonts/MesloNerdFontMono
+fc-match 'MesloLGM Nerd Font Mono'
 ```
 
 ## Configuration
@@ -124,6 +127,8 @@ Con las herramientas instaladas, desde la raíz del clon:
    `scripts/link debian-kde`.
 4. Zsh como shell de login: [Login Shell](README.md#login-shell).
 5. Kitty como terminal de Plasma: [Default Terminal](../kde/README.md#default-terminal).
+6. Atajos de Plasma: `os/linux/kde/apply-shortcuts.sh --execute`; ver
+   [Debian Shortcuts](shortcuts.md).
 
 ## Adding a Tool
 

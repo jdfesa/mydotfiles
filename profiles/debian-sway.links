@@ -1,3 +1,4 @@
 # Optional Sway session. No compositor settings managed before native validation.
 @include debian-workstation
 @include layers/debian-kitty
+@include layers/debian-fuzzel

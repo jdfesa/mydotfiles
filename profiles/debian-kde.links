@@ -1,3 +1,6 @@
 # KDE Plasma on Wayland. No Plasma settings managed before native validation.
 @include debian-workstation
 @include layers/debian-kitty
+@include layers/debian-fuzzel
+# Plasma binds Super+Space to this entry; see os/linux/kde/apply-shortcuts.sh.
+os/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop

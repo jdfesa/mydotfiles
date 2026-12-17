@@ -1,0 +1,2 @@
+# Debian Fuzzel launcher, shared by the Plasma and Sway sessions.
+os/linux/wayland/fuzzel/fuzzel.ini|$HOME/.config/fuzzel/fuzzel.ini
