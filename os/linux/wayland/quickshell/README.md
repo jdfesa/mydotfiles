@@ -23,7 +23,7 @@ Cada bloque tiene su archivo:
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | monitor del sistema | monitor del sistema | |
-| [`Volume`](bar/Volume.qml) | volumen de la salida | silencia la salida | dispositivos de audio | volumen ±5 % |
+| [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma | lo activa o desactiva | lo activa o desactiva | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
@@ -39,6 +39,17 @@ el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y 85°.
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
+
+El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
+del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
+los dos segundos si el puntero no está encima. Reemplaza los carteles que Plasma
+muestra en el centro de la pantalla. Para recuperarlos:
+
+```bash
+for key in VolumeOsd MuteOsd MicrophoneSensitivityOsd; do
+  kwriteconfig6 --notify --file plasmaparc --group General --key "$key" --delete
+done
+```
 
 El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual
 que en la [barra de macOS](../../../macos/sketchybar/README.md). Se actualiza cada 20
@@ -60,17 +71,28 @@ pero tampoco funciona completa en otro escritorio.
 - KWin solo comparte la lista de ventanas con los programas que la piden en un
   archivo `.desktop` de aplicaciones, identificados por su ruta completa. Por eso
   el perfil enlaza [`quickshell-bar.desktop`](../../kde/quickshell-bar.desktop)
-  también en `~/.local/share/applications`. El permiso se lee al conectar: tras
-  enlazarlo hay que reiniciar la barra.
+  también en `~/.local/share/applications`. El permiso se lee al conectar, por lo que
+  `setup-bar.sh` reinicia la barra después de enlazarlo.
 - `Meters` usa `gpu/gpu1`. En un equipo con otra GPU, el identificador se busca con
   `busctl --user --json=short call org.kde.ksystemstats1 /org/kde/ksystemstats1 org.kde.ksystemstats1 allSensors`.
 
 ## Install
 
-Quickshell está en `trixie-backports`; los pasos están en
-[Debian Apps](../../debian/debian-apps.md#quickshell). El perfil `debian-kde`
-enlaza la configuración y el [inicio automático](../../kde/quickshell-bar.desktop),
-que solo actúa en Plasma y se omite si Quickshell no está instalado.
+En un sistema nuevo, desde la raíz del clon y dentro de una sesión de Plasma:
+
+```bash
+os/linux/debian/install-apps.sh --execute
+os/linux/kde/setup-bar.sh --execute
+```
+
+El primero instala Quickshell junto con los demás paquetes de
+[Debian Apps](../../debian/debian-apps.md#apt-packages); la fuente de los íconos se
+instala [a mano](../../debian/debian-apps.md#font).
+[`setup-bar.sh`](../../kde/setup-bar.sh) enlaza el perfil `debian-kde`, apaga los
+carteles de volumen de Plasma y abre la barra, o la reinicia si ya estaba abierta. Se
+puede repetir sin efectos adversos y, sin `--execute`, solo muestra lo que haría.
+Desde el siguiente inicio de sesión, la barra
+[arranca sola](../../kde/quickshell-bar.desktop).
 
 ## Use
 

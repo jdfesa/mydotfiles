@@ -17,10 +17,10 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 2 | Zsh, Starship, ShellCheck | APT | [`install-apps.sh`](#apt-packages) |
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
 | 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
-| 5 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 6 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 7 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
-| 8 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [Quickshell](#quickshell) |
+| 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
+| 6 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 7 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 8 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -39,14 +39,21 @@ fuentes de APT, muestra cuáles faltan y no cambia nada. Con `--execute` ejecuta
 instalar. Si un paquete deja de existir, el script se detiene antes de usar
 `sudo`.
 
+Quickshell es la excepción: Debian 13 solo lo ofrece en `trixie-backports`, que un
+sistema nuevo no trae habilitado. Si falta, `--execute` agrega esa fuente oficial
+en `/etc/apt/sources.list.d/`. No actualiza otros paquetes: APT solo toma de ahí lo
+que no existe en otra fuente o se pide de forma explícita. El paquete exige la
+versión exacta de Qt con la que se compiló, así que APT avisa del conflicto en lugar
+de dejar la barra rota tras un cambio de Qt.
+
 El script también comprueba las [instalaciones manuales](#manual-installs): las
 informa como presentes o le indica la sección que hay que seguir, pero nunca las
 instala ni falla por ellas.
 
 ## Manual Installs
 
-Salvo [Quickshell](#quickshell), cada una se instala sin `sudo` en `~/.local` y
-no se actualiza sola: para actualizar se repiten los mismos pasos. `~/.local/bin` tiene que estar en el
+Cada una se instala sin `sudo` en `~/.local` y no se actualiza sola: para
+actualizar se repiten los mismos pasos. `~/.local/bin` tiene que estar en el
 `PATH` de la sesión gráfica, no solo en el del shell; ver
 [Login Shell](README.md#login-shell).
 
@@ -118,24 +125,6 @@ fc-cache -f ~/.local/share/fonts/MesloNerdFontMono
 fc-match 'MesloLGM Nerd Font Mono'
 ```
 
-### Quickshell
-
-Dibuja la [barra superior](../wayland/quickshell/README.md) de Plasma. Debian 13
-solo lo ofrece en `trixie-backports`, que un sistema nuevo no trae habilitado;
-por eso `install-apps.sh` lo comprueba pero no lo instala:
-
-```bash
-echo 'deb https://deb.debian.org/debian trixie-backports main' | sudo tee /etc/apt/sources.list.d/trixie-backports.list
-sudo apt-get update
-sudo apt-get install quickshell/trixie-backports
-quickshell --version
-```
-
-Habilitar backports no actualiza otros paquetes: APT solo toma de ahí lo que se
-pide de forma explícita y, después, las actualizaciones de esos paquetes. El
-paquete exige la versión exacta de Qt con la que se compiló, así que APT avisa
-del conflicto en lugar de dejar la barra rota tras un cambio de Qt.
-
 ## Configuration
 
 Con las herramientas instaladas, desde la raíz del clon:
@@ -148,6 +137,8 @@ Con las herramientas instaladas, desde la raíz del clon:
 5. Kitty como terminal de Plasma: [Default Terminal](../kde/README.md#default-terminal).
 6. Atajos de Plasma: `os/linux/kde/apply-shortcuts.sh --execute`; ver
    [Debian Shortcuts](shortcuts.md).
+7. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
+   [Quickshell Bar](../wayland/quickshell/README.md#install).
 
 ## Adding a Tool
 

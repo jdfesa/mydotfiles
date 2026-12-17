@@ -26,6 +26,7 @@ packages=(
   shellcheck # used by scripts/lint-shell
   kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
+  quickshell # Plasma top bar; Debian 13 only has it in backports, see below
 )
 
 # shellcheck source=/dev/null
@@ -39,6 +40,14 @@ unavailable=()
 for package in "${packages[@]}"; do
   apt-cache show "$package" >/dev/null 2>&1 || unavailable+=("$package")
 done
+
+# APT takes nothing else from backports unless it is asked to.
+backports_list=/etc/apt/sources.list.d/$VERSION_CODENAME-backports.list
+enable_backports=0
+if [[ ${unavailable[*]} == quickshell ]]; then
+  enable_backports=1
+  unavailable=()
+fi
 (( ${#unavailable[@]} == 0 )) || {
   printf 'ERROR: packages unavailable in the enabled APT sources:\n' >&2
   printf '  %s\n' "${unavailable[@]}" >&2
@@ -71,7 +80,10 @@ printf '\nManual installs, checked but never installed here:\n'
 report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
 report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
 report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
-report_manual 'Quickshell' quickshell test -x /usr/bin/quickshell
+
+if (( enable_backports )); then
+  printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"
+fi
 
 if (( execute == 0 )); then
   printf '\nPLAN_ONLY: no packages changed.\n'
@@ -79,6 +91,10 @@ if (( execute == 0 )); then
 fi
 
 sudo -v
+if (( enable_backports )); then
+  printf 'deb https://deb.debian.org/debian %s-backports main\n' "$VERSION_CODENAME" |
+    sudo tee "$backports_list" >/dev/null
+fi
 sudo apt-get update
 sudo apt-get install "${packages[@]}"
 printf '\nAPT_PACKAGES_OK\nNext steps: os/linux/debian/debian-apps.md\n'

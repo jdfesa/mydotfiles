@@ -15,6 +15,12 @@ sesión. Conserva los paneles, notificaciones y bloqueo de Plasma al probar Sway
 La barra superior es una configuración de
 [Quickshell](../wayland/quickshell/README.md), no un panel de Plasma. El perfil
 la inicia con la sesión mediante [`quickshell-bar.desktop`](quickshell-bar.desktop).
+[`setup-bar.sh`](setup-bar.sh) la deja lista en un sistema nuevo:
+
+```bash
+os/linux/kde/setup-bar.sh
+os/linux/kde/setup-bar.sh --execute
+```
 
 ## Shortcuts
 
