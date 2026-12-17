@@ -10,6 +10,12 @@ qué archivos reescribe el escritorio. Selecciona solo preferencias
 reproducibles; no enlaces `~/.config` en bloque ni guardes el estado de la
 sesión. Conserva los paneles, notificaciones y bloqueo de Plasma al probar Sway.
 
+## Top Bar
+
+La barra superior es una configuración de
+[Quickshell](../wayland/quickshell/README.md), no un panel de Plasma. El perfil
+la inicia con la sesión mediante [`quickshell-bar.desktop`](quickshell-bar.desktop).
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales

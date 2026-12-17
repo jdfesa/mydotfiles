@@ -44,7 +44,7 @@ configuracion. Los perfiles superiores expresan roles completos:
 | `arch-hyprland-quattro-lab` | Hyprland estable más una sesion Lua Quattro canary aislada |
 | `arch-hyprland-preview` | Subconjunto canary ya aplicado en el laboratorio |
 | `debian-workstation` | Base mínima sin sesión gráfica: Starship y Zsh |
-| `debian-kde` | Base Debian para Plasma sobre Wayland, con [Kitty](../os/linux/debian/kitty/README.md) y Fuzzel |
+| `debian-kde` | Base Debian para Plasma sobre Wayland, con [Kitty](../os/linux/debian/kitty/README.md), Fuzzel y la [barra superior](../os/linux/wayland/quickshell/README.md) |
 | `debian-sway` | Base Debian para Sway opcional, con la misma configuración de Kitty y Fuzzel |
 
 `arch-desktop` es un alias de compatibilidad para el antiguo perfil DWM. El

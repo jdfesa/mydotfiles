@@ -59,6 +59,15 @@ los ADR.
     Plasma. Si se incorpora Sway, comprobar ambas sesiones con el mismo usuario
     sin reemplazar enlaces ni activar servicios de una en la otra.
 
+- [ ] **Completar la barra superior de Plasma y retirar el panel inferior.**
+  - Alcance: [barra de Quickshell](os/linux/wayland/quickshell/README.md) en
+    Debian. Faltan la bandeja del sistema, las notificaciones en pantalla y,
+    si se decide usarla, la lista de ventanas.
+  - Motivo: hoy solo el panel inferior ofrece esas funciones; sin él, las
+    notificaciones llegan pero no se muestran.
+  - Cierre: la barra muestra la bandeja y las notificaciones, se decide si hace
+    falta la lista de ventanas, y la sesión se usa sin el panel tras reiniciar.
+
 - [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
     capa macOS, sin modificar Linux, tmux ni los atajos existentes.
