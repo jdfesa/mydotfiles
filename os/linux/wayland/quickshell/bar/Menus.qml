@@ -6,10 +6,15 @@ import Quickshell
 Singleton {
     property var current: null
 
-    function toggle(menu: var): void {
-        const open = !menu.visible;
+    function close(): void {
         if (current)
             current.visible = false;
+        current = null;
+    }
+
+    function toggle(menu: var): void {
+        const open = !menu.visible;
+        close();
         menu.visible = open;
         current = open ? menu : null;
     }

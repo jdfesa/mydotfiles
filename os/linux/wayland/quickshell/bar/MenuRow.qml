@@ -12,7 +12,7 @@ MouseArea {
     implicitWidth: label.implicitWidth + 2 * Theme.margin
     implicitHeight: Theme.boxHeight
     hoverEnabled: true
-    onClicked: Menus.toggle(Menus.current)
+    onClicked: Menus.close()
 
     Rectangle {
         anchors.fill: parent

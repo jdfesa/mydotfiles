@@ -10,7 +10,7 @@ Block {
     Column {
         Label {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: Qt.formatDateTime(clock.date, "ddd yyMMdd")
+            text: Qt.formatDateTime(clock.date, "ddd dd-MM-yy")
             font.pixelSize: Theme.smallSize
         }
         Label {

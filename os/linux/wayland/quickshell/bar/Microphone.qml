@@ -11,9 +11,10 @@ Block {
     readonly property bool muted: source?.audio?.muted ?? true
 
     onClicked: mouse => {
-        if (mouse.button === Qt.RightButton)
+        if (mouse.button === Qt.RightButton) {
+            level.visible = false;
             Menus.toggle(menu);
-        else if (source?.audio)
+        } else if (source?.audio)
             source.audio.muted = !source.audio.muted;
     }
     onWheel: wheel => scrollVolume(source, wheel)
@@ -21,6 +22,12 @@ Block {
     AudioMenu {
         id: menu
         anchor.item: root
+    }
+
+    LevelPopup {
+        id: level
+        anchor.item: root
+        node: root.source
     }
 
     // PipeWire only reports volume and mute for tracked nodes.

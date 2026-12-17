@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell.Services.Pipewire
 
-// Click: mute the output. Wheel: 5% per step. Right click: device menu.
+// Click: level slider. Double click: mute. Wheel: 5% per step.
+// Right click: device menu.
 Block {
     id: root
 
@@ -9,9 +10,16 @@ Block {
     readonly property bool muted: sink?.audio?.muted ?? true
 
     onClicked: mouse => {
-        if (mouse.button === Qt.RightButton)
+        if (mouse.button === Qt.RightButton) {
+            level.visible = false;
             Menus.toggle(menu);
-        else if (sink?.audio)
+        } else {
+            Menus.close();
+            level.show();
+        }
+    }
+    onDoubleClicked: mouse => {
+        if (mouse.button === Qt.LeftButton && sink?.audio)
             sink.audio.muted = !sink.audio.muted;
     }
     onWheel: wheel => scrollVolume(sink, wheel)
@@ -19,6 +27,12 @@ Block {
     AudioMenu {
         id: menu
         anchor.item: root
+    }
+
+    LevelPopup {
+        id: level
+        anchor.item: root
+        node: root.sink
     }
 
     PwObjectTracker {
