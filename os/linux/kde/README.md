@@ -107,21 +107,21 @@ Cada tipo de carpeta tiene su color, definido en la lista `folders` del script:
 
 | Carpeta | Color |
 |---|---|
-| Escritorio, Documentos | azul |
-| Descargas | verde claro |
-| Imágenes | violeta |
-| Música | rojo |
+| Desktop, Documents | azul |
+| Downloads | verde claro |
+| Pictures | violeta |
+| Music | rojo |
 | Videos | naranja |
-| Público | amarillo |
-| Plantillas | lavanda |
-| Código, proyectos | verde |
+| Public | amarillo |
+| Templates | lavanda |
+| Code, Projects | verde |
 | Git | naranja oscuro |
 | GitHub | negro |
-| Juegos | violeta oscuro |
+| Games | violeta oscuro |
 
-Las demás, incluida la de inicio, siguen el color de acento de Plasma. Plasma reconoce por
+Las demás, incluida Home, siguen el color de acento de Plasma. Plasma reconoce por
 sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en Dolphin, desde
-*Propiedades*, que lo guarda en un archivo `.directory` dentro de ella. El script lo hace
+*Properties*, que lo guarda en un archivo `.directory` dentro de ella. El script lo hace
 con `~/github` si existe y todavía no tiene ese archivo.
 
 [Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
@@ -131,7 +131,7 @@ paquete conserva su propio ícono.
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales
 de Plasma del esquema de teclado de Debian. Usa la misma llamada D-Bus
-que Preferencias del sistema, así que el cambio se aplica en el momento y
+que System Settings, así que el cambio se aplica en el momento y
 Plasma lo guarda en `kglobalshortcutsrc`:
 
 ```bash
@@ -145,8 +145,8 @@ atajos está en [Debian Shortcuts](../debian/shortcuts.md).
 
 ## Default Terminal
 
-La terminal predeterminada de Plasma (Preferencias del sistema → Aplicaciones
-predeterminadas → Emulador de terminal) se guarda en `kdeglobals`. Para usar
+La terminal predeterminada de Plasma (System Settings → Default
+Applications → Terminal emulator) se guarda en `kdeglobals`. Para usar
 [Kitty](../debian/kitty/README.md):
 
 ```bash
@@ -161,6 +161,6 @@ este ajuste.
 
 `Ctrl+Alt+T` sigue abriendo Konsole: el atajo pertenece a su lanzador
 (`X-KDE-Shortcuts` en `org.kde.konsole.desktop`), no a la terminal
-predeterminada. Para moverlo, en Preferencias del sistema → Teclado → Atajos de
-teclado, quita `Ctrl+Alt+T` de Konsole y asígnalo a Kitty con «Añadir nuevo →
-Aplicación».
+predeterminada. Para moverlo, en System Settings → Keyboard →
+Shortcuts, quita `Ctrl+Alt+T` de Konsole y asígnalo a Kitty con «Add New →
+Application».

@@ -70,7 +70,7 @@ Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo de
 extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la
 oculta; la cruz la descarta también del historial. Con el puntero encima no se cierran,
 y las críticas (borde rojo) esperan un clic. La duración, las aplicaciones silenciadas
-y las excepciones de No molestar son las de Preferencias del sistema → Notificaciones.
+y las excepciones de Do Not Disturb son las de System Settings → Notifications.
 La barra las muestra solo si no lo hace un [panel de Plasma](#bottom-panel).
 
 El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual

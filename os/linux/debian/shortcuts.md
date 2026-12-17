@@ -9,7 +9,7 @@ modificador indica el alcance.
 | Aplicación | Dónde se define | Cómo se aplica |
 |---|---|---|
 | Kitty | [`kitty/kitty.conf`](kitty/kitty.conf) y las capas que incluye | enlace del perfil; `Ctrl+Super+,` recarga |
-| Plasma | [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | D-Bus, igual que Preferencias del sistema |
+| Plasma | [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | D-Bus, igual que System Settings |
 | Krohnkite | atajos por defecto y los que asigna [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | al [activar el mosaico](../kde/README.md#tiling) |
 | Fuzzel | atajos por defecto; config en [`fuzzel.ini`](../wayland/fuzzel/fuzzel.ini) | enlace del perfil |
 
@@ -135,14 +135,14 @@ Atajos de Plasma que siguen activos:
 ## Adding a Shortcut
 
 1. Comprueba que el atajo no esté en las tablas de este archivo ni en
-   Preferencias del sistema → Teclado → Atajos de teclado.
+   System Settings → Keyboard → Shortcuts.
 2. Defínelo en el archivo de la aplicación que aparece en la primera tabla. Si
    la aplicación todavía no figura, agrégala con su archivo y su forma de
    aplicarlo.
 3. Si Plasma ya usa ese atajo, agrega la acción a la lista `cleared` de
    `apply-shortcuts.sh`. Si es un atajo global de Plasma, agrégalo a la lista
    `assigned` con los códigos de tecla que Plasma guarda: asígnalo una vez en
-   Preferencias del sistema y léelos con
+   System Settings y léelos con
    `gdbus call --session --dest org.kde.kglobalaccel --object-path /kglobalaccel --method org.kde.KGlobalAccel.shortcutKeys "['<componente>', '<acción>', '', '']"`.
    Después ejecuta el script con `--execute`.
 4. Actualiza las tablas de este archivo en el mismo cambio.
