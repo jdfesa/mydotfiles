@@ -56,6 +56,35 @@ known() {
   return 1
 }
 
+component_call() {
+  gdbus call --session --dest org.kde.kglobalaccel --object-path "$1" \
+    --method "org.kde.kglobalaccel.Component.$2"
+}
+
+component_path() {
+  { accel getComponent "'$1'" 2>/dev/null || true; } | sed -n "s/^(objectpath '\(.*\)',)\$/\1/p"
+}
+
+# Keys alone are not enough: a launcher also has to be active to react.
+assigned_ok() {
+  local path
+  [[ $(accel shortcutKeys "$2") == "($3,)" ]] || return
+  [[ $1 == *.desktop ]] || return 0
+  path=$(component_path "$1")
+  [[ -n $path && $(component_call "$path" isActive) == '(true,)' ]]
+}
+
+# Register a launcher the way System Settings does: a throwaway action makes
+# Plasma load the desktop file. Registering _launch directly leaves it inactive
+# in kglobalacceld 6.3, so drop any earlier component first.
+register_launcher() {
+  local path dummy="['$1', '', '${1%.desktop}', '']"
+  path=$(component_path "$1")
+  [[ -z $path ]] || component_call "$path" cleanUp >/dev/null
+  accel doRegister "$dummy" >/dev/null
+  accel unRegister "$dummy" >/dev/null
+}
+
 desktop_file() {
   local dir
   for dir in "${XDG_DATA_HOME:-$HOME/.local/share}" /usr/local/share /usr/share; do
@@ -87,23 +116,21 @@ for entry in "${assigned[@]}"; do
   IFS='|' read -r component action key codes <<<"$entry"
   id="['$component', '$action', '', '']"
   if [[ $component == *.desktop ]]; then
-    # Plasma lists a launcher only once it has a shortcut; register it the way
-    # System Settings does.
     if ! desktop_file "$component"; then
       printf '  missing  %s; install it before assigning %s\n' "$component" "$key"
       continue
     fi
-    (( execute == 0 )) || accel doRegister "['$component', '$action', '${component%.desktop}', '${component%.desktop}']" >/dev/null
   elif ! known "$component" "$action" "$key"; then
     continue
   fi
-  if [[ $(accel shortcutKeys "$id") == "($codes,)" ]]; then
+  if assigned_ok "$component" "$id" "$codes"; then
     printf '  set      %s (%s: %s)\n' "$key" "$component" "$action"
   elif (( execute == 0 )); then
     printf '  pending  %s for %s: %s\n' "$key" "$component" "$action"
   else
+    [[ $component != *.desktop ]] || register_launcher "$component"
     accel setForeignShortcutKeys "$id" "$codes" >/dev/null
-    [[ $(accel shortcutKeys "$id") == "($codes,)" ]] || {
+    assigned_ok "$component" "$id" "$codes" || {
       printf 'ERROR: Plasma did not assign %s to %s: %s\n' "$key" "$component" "$action" >&2
       exit 1
     }
