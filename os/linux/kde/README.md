@@ -46,6 +46,32 @@ sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`.
 Para volver al panel original: quitar el dock desde su modo de edición y después, con
 clic derecho en el escritorio, agregar el panel predeterminado.
 
+## Tiling
+
+[Krohnkite](https://codeberg.org/anametologin/Krohnkite) acomoda las ventanas en mosaico.
+Se instala [a mano](../debian/debian-apps.md#krohnkite), y
+[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa:
+
+```bash
+os/linux/kde/setup-tiling.sh
+os/linux/kde/setup-tiling.sh --execute
+os/linux/kde/apply-shortcuts.sh --execute
+```
+
+Los [atajos](../debian/shortcuts.md#window-tiling) se aplican después, porque Krohnkite
+los registra al cargar. Las ventanas se separan 8 píxeles; una sola ocupa toda la
+pantalla. La barra superior se excluye: si no, Krohnkite la toma por una ventana y la
+mueve.
+
+Una ventana maximizada queda fuera del mosaico y tapa a las demás: `Meta+PgUp` la
+maximiza o la devuelve. Los diálogos flotan siempre. Para apagar el mosaico sin
+desinstalarlo, y volver a encenderlo con `setup-tiling.sh --execute`:
+
+```bash
+kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
+```
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales

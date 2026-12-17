@@ -67,17 +67,13 @@ los ADR.
   - Cierre: tras reiniciar, el dock se oculta y aparece en el borde inferior, la barra
     muestra las notificaciones, y `Meta+V` y `Meta+1` … `Meta+9` funcionan.
 
-- [ ] **Probar Krohnkite para el mosaico de ventanas en Plasma.**
-  - Alcance: [Krohnkite](https://codeberg.org/anametologin/Krohnkite), script de
-    KWin para Plasma 6, en el [módulo de KDE](os/linux/kde/README.md). Se instala
-    por usuario con `kpackagetool6`; no está en los repositorios de Debian 13.
-  - Motivo: `Super`, `Super+Shift` y `Super+Ctrl` están
-    [reservados para el mosaico](os/linux/debian/shortcuts.md) y hoy nada los usa.
-    Los atajos predeterminados de Krohnkite chocan con `Meta+T`, `Meta+Return`,
-    `Meta+Ctrl+H` (Kitty), `Meta+L` (bloqueo) y `Meta+D` (escritorio).
-  - Cierre: atajos sin conflictos, asignados con `apply-shortcuts.sh` y registrados;
-    configuración e instalación reproducibles; y uso comprobado con la barra
-    superior, varios escritorios y ventanas flotantes tras reiniciar la sesión.
+- [ ] **Validar el mosaico de ventanas de Krohnkite en uso real.**
+  - Alcance: [configuración](os/linux/kde/README.md#tiling),
+    [atajos](os/linux/debian/shortcuts.md#window-tiling) e
+    [instalación](os/linux/debian/debian-apps.md#krohnkite), ya activos en Debian.
+  - Motivo: falta usarlo a diario, con varios escritorios y tras reiniciar la sesión.
+  - Cierre: los atajos responden con el teclado real, los diálogos flotan, la barra y el
+    dock conviven con el mosaico, y todo sigue igual después de reiniciar.
 
 - [ ] **Probar esquinas redondeadas en las ventanas de Plasma.**
   - Alcance: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners),

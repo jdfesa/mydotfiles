@@ -80,6 +80,7 @@ printf '\nManual installs, checked but never installed here:\n'
 report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
 report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
 report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
+report_manual 'Krohnkite' krohnkite kpackagetool6 --type KWin/Script --show krohnkite
 
 if (( enable_backports )); then
   printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"

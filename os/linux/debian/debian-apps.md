@@ -21,6 +21,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 6 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
 | 7 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
 | 8 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 9 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -125,6 +126,27 @@ fc-cache -f ~/.local/share/fonts/MesloNerdFontMono
 fc-match 'MesloLGM Nerd Font Mono'
 ```
 
+### Krohnkite
+
+Script de KWin que acomoda las ventanas en mosaico. El proyecto no publica checksums: el
+de abajo se calculó sobre la versión 0.9.11.1, después de revisar que el paquete no usa la
+red y que solo ejecuta un script local que copia sus íconos. Para otra versión hay que
+repetir esa revisión y cambiar ambos valores:
+
+```bash
+V=0.9.11.1
+cd "$(mktemp -d)"
+curl -sSLO https://codeberg.org/anametologin/Krohnkite/releases/download/$V/krohnkite.kwinscript
+echo '161930160cd071f79f2825af647092fcddfe1845dea85e66588e2a5946fa64f3  krohnkite.kwinscript' | sha256sum -c -
+```
+
+Solo si `sha256sum` responde `OK`, se instala; para actualizar se usa `--upgrade` en lugar
+de `--install`:
+
+```bash
+kpackagetool6 --type KWin/Script --install krohnkite.kwinscript
+```
+
 ## Configuration
 
 Con las herramientas instaladas, desde la raíz del clon:
@@ -135,11 +157,13 @@ Con las herramientas instaladas, desde la raíz del clon:
    `scripts/link debian-kde`.
 4. Zsh como shell de login: [Login Shell](README.md#login-shell).
 5. Kitty como terminal de Plasma: [Default Terminal](../kde/README.md#default-terminal).
-6. Atajos de Plasma: `os/linux/kde/apply-shortcuts.sh --execute`; ver
-   [Debian Shortcuts](shortcuts.md).
-7. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
+6. Mosaico de ventanas: `os/linux/kde/setup-tiling.sh --execute`; ver
+   [Tiling](../kde/README.md#tiling).
+7. Atajos de Plasma, después del mosaico: `os/linux/kde/apply-shortcuts.sh --execute`;
+   ver [Debian Shortcuts](shortcuts.md).
+8. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
    [Quickshell Bar](../wayland/quickshell/README.md#install).
-8. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
+9. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
    [Dock](../kde/README.md#dock).
 
 ## Adding a Tool

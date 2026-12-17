@@ -260,7 +260,8 @@ require(debian.font_family.created_from_string == "MesloLGM Nerd Font Mono" and 
         "Debian must use Meslo at 11.5")
 for shortcut, action in (("super+alt+h", "previous_tab"), ("super+alt+l", "next_tab"),
                          ("super+alt+j", "scroll_line_down"), ("super+alt+k", "scroll_line_up"),
-                         ("super+t", "new_tab_with_cwd"), ("super+w", "close_tab")):
+                         ("super+t", "new_tab_with_cwd"), ("super+w", "close_tab"),
+                         ("super+alt+x", "swap_with_window")):
     mapping = effective_mapping(debian, shortcut)
     require(mapping is not None and mapping.definition.startswith(action), "Debian " + shortcut)
 require(debian.kitty_mod == linux.kitty_mod, "Debian modifiers")
