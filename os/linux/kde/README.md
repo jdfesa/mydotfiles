@@ -85,6 +85,27 @@ solo los ocupados. El perfil enlaza sus dos archivos, porque KWin no sigue una c
 enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
 `apply-shortcuts.sh`.
 
+## Icons
+
+[`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de
+[Gruvbox Plus](../debian/debian-apps.md#gruvbox-plus) y lo aplica en Plasma, que lo pasa
+también a las aplicaciones GTK:
+
+```bash
+os/linux/kde/setup-icons.sh
+os/linux/kde/setup-icons.sh --execute
+```
+
+Los dibujos son los originales. Solo cambian los colores, según
+[`icons/vivid.sed`](icons/vivid.sed): el tema usa los 35 de la paleta Gruvbox, y cada uno
+pasa a otro más vivo del mismo tono, con blancos y grises neutros en lugar del crema.
+Además, las aplicaciones se ven a color en los menús, donde el original usa una versión
+gris. Para probar otros colores se edita ese archivo, se repite el script y se cierra la
+sesión. El repo guarda solo la paleta, no los íconos.
+
+[Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
+paquete conserva su propio ícono.
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales

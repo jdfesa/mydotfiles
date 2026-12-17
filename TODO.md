@@ -85,6 +85,13 @@ los ADR.
     [`occupied-desktops`](os/linux/kde/occupied-desktops/contents/code/main.js), probados
     con teclas simuladas en una sesión aislada de KWin junto a Krohnkite y la barra.
 
+- [x] **Reemplazar los íconos predeterminados de Plasma.**
+  - Resultado: [Gruvbox Plus con colores vivos](os/linux/kde/README.md#icons) en Plasma,
+    GTK, el dock, la barra y Fuzzel.
+  - Evidencia: [`setup-icons.sh`](os/linux/kde/setup-icons.sh) y la
+    [instalación](os/linux/debian/debian-apps.md#gruvbox-plus) con checksum, aplicados en
+    Debian 13 con Plasma 6.3.
+
 - [ ] **Comprobar la sesión de Plasma después de reiniciar.**
   - Alcance: barra, dock, mosaico y atajos en Debian, que hasta ahora se activaron en una
     sesión ya abierta.
