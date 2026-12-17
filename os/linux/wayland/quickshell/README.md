@@ -23,9 +23,10 @@ Cada bloque tiene su archivo:
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | monitor del sistema | monitor del sistema | |
+| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
-| [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma | lo activa o desactiva | lo activa o desactiva | |
+| [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
 | [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | pronóstico en el navegador | pronóstico en el navegador | |
 | [`Clock`](bar/Clock.qml) | fecha y hora | | | |
@@ -51,6 +52,13 @@ for key in VolumeOsd MuteOsd MicrophoneSensitivityOsd; do
 done
 ```
 
+Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo del
+extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la
+oculta; la cruz la descarta también del historial. Con el puntero encima no se cierran,
+y las críticas (borde rojo) esperan un clic. La duración, las aplicaciones silenciadas
+y las excepciones de No molestar son las de Preferencias del sistema → Notificaciones.
+La barra las muestra solo si no lo hace un [panel de Plasma](#bottom-panel).
+
 El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual
 que en la [barra de macOS](../../../macos/sketchybar/README.md). Se actualiza cada 20
 minutos y, si falla la conexión, reintenta cada minuto y conserva el último dato. El
@@ -65,7 +73,7 @@ muestra una salida de audio cuando el del hardware no dice qué es.
 ## Plasma Integration
 
 La barra reutiliza módulos QML que ya trae Plasma: sensores (`ksystemstats`),
-gráficos, No molestar y lista de ventanas. Por eso no necesita otros paquetes,
+gráficos, notificaciones y lista de ventanas. Por eso no necesita otros paquetes,
 pero tampoco funciona completa en otro escritorio.
 
 - KWin solo comparte la lista de ventanas con los programas que la piden en un
@@ -73,6 +81,8 @@ pero tampoco funciona completa en otro escritorio.
   el perfil enlaza [`quickshell-bar.desktop`](../../kde/quickshell-bar.desktop)
   también en `~/.local/share/applications`. El permiso se lee al conectar, por lo que
   `setup-bar.sh` reinicia la barra después de enlazarlo.
+- `Tray` usa los menús de cada aplicación, que necesitan `UseQApplication`. Quickshell
+  lee esa línea de `shell.qml` solo al iniciar, no al recargar.
 - `Meters` usa `gpu/gpu1`. En un equipo con otra GPU, el identificador se busca con
   `busctl --user --json=short call org.kde.ksystemstats1 /org/kde/ksystemstats1 org.kde.ksystemstats1 allSensors`.
 
@@ -108,7 +118,17 @@ recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
 
 ## Bottom Panel
 
-El panel inferior de Plasma se conserva hasta que la barra cubra lo que solo
-ofrece el panel. La bandeja del sistema también contiene el widget que muestra
-las notificaciones; sin él, Plasma las recibe pero no las presenta. La
+Un solo programa a la vez puede recibir las notificaciones. Mientras exista un panel de
+Plasma con bandeja del sistema, las recibe y muestra ese panel, y el historial de la
+barra queda vacío. Al quitarlo, `plasmashell` las sigue recibiendo sin mostrarlas hasta
+que se reinicia, y la barra solo las toma al arrancar. Por eso, después de quitar el
+panel hay que cerrar la sesión y volver a entrar, o ejecutar:
+
+```bash
+systemctl --user restart plasma-plasmashell.service
+os/linux/kde/setup-bar.sh --execute
+```
+
+La barra no tiene lista de ventanas ni aplicaciones ancladas, por lo que `Meta+1` …
+`Meta+9` dejan de funcionar sin el panel. La
 [tarea pendiente](../../../../TODO.md#desktop-trial) define cuándo retirarlo.

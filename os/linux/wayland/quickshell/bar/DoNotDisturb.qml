@@ -1,39 +1,84 @@
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import org.kde.notificationmanager as NotificationManager
 
-// Plasma's own Do Not Disturb. Click: turn it on or off.
+// Plasma's own Do Not Disturb, with the number of unread notifications.
+// Click: turn it on or off. Right click: notification history.
 Block {
     id: root
 
-    // The clock also turns it off when a period set in Plasma ends.
-    readonly property bool active: settings.notificationsInhibitedUntil > clock.date
-
-    onClicked: {
-        // Plasma stores "until turned off" as one year from now.
-        const until = new Date();
-        until.setFullYear(until.getFullYear() + 1);
-        settings.notificationsInhibitedUntil = active ? undefined : until;
-        settings.save();
+    onClicked: mouse => {
+        if (mouse.button === Qt.RightButton)
+            Menus.toggle(menu);
+        else
+            Notifier.toggleInhibited();
     }
 
-    NotificationManager.Settings {
-        id: settings
-    }
-    SystemClock {
-        id: clock
-        precision: SystemClock.Minutes
+    Menu {
+        id: menu
+        anchor.item: root
+        // Undefined means "read until now". Not on opening: hiding the count
+        // moves the block, and the menu closes with it.
+        onVisibleChanged: {
+            if (visible)
+                entries.positionViewAtEnd();
+            else
+                Notifier.history.lastRead = undefined;
+        }
+
+        MenuRow {
+            text: entries.count ? "Notifications" : "No notifications"
+            enabled: false
+        }
+        ListView {
+            id: entries
+            visible: count > 0
+            implicitWidth: 480
+            implicitHeight: Math.min(contentHeight, 360)
+            clip: true
+            model: Notifier.history
+            // The model is in order of arrival; this puts the newest at the top.
+            verticalLayoutDirection: ListView.BottomToTop
+
+            delegate: MenuRow {
+                required property var model
+                required property int index
+
+                width: entries.width
+                text: `${Qt.formatDateTime(model.updated || model.created, "HH:mm")}  ${model.applicationName}: ${model.summary}`
+                onClicked: {
+                    if (model.hasDefaultAction)
+                        Notifier.history.invokeDefaultAction(Notifier.history.index(index, 0), NotificationManager.Notifications.Close);
+                }
+            }
+        }
+        MenuRow {
+            visible: entries.count > 0
+            text: "Clear"
+            checked: true
+            onClicked: Notifier.history.clear(NotificationManager.Notifications.ClearExpired)
+        }
+        MenuRow {
+            text: "Notification settings…"
+            onClicked: Quickshell.execDetached(["systemsettings", "kcm_notifications"])
+        }
     }
 
     Label {
         text: "\uf186"
-        color: root.active ? Theme.purple : Theme.dim
+        color: Notifier.inhibited ? Theme.purple : Theme.dim
         font.pixelSize: Theme.iconSize
     }
     Label {
-        visible: root.active
+        visible: Notifier.inhibited
         text: "DND"
         color: Theme.purple
         font.pixelSize: Theme.smallSize
+    }
+    Label {
+        visible: text !== "0"
+        text: Notifier.history.unreadNotificationsCount
+        color: Theme.yellow
     }
 }

@@ -1,3 +1,5 @@
+//@ pragma UseQApplication
+// Applications in the tray open their own menus, which need QApplication.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -7,57 +9,66 @@ Scope {
     Variants {
         model: Quickshell.screens
 
-        PanelWindow {
+        Scope {
+            id: scope
+
             required property ShellScreen modelData
 
-            screen: modelData
-            anchors {
-                top: true
-                left: true
-                right: true
-            }
-            implicitHeight: Theme.barHeight
-            color: Theme.bar
-
-            RowLayout {
-                anchors.left: parent.left
-                anchors.leftMargin: Theme.margin
-                spacing: Theme.blockGap
-
-                Logo {}
-                FrontApp {}
-                Microphone {}
-                NetworkSpeed {}
-                Countdown {}
-            }
-
-            RowLayout {
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.margin
-                spacing: Theme.blockGap
-
-                Media {}
-                Sessions {}
-                Meters {}
-                Rectangle {
-                    implicitWidth: status.implicitWidth + 2 * Theme.margin
-                    implicitHeight: Theme.boxHeight
-                    radius: Theme.radius
-                    color: Theme.pill
-
-                    RowLayout {
-                        id: status
-                        anchors.centerIn: parent
-                        spacing: Theme.margin
-
-                        Volume {}
-                        Network {}
-                        DoNotDisturb {}
-                        Updates {}
-                    }
+            PanelWindow {
+                screen: scope.modelData
+                anchors {
+                    top: true
+                    left: true
+                    right: true
                 }
-                Weather {}
-                Clock {}
+                implicitHeight: Theme.barHeight
+                color: Theme.bar
+
+                RowLayout {
+                    anchors.left: parent.left
+                    anchors.leftMargin: Theme.margin
+                    spacing: Theme.blockGap
+
+                    Logo {}
+                    FrontApp {}
+                    Microphone {}
+                    NetworkSpeed {}
+                    Countdown {}
+                }
+
+                RowLayout {
+                    anchors.right: parent.right
+                    anchors.rightMargin: Theme.margin
+                    spacing: Theme.blockGap
+
+                    Media {}
+                    Sessions {}
+                    Meters {}
+                    Rectangle {
+                        implicitWidth: status.implicitWidth + 2 * Theme.margin
+                        implicitHeight: Theme.boxHeight
+                        radius: Theme.radius
+                        color: Theme.pill
+
+                        RowLayout {
+                            id: status
+                            anchors.centerIn: parent
+                            spacing: Theme.margin
+
+                            Tray {}
+                            Volume {}
+                            Network {}
+                            DoNotDisturb {}
+                            Updates {}
+                        }
+                    }
+                    Weather {}
+                    Clock {}
+                }
+            }
+
+            Notifications {
+                screen: scope.modelData
             }
         }
     }

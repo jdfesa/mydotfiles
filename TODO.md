@@ -61,12 +61,12 @@ los ADR.
 
 - [ ] **Completar la barra superior de Plasma y retirar el panel inferior.**
   - Alcance: [barra de Quickshell](os/linux/wayland/quickshell/README.md) en
-    Debian. Faltan la bandeja del sistema, las notificaciones en pantalla y,
-    si se decide usarla, la lista de ventanas.
-  - Motivo: hoy solo el panel inferior ofrece esas funciones; sin él, las
-    notificaciones llegan pero no se muestran.
-  - Cierre: la barra muestra la bandeja y las notificaciones, se decide si hace
-    falta la lista de ventanas, y la sesión se usa sin el panel tras reiniciar.
+    Debian. La bandeja y las notificaciones están implementadas; falta decidir
+    si se agrega una lista de ventanas y retirar el panel.
+  - Motivo: mientras exista el panel, las notificaciones las muestra Plasma y no
+    la barra. Sin él se pierden la lista de ventanas y `Meta+1` … `Meta+9`.
+  - Cierre: se decide si hace falta la lista de ventanas, y la sesión se usa sin
+    el panel tras reiniciar, con las notificaciones en la barra.
 
 - [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
