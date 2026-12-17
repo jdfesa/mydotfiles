@@ -59,21 +59,40 @@ los ADR.
     Plasma. Si se incorpora Sway, comprobar ambas sesiones con el mismo usuario
     sin reemplazar enlaces ni activar servicios de una en la otra.
 
-- [ ] **Completar la barra superior de Plasma y retirar el panel inferior.**
-  - Alcance: [barra de Quickshell](os/linux/wayland/quickshell/README.md) y
-    [dock](os/linux/kde/README.md#dock) en Debian. El dock reemplaza al panel y hace de
-    lista de ventanas; las notificaciones las muestra la barra.
-  - Motivo: falta comprobar que la sesión arranca igual después de reiniciar.
-  - Cierre: tras reiniciar, el dock se oculta y aparece en el borde inferior, la barra
-    muestra las notificaciones, y `Meta+V` y `Meta+1` … `Meta+9` funcionan.
+- [x] **Completar la barra superior de Plasma y retirar el panel inferior.**
+  - Resultado: la [barra de Quickshell](os/linux/wayland/quickshell/README.md) muestra la
+    bandeja, las notificaciones y el modo de energía, que también cambia con `Meta+B`. El
+    panel inferior pasó a ser un [dock](os/linux/kde/README.md#dock) que se oculta solo y
+    hace de lista de ventanas, por lo que la barra no necesita una.
+  - Evidencia: [`setup-bar.sh`](os/linux/kde/setup-bar.sh) y
+    [`setup-dock.sh`](os/linux/kde/setup-dock.sh), aplicados en Debian 13 con Plasma 6.3.
+    Las notificaciones las recibe la barra, y `Meta+V` conserva el historial del
+    portapapeles.
 
-- [ ] **Validar el mosaico de ventanas de Krohnkite en uso real.**
-  - Alcance: [configuración](os/linux/kde/README.md#tiling),
-    [atajos](os/linux/debian/shortcuts.md#window-tiling) e
-    [instalación](os/linux/debian/debian-apps.md#krohnkite), ya activos en Debian.
-  - Motivo: falta usarlo a diario, con varios escritorios y tras reiniciar la sesión.
-  - Cierre: los atajos responden con el teclado real, los diálogos flotan, la barra y el
-    dock conviven con el mosaico, y todo sigue igual después de reiniciar.
+- [x] **Activar Krohnkite para el mosaico de ventanas en Plasma.**
+  - Resultado: las ventanas se acomodan en [mosaico](os/linux/kde/README.md#tiling), con
+    [atajos](os/linux/debian/shortcuts.md#window-tiling) sin conflictos con Kitty ni con
+    Plasma e [instalación](os/linux/debian/debian-apps.md#krohnkite) reproducible.
+  - Evidencia: [`setup-tiling.sh`](os/linux/kde/setup-tiling.sh) y
+    [`apply-shortcuts.sh`](os/linux/kde/apply-shortcuts.sh), aplicados y en uso en la misma
+    sesión, junto a la barra y el dock.
+
+- [ ] **Comprobar la sesión de Plasma después de reiniciar.**
+  - Alcance: barra, dock, mosaico y atajos en Debian, que hasta ahora se activaron en una
+    sesión ya abierta.
+  - Motivo: el arranque automático y el orden en que cargan Plasma, Krohnkite y la barra
+    solo se comprueban al iniciar la sesión.
+  - Cierre: tras reiniciar, sin ejecutar ningún script, la barra aparece y muestra las
+    notificaciones, el dock se oculta, las ventanas se acomodan y responden los atajos de
+    [Debian Shortcuts](os/linux/debian/shortcuts.md); también con más de un escritorio
+    virtual.
+
+- [ ] **Versionar las aplicaciones ancladas en el dock.**
+  - Alcance: [`setup-dock.sh`](os/linux/kde/setup-dock.sh), que hoy conserva las que ya
+    tenía el panel.
+  - Motivo: Plasma guarda la selección en un archivo que reescribe y que no se enlaza, así
+    que un sistema nuevo empieza con las predeterminadas.
+  - Cierre: se define la lista y el script la aplica en un sistema nuevo.
 
 - [ ] **Probar esquinas redondeadas en las ventanas de Plasma.**
   - Alcance: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners),
