@@ -27,6 +27,7 @@ Cada bloque tiene su archivo:
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma | lo activa o desactiva | lo activa o desactiva | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
+| [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | pronóstico en el navegador | pronóstico en el navegador | |
 | [`Clock`](bar/Clock.qml) | fecha y hora | | | |
 
 `Media` y `Sessions` se ocultan cuando no hay nada que mostrar. En los gráficos,
@@ -38,6 +39,12 @@ el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y 85°.
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
+
+El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual
+que en la [barra de macOS](../../../macos/sketchybar/README.md). Se actualiza cada 20
+minutos y, si falla la conexión, reintenta cada minuto y conserva el último dato. El
+lugar es fijo: se cambia en `latitude` y `longitude` de
+[`Weather.qml`](bar/Weather.qml).
 
 Los colores, la fuente y las medidas están en [`Theme.qml`](bar/Theme.qml);
 para otra variante visual se cambia solo ese archivo. Los colores siguen el

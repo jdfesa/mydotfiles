@@ -56,6 +56,7 @@ Scope {
                         Updates {}
                     }
                 }
+                Weather {}
                 Clock {}
             }
         }
