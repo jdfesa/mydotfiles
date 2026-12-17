@@ -9,7 +9,7 @@ modificador indica el alcance.
 | Aplicación | Dónde se define | Cómo se aplica |
 |---|---|---|
 | Kitty | [`kitty/kitty.conf`](kitty/kitty.conf) y las capas que incluye | enlace del perfil; `Ctrl+Super+,` recarga |
-| Plasma | [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | D-Bus, igual que Preferencias del sistema |
+| Plasma | [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | D-Bus, igual que System Settings |
 | Krohnkite | atajos por defecto y los que asigna [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh) | al [activar el mosaico](../kde/README.md#tiling) |
 | Fuzzel | atajos por defecto; config en [`fuzzel.ini`](../wayland/fuzzel/fuzzel.ini) | enlace del perfil |
 
@@ -66,6 +66,7 @@ asigna los de la segunda.
 | `Meta+Alt+P` | foco entre paneles | Kitty: prefijo de los *hints* |
 | `Meta+Q` | selector de actividades | Plasma: cerrar la ventana |
 | `Meta+T` | mosaico simple de Krohnkite | Kitty: nueva pestaña |
+| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del dock | Plasma: ir a un escritorio |
 | `Meta+B` | siguiente modo de energía, con un cartel en el centro | Barra superior: lo mismo, con el cartel debajo de su ícono |
 | `Meta+L` | bloquear la sesión, que pasa a `Meta+Ctrl+Q` | Krohnkite: enfocar a la derecha |
 
@@ -94,6 +95,18 @@ asigna los de la segunda.
 | `Meta+I` / `Meta+Shift+I` | más / menos ventanas en el lugar principal |
 | `Meta+,` | enfocar la ventana anterior |
 
+## Virtual Desktops
+
+| Atajo | Acción |
+|---|---|
+| `Meta+1` … `Meta+9` | ir a ese escritorio, aunque esté vacío |
+| `Meta+Shift+1` … `Meta+Shift+9` | llevar la ventana a ese escritorio y seguirla |
+| `Meta+Tab` / `Meta+Shift+Tab` | escritorio siguiente / anterior, sin pasar por los vacíos |
+
+KWin recibe `Meta+Shift+` y un dígito como el símbolo que esa tecla tiene en la
+distribución de Estados Unidos (`Meta+!`, `Meta+@`…). Con otra distribución hay que
+cambiar `symbols` en [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh).
+
 ## Fuzzel
 
 | Atajo | Acción |
@@ -117,20 +130,19 @@ Atajos de Plasma que siguen activos:
 | `Meta+flechas` | acomodar la ventana en un lado o en una esquina |
 | `Meta+PgUp` / `Meta+PgDown` | maximizar / minimizar |
 | `Meta+Ctrl+←` / `Meta+Ctrl+→` | escritorio virtual anterior / siguiente |
-| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del [dock](../kde/README.md#dock) |
 | `Meta+V` | historial del portapapeles |
 
 ## Adding a Shortcut
 
 1. Comprueba que el atajo no esté en las tablas de este archivo ni en
-   Preferencias del sistema → Teclado → Atajos de teclado.
+   System Settings → Keyboard → Shortcuts.
 2. Defínelo en el archivo de la aplicación que aparece en la primera tabla. Si
    la aplicación todavía no figura, agrégala con su archivo y su forma de
    aplicarlo.
 3. Si Plasma ya usa ese atajo, agrega la acción a la lista `cleared` de
    `apply-shortcuts.sh`. Si es un atajo global de Plasma, agrégalo a la lista
    `assigned` con los códigos de tecla que Plasma guarda: asígnalo una vez en
-   Preferencias del sistema y léelos con
+   System Settings y léelos con
    `gdbus call --session --dest org.kde.kglobalaccel --object-path /kglobalaccel --method org.kde.KGlobalAccel.shortcutKeys "['<componente>', '<acción>', '', '']"`.
    Después ejecuta el script con `--execute`.
 4. Actualiza las tablas de este archivo en el mismo cambio.

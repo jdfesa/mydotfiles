@@ -36,8 +36,8 @@ os/linux/kde/setup-dock.sh --execute
 Reutiliza el panel existente, así que conserva lo que ya estaba anclado, y los demás
 widgets los reemplaza la [barra superior](#top-bar). Se puede repetir sin efectos
 adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock → anclar o
-desanclar, y arrastrar para ordenar; `Meta+1` … `Meta+9` las abre en ese orden. Plasma
-guarda esa selección en un archivo que reescribe, por eso no se versiona.
+desanclar, y arrastrar para ordenar. Plasma guarda esa selección en un archivo que
+reescribe, por eso no se versiona.
 
 El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
 `Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
@@ -50,7 +50,8 @@ clic derecho en el escritorio, agregar el panel predeterminado.
 
 [Krohnkite](https://codeberg.org/anametologin/Krohnkite) acomoda las ventanas en mosaico.
 Se instala [a mano](../debian/debian-apps.md#krohnkite), y
-[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa:
+[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa, junto con los
+[escritorios virtuales](#virtual-desktops):
 
 ```bash
 os/linux/kde/setup-tiling.sh
@@ -72,11 +73,65 @@ kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false
 gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
 ```
 
+## Virtual Desktops
+
+`setup-tiling.sh` crea nueve escritorios, uno por dígito. Plasma los mantiene siempre
+abiertos, pero la [barra superior](#top-bar) muestra solo los que tienen ventanas y el
+actual. Cada uno conserva su propia distribución de mosaico.
+
+[`occupied-desktops`](occupied-desktops/contents/code/main.js) es un script de KWin que
+agrega lo que Plasma no tiene: llevar una ventana a otro escritorio y seguirla, y recorrer
+solo los ocupados. El perfil enlaza sus dos archivos, porque KWin no sigue una carpeta
+enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
+`apply-shortcuts.sh`.
+
+## Icons
+
+[`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de
+[Gruvbox Plus](../debian/debian-apps.md#gruvbox-plus) y lo aplica en Plasma, que lo pasa
+también a las aplicaciones GTK:
+
+```bash
+os/linux/kde/setup-icons.sh
+os/linux/kde/setup-icons.sh --execute
+```
+
+Los dibujos son los originales. Solo cambian los colores, según
+[`icons/vivid.sed`](icons/vivid.sed): el tema usa los 35 de la paleta Gruvbox, y cada uno
+pasa a otro más vivo del mismo tono, con blancos y grises neutros en lugar del crema.
+Además, las aplicaciones se ven a color en los menús, donde el original usa una versión
+gris. Para probar otros colores se edita ese archivo, se repite el script y se cierra la
+sesión. El repo guarda solo la paleta, no los íconos.
+
+Cada tipo de carpeta tiene su color, definido en la lista `folders` del script:
+
+| Carpeta | Color |
+|---|---|
+| Desktop, Documents | azul |
+| Downloads | verde claro |
+| Pictures | violeta |
+| Music | rojo |
+| Videos | naranja |
+| Public | amarillo |
+| Templates | lavanda |
+| Code, Projects | verde |
+| Git | naranja oscuro |
+| GitHub | negro |
+| Games | violeta oscuro |
+
+Las demás, incluida Home, siguen el color de acento de Plasma. Plasma reconoce por
+sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en Dolphin, desde
+*Properties*, que lo guarda en un archivo `.directory` dentro de ella. El script lo hace
+con `~/github` si existe y todavía no tiene ese archivo.
+
+[Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
+paquete conserva su propio ícono.
+
 ## Shortcuts
 
 [`apply-shortcuts.sh`](apply-shortcuts.sh) libera y asigna los atajos globales
 de Plasma del esquema de teclado de Debian. Usa la misma llamada D-Bus
-que Preferencias del sistema, así que el cambio se aplica en el momento y
+que System Settings, así que el cambio se aplica en el momento y
 Plasma lo guarda en `kglobalshortcutsrc`:
 
 ```bash
@@ -90,8 +145,8 @@ atajos está en [Debian Shortcuts](../debian/shortcuts.md).
 
 ## Default Terminal
 
-La terminal predeterminada de Plasma (Preferencias del sistema → Aplicaciones
-predeterminadas → Emulador de terminal) se guarda en `kdeglobals`. Para usar
+La terminal predeterminada de Plasma (System Settings → Default
+Applications → Terminal emulator) se guarda en `kdeglobals`. Para usar
 [Kitty](../debian/kitty/README.md):
 
 ```bash
@@ -106,6 +161,6 @@ este ajuste.
 
 `Ctrl+Alt+T` sigue abriendo Konsole: el atajo pertenece a su lanzador
 (`X-KDE-Shortcuts` en `org.kde.konsole.desktop`), no a la terminal
-predeterminada. Para moverlo, en Preferencias del sistema → Teclado → Atajos de
-teclado, quita `Ctrl+Alt+T` de Konsole y asígnalo a Kitty con «Añadir nuevo →
-Aplicación».
+predeterminada. Para moverlo, en System Settings → Keyboard →
+Shortcuts, quita `Ctrl+Alt+T` de Konsole y asígnalo a Kitty con «Add New →
+Application».

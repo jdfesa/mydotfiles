@@ -21,6 +21,7 @@ packages=(
   curl       # downloads for the manual installs in debian-apps.md
   gnupg      # verifies the Kitty release signature
   xz-utils   # extracts the Kitty and Nerd Fonts archives
+  unzip      # extracts the Gruvbox Plus icons
   zsh        # login shell and the shell Kitty opens
   starship   # prompt configured by shared/starship
   shellcheck # used by scripts/lint-shell
@@ -81,6 +82,7 @@ report_manual 'GitHub CLI' github-cli test -x "$HOME/.local/bin/gh"
 report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
 report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
 report_manual 'Krohnkite' krohnkite kpackagetool6 --type KWin/Script --show krohnkite
+report_manual 'Gruvbox Plus icons' gruvbox-plus test -f "$HOME/.local/share/icons/Gruvbox-Plus-Dark/index.theme"
 
 if (( enable_backports )); then
   printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"

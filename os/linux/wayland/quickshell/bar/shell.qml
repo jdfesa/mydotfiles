@@ -30,6 +30,7 @@ Scope {
                     spacing: Theme.blockGap
 
                     Logo {}
+                    Desktops {}
                     FrontApp {}
                     Microphone {}
                     NetworkSpeed {}

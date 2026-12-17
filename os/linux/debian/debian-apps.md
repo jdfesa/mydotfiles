@@ -13,7 +13,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 
 | # | Herramienta | Origen | Instalación |
 |---|---|---|---|
-| 1 | Git, curl, GnuPG, xz | APT | [`install-apps.sh`](#apt-packages) |
+| 1 | Git, curl, GnuPG, xz, unzip | APT | [`install-apps.sh`](#apt-packages) |
 | 2 | Zsh, Starship, ShellCheck | APT | [`install-apps.sh`](#apt-packages) |
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
 | 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
@@ -22,6 +22,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 7 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
 | 8 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
 | 9 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
+| 10 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -91,8 +92,7 @@ tar -xJf kitty-$V-x86_64.txz -C ~/.local/opt/kitty-$V
 ln -sfn ~/.local/opt/kitty-$V ~/.local/opt/kitty
 ln -sf ~/.local/opt/kitty/bin/kitty ~/.local/opt/kitty/bin/kitten ~/.local/bin/
 cp ~/.local/opt/kitty/share/applications/kitty.desktop ~/.local/share/applications/
-sed -i -e "s|Icon=kitty|Icon=$HOME/.local/opt/kitty/share/icons/hicolor/256x256/apps/kitty.png|g" \
-  -e "s|Exec=kitty|Exec=$HOME/.local/opt/kitty/bin/kitty|g" ~/.local/share/applications/kitty.desktop
+sed -i "s|Exec=kitty|Exec=$HOME/.local/opt/kitty/bin/kitty|g" ~/.local/share/applications/kitty.desktop
 kitty --version
 ```
 
@@ -147,6 +147,28 @@ de `--install`:
 kpackagetool6 --type KWin/Script --install krohnkite.kwinscript
 ```
 
+### Gruvbox Plus
+
+[Íconos](https://github.com/SylEleuth/gruvbox-plus-icon-pack) con licencia GPL-3.0, desde
+el release oficial y verificando el checksum que publica GitHub:
+
+```bash
+V=6.7.0
+cd "$(mktemp -d)"
+curl -sSLO https://github.com/SylEleuth/gruvbox-plus-icon-pack/releases/download/v$V/gruvbox-plus-icon-pack-$V.zip
+echo "107ae9cadc473f81aaea88e06a24bcb8cacd41af3bb75d81d0d5e19f0babd7d9  gruvbox-plus-icon-pack-$V.zip" | sha256sum -c -
+```
+
+Solo si `sha256sum` responde `OK`, se instala la variante oscura, que es la base de la
+[versión de colores vivos](../kde/README.md#icons):
+
+```bash
+unzip -q gruvbox-plus-icon-pack-$V.zip 'Gruvbox-Plus-Dark/*'
+mkdir -p ~/.local/share/icons
+rm -rf ~/.local/share/icons/Gruvbox-Plus-Dark
+cp -a Gruvbox-Plus-Dark ~/.local/share/icons/
+```
+
 ## Configuration
 
 Con las herramientas instaladas, desde la raíz del clon:
@@ -165,6 +187,7 @@ Con las herramientas instaladas, desde la raíz del clon:
    [Quickshell Bar](../wayland/quickshell/README.md#install).
 9. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
    [Dock](../kde/README.md#dock).
+10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
 
 ## Adding a Tool
 

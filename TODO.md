@@ -77,6 +77,21 @@ los ADR.
     [`apply-shortcuts.sh`](os/linux/kde/apply-shortcuts.sh), aplicados y en uso en la misma
     sesión, junto a la barra y el dock.
 
+- [x] **Agregar los escritorios virtuales a la barra superior.**
+  - Resultado: la barra muestra los [escritorios](os/linux/kde/README.md#virtual-desktops)
+    con ventanas y el actual, con [atajos](os/linux/debian/shortcuts.md#virtual-desktops)
+    para ir a uno, llevar una ventana y recorrer los ocupados.
+  - Evidencia: [`setup-tiling.sh`](os/linux/kde/setup-tiling.sh) y
+    [`occupied-desktops`](os/linux/kde/occupied-desktops/contents/code/main.js), probados
+    con teclas simuladas en una sesión aislada de KWin junto a Krohnkite y la barra.
+
+- [x] **Reemplazar los íconos predeterminados de Plasma.**
+  - Resultado: [Gruvbox Plus con colores vivos](os/linux/kde/README.md#icons) en Plasma,
+    GTK, el dock, la barra y Fuzzel, con un color por tipo de carpeta.
+  - Evidencia: [`setup-icons.sh`](os/linux/kde/setup-icons.sh) y la
+    [instalación](os/linux/debian/debian-apps.md#gruvbox-plus) con checksum, aplicados en
+    Debian 13 con Plasma 6.3.
+
 - [ ] **Comprobar la sesión de Plasma después de reiniciar.**
   - Alcance: barra, dock, mosaico y atajos en Debian, que hasta ahora se activaron en una
     sesión ya abierta.

@@ -16,6 +16,7 @@ Cada bloque tiene su archivo:
 | Bloque | Muestra | Clic | Clic derecho | Rueda |
 |---|---|---|---|---|
 | [`Logo`](bar/Logo.qml) | Debian | abre Fuzzel | abre Fuzzel | |
+| [`Desktops`](bar/Desktops.qml) | [escritorios virtuales](../../kde/README.md#virtual-desktops) con ventanas, y el actual | va a ese escritorio | va a ese escritorio | |
 | [`FrontApp`](bar/FrontApp.qml) | ícono de la ventana activa | | | |
 | [`Microphone`](bar/Microphone.qml) | entrada y nivel, sobre la salida | silencia el micrófono | dispositivos de audio | nivel ±5 % |
 | [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | | | |
@@ -69,7 +70,7 @@ Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo de
 extremo derecho de la barra. Un clic ejecuta la acción principal o, si no tiene, la
 oculta; la cruz la descarta también del historial. Con el puntero encima no se cierran,
 y las críticas (borde rojo) esperan un clic. La duración, las aplicaciones silenciadas
-y las excepciones de No molestar son las de Preferencias del sistema → Notificaciones.
+y las excepciones de Do Not Disturb son las de System Settings → Notifications.
 La barra las muestra solo si no lo hace un [panel de Plasma](#bottom-panel).
 
 El clima viene de [Open-Meteo](https://open-meteo.com), sin cuenta ni clave, igual
