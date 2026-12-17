@@ -6,6 +6,10 @@
 os/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop
 # Same for Super+B, which asks the top bar for the next power mode.
 os/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop
+# Desktop shortcuts for KWin, which does not follow a linked folder; see
+# os/linux/kde/README.md#virtual-desktops.
+os/linux/kde/occupied-desktops/metadata.json|$HOME/.local/share/kwin/scripts/occupied-desktops/metadata.json
+os/linux/kde/occupied-desktops/contents/code/main.js|$HOME/.local/share/kwin/scripts/occupied-desktops/contents/code/main.js
 # Top bar; see os/linux/wayland/quickshell/README.md. The desktop entry starts it
 # with the session, and from applications/ it lets KWin share the window list.
 os/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar

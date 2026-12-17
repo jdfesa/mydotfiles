@@ -66,6 +66,7 @@ asigna los de la segunda.
 | `Meta+Alt+P` | foco entre paneles | Kitty: prefijo de los *hints* |
 | `Meta+Q` | selector de actividades | Plasma: cerrar la ventana |
 | `Meta+T` | mosaico simple de Krohnkite | Kitty: nueva pestaña |
+| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del dock | Plasma: ir a un escritorio |
 | `Meta+B` | siguiente modo de energía, con un cartel en el centro | Barra superior: lo mismo, con el cartel debajo de su ícono |
 | `Meta+L` | bloquear la sesión, que pasa a `Meta+Ctrl+Q` | Krohnkite: enfocar a la derecha |
 
@@ -94,6 +95,18 @@ asigna los de la segunda.
 | `Meta+I` / `Meta+Shift+I` | más / menos ventanas en el lugar principal |
 | `Meta+,` | enfocar la ventana anterior |
 
+## Virtual Desktops
+
+| Atajo | Acción |
+|---|---|
+| `Meta+1` … `Meta+9` | ir a ese escritorio, aunque esté vacío |
+| `Meta+Shift+1` … `Meta+Shift+9` | llevar la ventana a ese escritorio y seguirla |
+| `Meta+Tab` / `Meta+Shift+Tab` | escritorio siguiente / anterior, sin pasar por los vacíos |
+
+KWin recibe `Meta+Shift+` y un dígito como el símbolo que esa tecla tiene en la
+distribución de Estados Unidos (`Meta+!`, `Meta+@`…). Con otra distribución hay que
+cambiar `symbols` en [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh).
+
 ## Fuzzel
 
 | Atajo | Acción |
@@ -117,7 +130,6 @@ Atajos de Plasma que siguen activos:
 | `Meta+flechas` | acomodar la ventana en un lado o en una esquina |
 | `Meta+PgUp` / `Meta+PgDown` | maximizar / minimizar |
 | `Meta+Ctrl+←` / `Meta+Ctrl+→` | escritorio virtual anterior / siguiente |
-| `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del [dock](../kde/README.md#dock) |
 | `Meta+V` | historial del portapapeles |
 
 ## Adding a Shortcut

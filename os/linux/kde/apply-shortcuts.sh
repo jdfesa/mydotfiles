@@ -41,7 +41,19 @@ assigned=(
   'kwin|KrohnkiteFocusRight|Super+L|[([268435532, 0, 0, 0],)]'
   'kwin|KrohnkiteSetMaster|Super+Shift+Enter|[([318767108, 0, 0, 0],)]'
   'kwin|KrohnkiteDecrease|Super+Shift+I|[([301989961, 0, 0, 0],)]'
+  'kwin|Next Occupied Desktop|Super+Tab|[([285212673, 0, 0, 0],)]'
+  'kwin|Previous Occupied Desktop|Super+Shift+Tab|[([318767105, 0, 0, 0],)]'
 )
+
+# Super+digit goes to a virtual desktop and Super+Shift+digit takes the window
+# there. KWin receives Shift+digit as the symbol that the US layout prints on it.
+symbols='!@#$%^&*('
+for n in {1..9}; do
+  printf -v symbol '%d' "'${symbols:n-1:1}"
+  cleared+=("plasmashell|activate task manager entry $n|Super+$n")
+  assigned+=("kwin|Switch to Desktop $n|Super+$n|[([$((268435504 + n)), 0, 0, 0],)]")
+  assigned+=("kwin|Take Window to Desktop $n|Super+Shift+$n|[([$((268435456 + symbol)), 0, 0, 0],)]")
+done
 
 accel() {
   gdbus call --session --dest org.kde.kglobalaccel --object-path /kglobalaccel \

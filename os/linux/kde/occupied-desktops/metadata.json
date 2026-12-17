@@ -1,0 +1,12 @@
+{
+    "KPackageStructure": "KWin/Script",
+    "KPlugin": {
+        "Id": "occupied-desktops",
+        "Name": "Occupied Desktops",
+        "Description": "Moves a window to a desktop and follows it, and skips the empty desktops",
+        "License": "MIT",
+        "Version": "1.0"
+    },
+    "X-Plasma-API": "javascript",
+    "X-Plasma-MainScript": "code/main.js"
+}

@@ -16,6 +16,7 @@ Cada bloque tiene su archivo:
 | Bloque | Muestra | Clic | Clic derecho | Rueda |
 |---|---|---|---|---|
 | [`Logo`](bar/Logo.qml) | Debian | abre Fuzzel | abre Fuzzel | |
+| [`Desktops`](bar/Desktops.qml) | [escritorios virtuales](../../kde/README.md#virtual-desktops) con ventanas, y el actual | va a ese escritorio | va a ese escritorio | |
 | [`FrontApp`](bar/FrontApp.qml) | ícono de la ventana activa | | | |
 | [`Microphone`](bar/Microphone.qml) | entrada y nivel, sobre la salida | silencia el micrófono | dispositivos de audio | nivel ±5 % |
 | [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | | | |

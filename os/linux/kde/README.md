@@ -36,8 +36,8 @@ os/linux/kde/setup-dock.sh --execute
 Reutiliza el panel existente, así que conserva lo que ya estaba anclado, y los demás
 widgets los reemplaza la [barra superior](#top-bar). Se puede repetir sin efectos
 adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock → anclar o
-desanclar, y arrastrar para ordenar; `Meta+1` … `Meta+9` las abre en ese orden. Plasma
-guarda esa selección en un archivo que reescribe, por eso no se versiona.
+desanclar, y arrastrar para ordenar. Plasma guarda esa selección en un archivo que
+reescribe, por eso no se versiona.
 
 El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
 `Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
@@ -50,7 +50,8 @@ clic derecho en el escritorio, agregar el panel predeterminado.
 
 [Krohnkite](https://codeberg.org/anametologin/Krohnkite) acomoda las ventanas en mosaico.
 Se instala [a mano](../debian/debian-apps.md#krohnkite), y
-[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa:
+[`setup-tiling.sh`](setup-tiling.sh) lo configura y lo activa, junto con los
+[escritorios virtuales](#virtual-desktops):
 
 ```bash
 os/linux/kde/setup-tiling.sh
@@ -71,6 +72,18 @@ desinstalarlo, y volver a encenderlo con `setup-tiling.sh --execute`:
 kwriteconfig6 --file kwinrc --group Plugins --key krohnkiteEnabled false
 gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
 ```
+
+## Virtual Desktops
+
+`setup-tiling.sh` crea nueve escritorios, uno por dígito. Plasma los mantiene siempre
+abiertos, pero la [barra superior](#top-bar) muestra solo los que tienen ventanas y el
+actual. Cada uno conserva su propia distribución de mosaico.
+
+[`occupied-desktops`](occupied-desktops/contents/code/main.js) es un script de KWin que
+agrega lo que Plasma no tiene: llevar una ventana a otro escritorio y seguirla, y recorrer
+solo los ocupados. El perfil enlaza sus dos archivos, porque KWin no sigue una carpeta
+enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
+`apply-shortcuts.sh`.
 
 ## Shortcuts
 
