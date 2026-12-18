@@ -70,7 +70,7 @@ def problems(path):
         if not dest.exists():
             yield f"{path.relative_to(ROOT)}:{number}: missing {target}"
         elif anchor and dest.suffix == ".md" and anchor not in anchors(dest):
-            yield f"{path.relative_to(ROOT)}:{number}: no heading for #{anchor} in {target or path.name}"
+            yield f"{path.relative_to(ROOT)}:{number}: no heading for #{anchor} in {file or path.name}"
 
 
 def main():
