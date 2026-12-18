@@ -161,6 +161,10 @@ rectas y sin borde. Los valores están en la lista `settings` del script; tambi�
 pueden probar desde *System Settings* → *Window Management* → *Desktop Effects* →
 *Rounded Corners*, y después pasarlos a la lista.
 
+Mientras está activo, el efecto apaga en `~/.config/breezerc` el contorno y las esquinas
+de Breeze, para no dibujarlos dos veces, y los devuelve al apagarse. Con la
+[barra de título](#theme) de Black Violet eso no cambia nada.
+
 Para apagar el efecto sin desinstalarlo, y volver a encenderlo con
 `setup-corners.sh --execute`:
 

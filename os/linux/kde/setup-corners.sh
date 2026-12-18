@@ -59,4 +59,7 @@ if (( execute == 0 )); then
 fi
 gdbus call --session --dest org.kde.KWin --object-path /KWin \
   --method org.kde.KWin.reconfigure >/dev/null
+# Reconfiguring applies the settings, but loads no effect turned on after KWin started.
+gdbus call --session --dest org.kde.KWin --object-path /Effects \
+  --method org.kde.kwin.Effects.loadEffect "$effect" >/dev/null
 printf '\nCORNERS_OK\n'
