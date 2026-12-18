@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 import org.kde.ksysguard.sensors as Sensors
 
 // Disk used, GPU, RAM with swap, and CPU with its system share.
@@ -11,9 +12,17 @@ RowLayout {
         updateRateLimit: 2000
     }
 
+    // Only the system disk: disk/all adds every volume ksystemstats has seen and keeps
+    // the used space of one that was unmounted, so it can go far above 100.
+    Process {
+        running: true
+        command: ["findmnt", "-no", "UUID", "/"]
+        stdout: StdioCollector {
+            onStreamFinished: disk.sensorId = `disk/${text.trim()}/usedPercent`
+        }
+    }
     Sensor {
         id: disk
-        sensorId: "disk/all/usedPercent"
     }
     Sensor {
         id: gpu
