@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Dropbox
+Comment=Sync ~/Dropbox from login
+# Dropbox updates itself inside ~/.dropbox-dist and dropboxd always starts the current
+# version; see os/linux/debian/debian-apps.md#dropbox. Not named dropbox.desktop, the
+# file Dropbox itself may write here.
+Exec=sh -c 'exec "$HOME/.dropbox-dist/dropboxd"'
+Icon=dropbox
+NoDisplay=true

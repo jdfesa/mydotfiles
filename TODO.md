@@ -112,6 +112,16 @@ los ADR.
     [Debian Shortcuts](os/linux/debian/shortcuts.md); también con más de un escritorio
     virtual.
 
+- [ ] **Sincronizar Google Drive con copia local en Debian.**
+  - Alcance: Google Drive con los archivos en el disco y disponibles sin conexión, como
+    [Dropbox](os/linux/debian/debian-apps.md#dropbox), y una entrada en *Places*.
+  - Motivo: Google no publica cliente para Linux. La opción prevista es `rclone bisync`
+    con una credencial OAuth propia de Google Cloud, porque la compartida de rclone tiene
+    límites de uso. Debian 13 trae rclone 1.60, con `bisync` todavía en beta: hay que
+    elegir entre esa versión y el release oficial.
+  - Cierre: la carpeta sincroniza en los dos sentidos sin intervención, sobrevive a un
+    reinicio, y la instalación y la configuración están documentadas sin datos privados.
+
 - [x] **Redondear las ventanas de Plasma y marcar la activa.**
   - Resultado: [esquinas redondeadas y borde violeta](os/linux/kde/README.md#window-corners)
     en la ventana activa, gris tenue en las demás, también en mosaico.

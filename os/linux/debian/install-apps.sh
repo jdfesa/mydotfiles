@@ -89,6 +89,7 @@ report_manual 'Krohnkite' krohnkite kpackagetool6 --type KWin/Script --show kroh
 report_manual 'Gruvbox Plus icons' gruvbox-plus test -f "$HOME/.local/share/icons/Gruvbox-Plus-Dark/index.theme"
 report_manual 'Rounded Corners' rounded-corners installed kwin-effect-roundcorners
 report_manual 'Apple Cursor' apple-cursor test -f "$HOME/.icons/macOS/index.theme"
+report_manual 'Dropbox' dropbox test -x "$HOME/.dropbox-dist/dropboxd"
 
 if (( enable_backports )); then
   printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"

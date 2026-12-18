@@ -179,6 +179,22 @@ kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_shapecornersEnabl
 gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
 ```
 
+## Places
+
+[`setup-places.sh`](setup-places.sh) agrega a *Places*, debajo de *Videos*, las carpetas
+que se sincronizan con la nube; por ahora, `~/Dropbox`. Aparecen en Dolphin y en los
+diálogos de abrir y guardar de Plasma:
+
+```bash
+os/linux/kde/setup-places.sh
+os/linux/kde/setup-places.sh --execute
+```
+
+Una carpeta que todavía no existe se deja para otra ejecución. Plasma guarda *Places* en
+`~/.local/share/user-places.xbel` y lo reescribe, por eso no se enlaza: el script solo
+agrega la entrada que falta, y lo demás queda como estaba. Dolphin la muestra al volver
+a abrirse. Para quitarla: clic derecho sobre ella → *Remove*.
+
 ## Icons
 
 [`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de
@@ -201,7 +217,7 @@ Cada tipo de carpeta tiene su color, definido en la lista `folders` del script:
 
 | Carpeta | Color |
 |---|---|
-| Desktop, Documents | azul |
+| Desktop, Documents, Dropbox | azul |
 | Downloads | verde claro |
 | Pictures | violeta |
 | Music | rojo |

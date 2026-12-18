@@ -24,7 +24,7 @@ theme=Gruvbox-Plus-Vivid
 # kind=color. The pack draws each kind of folder in 25 colors; see places/scalable.
 # The rest, and the plain folder, are light blue.
 folders=(
-  documents=jade
+  documents=jade dropbox=jade
   download=citron
   pictures=violet photo=violet
   music=firebrick
