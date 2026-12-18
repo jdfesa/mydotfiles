@@ -25,6 +25,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 10 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
 | 11 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
 | 12 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
+| 13 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -176,6 +177,31 @@ rm -rf ~/.local/share/icons/Gruvbox-Plus-Dark
 cp -a Gruvbox-Plus-Dark ~/.local/share/icons/
 ```
 
+### Apple Cursor
+
+[Cursor de macOS](https://github.com/ful1e5/apple_cursor) con licencia GPL-3.0, en su
+variante negra con borde blanco. El proyecto no publica checksums: el de abajo se calculó
+sobre la versión 2.0.1, después de revisar que el paquete solo trae imágenes de cursor y
+enlaces entre ellas, sin rutas que salgan de su carpeta:
+
+```bash
+V=2.0.1
+cd "$(mktemp -d)"
+curl -sSLO https://github.com/ful1e5/apple_cursor/releases/download/v$V/macOS.tar.xz
+echo '9c6e5e13b068ce51a9e90a9abd6ce232ec7d25d4ceb05aa8ac76efbb99c76762  macOS.tar.xz' | sha256sum -c -
+```
+
+Solo si `sha256sum` responde `OK`, se instala. Va en `~/.icons` y no en
+`~/.local/share/icons`, porque la biblioteca de cursores de Debian solo busca en la
+primera; en la segunda, Plasma no lo encuentra:
+
+```bash
+tar -xf macOS.tar.xz ./macOS
+mkdir -p ~/.icons
+rm -rf ~/.icons/macOS
+cp -a macOS ~/.icons/
+```
+
 ### Rounded Corners
 
 [Efecto de KWin](https://github.com/matinlotfali/KDE-Rounded-Corners) con licencia
@@ -224,8 +250,8 @@ Con las herramientas instaladas, desde la raíz del clon:
 9. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
    [Dock](../kde/README.md#dock).
 10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
-11. Colores y estilo del dock: `os/linux/kde/setup-theme.sh --execute`; ver
-    [Theme](../kde/README.md#theme).
+11. Colores, estilo del dock, barra de título y cursor:
+    `os/linux/kde/setup-theme.sh --execute`; ver [Theme](../kde/README.md#theme).
 12. Esquinas redondeadas y borde de la ventana activa:
     `os/linux/kde/setup-corners.sh --execute`; ver
     [Window Corners](../kde/README.md#window-corners).

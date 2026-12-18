@@ -112,6 +112,11 @@ del sistema. El perfil `debian-kde` enlaza sus tres partes:
   su símbolo al pasar el puntero y se vuelven grises en la ventana sin foco. Es un tema
   de Aurorae, el motor de KWin para decoraciones en SVG, sin bordes.
 
+Además aplica el cursor de macOS, que se [instala aparte](../debian/debian-apps.md#apple-cursor).
+Plasma lo pasa a las aplicaciones GTK; las que ya estaban abiertas lo toman al
+reiniciarlas. Al agitar el mouse, el efecto *Shake Cursor* de KWin, activo por defecto,
+lo agranda; el tema trae tamaños hasta 96 px, así que se ve nítido.
+
 ```bash
 os/linux/kde/setup-theme.sh
 os/linux/kde/setup-theme.sh --execute
@@ -122,6 +127,7 @@ Para volver a los colores originales:
 ```bash
 plasma-apply-colorscheme BreezeDark
 plasma-apply-desktoptheme breeze-dark
+plasma-apply-cursortheme breeze_cursors
 for key in library theme ButtonsOnLeft ButtonsOnRight BorderSizeAuto BorderSize; do
   kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key "$key" --delete
 done

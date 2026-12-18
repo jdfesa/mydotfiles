@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Apply the Black Violet colors, the matching Plasma style and the title bar with its
-# buttons on the left. The debian-kde profile links the three.
+# Apply the Black Violet colors, the matching Plasma style, the title bar with its
+# buttons on the left, which the debian-kde profile links, and the macOS cursor.
 set -Eeuo pipefail
 
 usage() {
@@ -23,6 +23,11 @@ for file in color-schemes/BlackViolet.colors plasma/desktoptheme/black-violet/me
     exit 1
   }
 done
+# Debian's libXcursor looks in ~/.icons, not in ~/.local/share/icons.
+[[ -f $HOME/.icons/macOS/index.theme ]] || {
+  printf 'ERROR: install the macOS cursor first: os/linux/debian/debian-apps.md#apple-cursor\n' >&2
+  exit 1
+}
 
 # Close, minimize and maximize; KWin hands them to GTK applications too.
 window=(
@@ -44,6 +49,7 @@ if (( execute == 0 )); then
   }
   state 'system colors' kdeglobals General ColorScheme BlackViolet
   state 'Plasma style' plasmarc Theme name black-violet
+  state 'cursor' kcminputrc Mouse cursorTheme macOS
   for entry in "${window[@]}"; do
     state "title bar ${entry%%=*}" kwinrc org.kde.kdecoration2 "${entry%%=*}" "${entry#*=}"
   done
@@ -53,6 +59,7 @@ fi
 
 plasma-apply-colorscheme BlackViolet
 plasma-apply-desktoptheme black-violet
+plasma-apply-cursortheme macOS
 for entry in "${window[@]}"; do
   kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key "${entry%%=*}" "${entry#*=}"
 done
