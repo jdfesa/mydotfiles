@@ -97,6 +97,9 @@ pero tampoco funciona completa en otro escritorio.
   `setup-bar.sh` reinicia la barra después de enlazarlo.
 - `Tray` usa los menús de cada aplicación, que necesitan `UseQApplication`. Quickshell
   lee esa línea de `shell.qml` solo al iniciar, no al recargar.
+- El disco de `Meters` es el sistema de archivos montado en `/`: busca su UUID con
+  `findmnt` al iniciar. No usa `disk/all`, que suma todos los volúmenes que vio
+  `ksystemstats`, incluso el espacio usado de uno ya desmontado, y puede pasar de 100.
 - `Meters` usa `gpu/gpu1`. En un equipo con otra GPU, el identificador se busca con
   `busctl --user --json=short call org.kde.ksystemstats1 /org/kde/ksystemstats1 org.kde.ksystemstats1 allSensors`.
 
