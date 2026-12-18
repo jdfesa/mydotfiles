@@ -141,6 +141,13 @@ El primer comando inicia la barra en segundo plano, el segundo muestra el
 registro y el último la cierra. Al guardar un archivo `.qml`, la barra se
 recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
 
+Un panel nuevo se prueba en un KWin anidado, como indica la
+[guía de KDE](../../kde/CONTRIBUTING.md#testing-without-touching-the-session), con
+`quickshell -p` en lugar de Dolphin. `ksystemstats` arranca solo en ese bus de
+D-Bus, así que los sensores tienen datos. Para verlo sin hacer clic, en la copia se
+agrega `visible: true` al panel y `grabFocus: false` a
+[`BtopPopup`](bar/BtopPopup.qml).
+
 ## Bottom Panel
 
 Un solo programa a la vez puede recibir las notificaciones. Mientras exista un panel de
