@@ -156,13 +156,13 @@ El trabajo diario pasa por el teclado, así que cada atajo se elige con estas re
 en cualquier sistema:
 
 - **Una letra que recuerde la tarea.** El atajo se asocia a una acción concreta por
-  su inicial, en inglés o en español: `F` de *float*, `M` de *monocle*, `S` de
+  la inicial de una palabra en inglés: `F` de *float*, `M` de *monocle*, `S` de
   *screenshot*.
 - **El movimiento va por posición.** Moverse o mover ventanas entre lugares usa un
   patrón fijo en la fila central, aunque las letras no recuerden la acción: `H`, `J`,
   `K` y `L`, como en Vim.
 - **Los dedos no salen más de una fila de la central.** La fila de números no se usa:
-  los números salen de una capa del teclado sobre la fila central; ver la
+  un número es una capa del teclado más una tecla de la fila central; ver la
   [decisión de ergonomía](hardware/silakka54/README.md#decisión-personal-de-ergonomía-evitar-la-fila-superior).
 - **Primero el sistema en el que se trabaja.** Se busca que el mismo atajo sirva
   después en los demás sistemas, sin trasladar a uno las limitaciones de otro.
