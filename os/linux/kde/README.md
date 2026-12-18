@@ -139,6 +139,40 @@ editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; despu�
 editar un SVG, aumentar `Version` en `metadata.json` y reiniciar Plasma con
 `systemctl --user restart plasma-plasmashell.service`.
 
+## Window Corners
+
+[`setup-corners.sh`](setup-corners.sh) redondea las esquinas de las ventanas y marca la
+activa con un borde, como [JankyBorders](../../macos/borders/bordersrc) en macOS. Usa el
+efecto [Rounded Corners](../debian/debian-apps.md#rounded-corners), que se instala antes:
+
+```bash
+os/linux/kde/setup-corners.sh
+os/linux/kde/setup-corners.sh --execute
+```
+
+| | Ventana activa | Las demás |
+|---|---|---|
+| Radio | 9 px, el de la [barra superior](#top-bar) | 9 px |
+| Borde | 2 px, violeta `#987afb` al 78 % | 1 px, gris `#585b70` al 38 % |
+
+Las ventanas en [mosaico](#tiling) también se redondean, porque el efecto las deja rectas
+salvo que se le indique lo contrario. Las maximizadas y las de pantalla completa quedan
+rectas y sin borde. Los valores están en la lista `settings` del script; también se
+pueden probar desde *System Settings* → *Window Management* → *Desktop Effects* →
+*Rounded Corners*, y después pasarlos a la lista.
+
+Mientras está activo, el efecto apaga en `~/.config/breezerc` el contorno y las esquinas
+de Breeze, para no dibujarlos dos veces, y los devuelve al apagarse. Con la
+[barra de título](#theme) de Black Violet eso no cambia nada.
+
+Para apagar el efecto sin desinstalarlo, y volver a encenderlo con
+`setup-corners.sh --execute`:
+
+```bash
+kwriteconfig6 --file kwinrc --group Plugins --key kwin4_effect_shapecornersEnabled false
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
+```
+
 ## Icons
 
 [`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de

@@ -102,26 +102,23 @@ los ADR.
     aislada de Plasma y aplicado en Debian 13 con Plasma 6.3.
 
 - [ ] **Comprobar la sesión de Plasma después de reiniciar.**
-  - Alcance: barra, dock, mosaico y atajos en Debian, que hasta ahora se activaron en una
-    sesión ya abierta.
+  - Alcance: barra, dock, mosaico, esquinas y atajos en Debian, que hasta ahora se
+    activaron en una sesión ya abierta.
   - Motivo: el arranque automático y el orden en que cargan Plasma, Krohnkite y la barra
     solo se comprueban al iniciar la sesión.
   - Cierre: tras reiniciar, sin ejecutar ningún script, la barra aparece y muestra las
-    notificaciones, el dock se oculta, las ventanas se acomodan y responden los atajos de
+    notificaciones, el dock se oculta, las ventanas se acomodan con las esquinas
+    redondeadas y responden los atajos de
     [Debian Shortcuts](os/linux/debian/shortcuts.md); también con más de un escritorio
     virtual.
 
-- [ ] **Probar esquinas redondeadas en las ventanas de Plasma.**
-  - Alcance: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners),
-    efecto compilado para KWin. El proyecto prueba Debian 13 con Plasma 6.3 y ofrece
-    un `.deb`; también se compila con `kwin-dev`. No está en los repositorios de
-    Debian 13.
-  - Motivo: solo carga en la versión de KWin para la que se compiló. Con el `.deb`,
-    `apt upgrade` retiene las actualizaciones de KWin y `apt full-upgrade` quita el
-    efecto.
-  - Cierre: se elige entre `.deb` y compilación, con la forma de actualizarlo y de
-    quitarlo documentada; radio y borde siguen el [tema de la barra](os/linux/wayland/quickshell/bar/Theme.qml);
-    y el escritorio arranca bien con el efecto y sin él.
+- [x] **Redondear las ventanas de Plasma y marcar la activa.**
+  - Resultado: [esquinas redondeadas y borde violeta](os/linux/kde/README.md#window-corners)
+    en la ventana activa, gris tenue en las demás, también en mosaico.
+  - Evidencia: [Rounded Corners](os/linux/debian/debian-apps.md#rounded-corners) compilado
+    desde un commit fijo como `.deb` que exige la versión instalada de KWin, y
+    [`setup-corners.sh`](os/linux/kde/setup-corners.sh); probado en un KWin anidado con
+    configuración aparte y aplicado en Debian 13 con Plasma 6.3 (KWin 6.3.6).
 
 - [x] **Aceptar visualmente la apariencia de Kitty en macOS.**
   - Alcance: [paleta y estela Blaze](os/macos/kitty/README.md#appearance) de la
