@@ -26,6 +26,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 11 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
 | 12 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
 | 13 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
+| 14 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -202,6 +203,42 @@ rm -rf ~/.icons/macOS
 cp -a macOS ~/.icons/
 ```
 
+### Dropbox
+
+Cliente oficial en su versión sin paquete, que vive en `~/.dropbox-dist`. Se prefiere al
+`.deb` de Dropbox porque ese paquete agrega un repositorio de terceros a APT y una
+extensión de Nautilus que Plasma no usa. Dropbox firma la descarga con la clave
+`1C61 A265 6FB5 7B7E 4DE0 F4C1 FC91 8B33 5044 912E`; la verificación usa un keyring
+temporal:
+
+```bash
+cd "$(mktemp -d)"
+curl -sSL -o dropbox.tar.gz 'https://www.dropbox.com/download?plat=lnx.x86_64'
+curl -sSL -o dropbox.tar.gz.asc 'https://www.dropbox.com/download?plat=lnx.x86_64&signature=1'
+curl -sSL -o dropbox.asc https://linux.dropbox.com/fedora/rpm-public-key.asc
+export GNUPGHOME="$(mktemp -d)"
+gpg --import dropbox.asc
+gpg --verify dropbox.tar.gz.asc dropbox.tar.gz
+```
+
+Solo si `gpg` informa `Good signature` con esa huella, se instala y se inicia:
+
+```bash
+tar -xzf dropbox.tar.gz -C ~
+~/.dropbox-dist/dropboxd &
+```
+
+La primera vez abre el navegador para vincular la cuenta y crea `~/Dropbox`. El plan
+gratuito admite tres dispositivos: si ya están ocupados, la vinculación se queda en
+*Starting...* hasta desvincular uno en la web. En Linux todos los archivos sincronizados
+quedan en el disco; no hay archivos solo en línea.
+
+Dropbox se actualiza solo dentro de `~/.dropbox-dist`. El perfil `debian-kde` enlaza
+[`dropboxd.desktop`](dropboxd.desktop) en `~/.config/autostart` para iniciarlo con la
+sesión, y [`setup-places.sh`](../kde/setup-places.sh) agrega la carpeta a *Places*. Para
+quitarlo: cerrar Dropbox desde su ícono y borrar `~/.dropbox-dist` y `~/.dropbox`; la
+carpeta `~/Dropbox` queda con los archivos.
+
 ### Rounded Corners
 
 [Efecto de KWin](https://github.com/matinlotfali/KDE-Rounded-Corners) con licencia
@@ -255,6 +292,8 @@ Con las herramientas instaladas, desde la raíz del clon:
 12. Esquinas redondeadas y borde de la ventana activa:
     `os/linux/kde/setup-corners.sh --execute`; ver
     [Window Corners](../kde/README.md#window-corners).
+13. Carpetas sincronizadas en *Places*, después de vincular [Dropbox](#dropbox):
+    `os/linux/kde/setup-places.sh --execute`; ver [Places](../kde/README.md#places).
 
 ## Adding a Tool
 
