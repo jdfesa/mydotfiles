@@ -59,7 +59,6 @@ RowLayout {
 
     Meter {
         title: "D"
-        unit: ""
         value: disk.number
     }
     Meter {

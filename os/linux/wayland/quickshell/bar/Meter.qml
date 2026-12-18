@@ -8,7 +8,6 @@ Block {
 
     property string title
     property color titleColor: Theme.text
-    property string unit: "%"
     property real value: 0
     property real secondary: 0
 
@@ -69,7 +68,7 @@ Block {
             Label {
                 id: usage
                 anchors.right: parent.right
-                text: Math.round(root.value) + root.unit
+                text: Math.round(root.value) + "%"
                 color: Theme.level(root.value, 50, 85)
                 font.pixelSize: Theme.smallSize
             }
