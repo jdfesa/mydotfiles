@@ -150,6 +150,26 @@ de [`AGENTS.md`](AGENTS.md#platform-guides).
   conviertas archivos locales ignorados ni hallazgos descartados en tareas compartidas
   sin un motivo reproducible.
 
+## Keyboard Shortcuts
+
+El trabajo diario pasa por el teclado, así que cada atajo se elige con estas reglas,
+en cualquier sistema:
+
+- **Una letra que recuerde la tarea.** El atajo se asocia a una acción concreta por
+  la inicial de una palabra en inglés: `F` de *float*, `M` de *monocle*, `S` de
+  *screenshot*.
+- **El movimiento va por posición.** Moverse o mover ventanas entre lugares usa un
+  patrón fijo en la fila central, aunque las letras no recuerden la acción: `H`, `J`,
+  `K` y `L`, como en Vim.
+- **Los dedos no salen más de una fila de la central.** La fila de números no se usa:
+  un número es una capa del teclado más una tecla de la fila central; ver la
+  [decisión de ergonomía](hardware/silakka54/README.md#decisión-personal-de-ergonomía-evitar-la-fila-superior).
+- **Primero el sistema en el que se trabaja.** Se busca que el mismo atajo sirva
+  después en los demás sistemas, sin trasladar a uno las limitaciones de otro.
+- **Libre y registrado.** Antes de asignarlo se comprueba que ninguna otra acción del
+  sistema lo use, y se agrega a la lista de atajos de ese sistema, como
+  [Debian Shortcuts](os/linux/debian/shortcuts.md).
+
 ## Secrets and Recovery
 
 - No guardes credenciales, claves privadas, tokens, datos personales ni estado privado

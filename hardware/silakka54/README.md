@@ -61,11 +61,22 @@ esos datos se conservan en el `.vil`.
 
 ### Decisión personal de ergonomía: evitar la fila superior
 
-No uso intencionalmente la fila superior (Esc, números y Backspace) para limitar
-el desplazamiento de los dedos a una posición desde la fila central. Por eso
-sus 12 teclas están marcadas con **× solo en L0**. Siguen teniendo sus funciones:
-la marca no las desactiva ni cambia el `.vil` o las demás capas. Eventualmente
-planeo migrar a un teclado sin esa fila. La anotación se reaplica al generar el gráfico.
+No uso intencionalmente la fila superior (Esc, números y Backspace), aunque sus
+teclas tienen función. Llegar a ella obliga a mover los dedos dos filas desde la
+fila central y a mirar el teclado para encontrar cada número. Los dedos se mueven
+como máximo una fila desde la central.
+
+Los números salen de la capa 1: mientras se mantiene `Tab` con el pulgar izquierdo,
+`A` a `G` envían `1` a `5` y `H` a `;` envían `6` a `0`. Un atajo con un número son
+dos pulsaciones, la capa y la tecla de la fila central, sin mirar el teclado.
+
+Las 12 teclas de la fila superior están marcadas con **× solo en L0**. Siguen
+teniendo sus funciones: la marca no las desactiva ni cambia el `.vil` o las demás
+capas. La anotación se reaplica al generar el gráfico.
+
+El objetivo es un teclado de 42 teclas: tres filas de seis por mano y tres pulgares.
+Es este mismo layout sin la fila superior, así que el cambio no exige reaprender
+las demás teclas.
 
 ### Gui: el mismo modificador en distintos sistemas
 
