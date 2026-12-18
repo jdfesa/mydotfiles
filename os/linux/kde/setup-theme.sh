@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Apply the Black Violet colors, the matching Plasma style, the title bar with its
-# buttons on the left, which the debian-kde profile links, and the macOS cursor.
+# buttons on the left, which the debian-kde profile links, the macOS cursor and the
+# font sizes.
 set -Eeuo pipefail
 
 usage() {
@@ -39,6 +40,17 @@ window=(
   BorderSize=None
 )
 
+# Plasma's default fonts at 115 % of their size. The display stays at 100 % scale, so
+# text keeps the size it had at 115 % while the rest of the interface does not grow.
+fonts=(
+  'General|font|Noto Sans,11.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  'General|menuFont|Noto Sans,11.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  'General|toolBarFont|Noto Sans,11.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  'General|smallestReadableFont|Noto Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  'General|fixed|Hack,11.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+  'WM|activeFont|Noto Sans,11.5,-1,5,400,0,0,0,0,0,0,0,0,0,0,1'
+)
+
 if (( execute == 0 )); then
   state() {
     if [[ $(kreadconfig6 --file "$2" --group "$3" --key "$4") == "$5" ]]; then
@@ -53,6 +65,10 @@ if (( execute == 0 )); then
   for entry in "${window[@]}"; do
     state "title bar ${entry%%=*}" kwinrc org.kde.kdecoration2 "${entry%%=*}" "${entry#*=}"
   done
+  for entry in "${fonts[@]}"; do
+    IFS='|' read -r group key value <<<"$entry"
+    state "$group $key" kdeglobals "$group" "$key" "$value"
+  done
   printf '\nPLAN_ONLY: nothing changed.\n'
   exit 0
 fi
@@ -62,6 +78,10 @@ plasma-apply-desktoptheme black-violet
 plasma-apply-cursortheme macOS
 for entry in "${window[@]}"; do
   kwriteconfig6 --notify --file kwinrc --group org.kde.kdecoration2 --key "${entry%%=*}" "${entry#*=}"
+done
+for entry in "${fonts[@]}"; do
+  IFS='|' read -r group key value <<<"$entry"
+  kwriteconfig6 --notify --file kdeglobals --group "$group" --key "$key" "$value"
 done
 gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure >/dev/null
 printf '\nTHEME_OK\n'
