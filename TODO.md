@@ -94,7 +94,10 @@ los ADR.
 
 - [x] **Unificar los colores de Plasma con la barra y Kitty.**
   - Resultado: [colores Black Violet](os/linux/kde/README.md#theme) en las ventanas, GTK y
-    Plasma, dock redondeado y translúcido con indicadores, e íconos de color en *Places*.
+    Plasma, dock redondeado y translúcido con indicadores, íconos de color en *Places* y
+    botones de ventana como los de macOS, a la izquierda.
+  - Además, el [dock](os/linux/kde/README.md#dock) versiona sus aplicaciones ancladas y
+    suma un botón con todas las aplicaciones y la papelera.
   - Evidencia: [`setup-theme.sh`](os/linux/kde/setup-theme.sh), probado en una sesión
     aislada de Plasma y aplicado en Debian 13 con Plasma 6.3.
 
@@ -107,13 +110,6 @@ los ADR.
     notificaciones, el dock se oculta, las ventanas se acomodan y responden los atajos de
     [Debian Shortcuts](os/linux/debian/shortcuts.md); también con más de un escritorio
     virtual.
-
-- [ ] **Versionar las aplicaciones ancladas en el dock.**
-  - Alcance: [`setup-dock.sh`](os/linux/kde/setup-dock.sh), que hoy conserva las que ya
-    tenía el panel.
-  - Motivo: Plasma guarda la selección en un archivo que reescribe y que no se enlaza, así
-    que un sistema nuevo empieza con las predeterminadas.
-  - Cierre: se define la lista y el script la aplica en un sistema nuevo.
 
 - [ ] **Probar esquinas redondeadas en las ventanas de Plasma.**
   - Alcance: [KDE Rounded Corners](https://github.com/matinlotfali/KDE-Rounded-Corners),

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
+  <!-- Applications button of the dock. -->
+  <defs><linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d2d8e3"/></linearGradient></defs>
+  <rect x="6" y="12" width="244" height="228" rx="66" fill="url(#a)"/>
+  <circle cx="66" cy="64" r="21" fill="#ff3b30"/>
+  <circle cx="128" cy="64" r="21" fill="#ff9f3f"/>
+  <circle cx="190" cy="64" r="21" fill="#ffd83d"/>
+  <circle cx="66" cy="126" r="21" fill="#30d158"/>
+  <circle cx="128" cy="126" r="21" fill="#14c2ab"/>
+  <circle cx="190" cy="126" r="21" fill="#64c1ff"/>
+  <circle cx="66" cy="188" r="21" fill="#0a84ff"/>
+  <circle cx="128" cy="188" r="21" fill="#af52de"/>
+  <circle cx="190" cy="188" r="21" fill="#ff6bb5"/>
+</svg>

@@ -15,7 +15,8 @@ if [[ ${1-} == '--execute' ]]; then
 fi
 [[ $# -eq 0 ]] || usage
 
-palette=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/icons/vivid.sed
+drawings=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)/icons
+palette=$drawings/vivid.sed
 icons=${XDG_DATA_HOME:-$HOME/.local/share}/icons
 source=$icons/Gruvbox-Plus-Dark
 theme=Gruvbox-Plus-Vivid
@@ -105,6 +106,10 @@ done
 find "$build/places/16" "$build/devices/16" -type f -name '*.svg' -exec \
   sed -i 's/class="ColorScheme-Text"//g; s/currentColor/#64c1ff/g' {} +
 ln -sfn user-sapphire-desktop.svg "$build/places/scalable/user-desktop.svg"
+# Own drawings for the dock: the applications button and a trash can with depth.
+cp --remove-destination "$drawings/app-grid.svg" "$build/apps/scalable/"
+cp --remove-destination "$drawings/user-trash-symbolic.svg" "$build/places/symbolic/"
+cp --remove-destination "$drawings/user-trash-full-symbolic.svg" "$build/status/symbolic/"
 chmod 755 "$build"
 rm -rf -- "${icons:?}/$theme"
 mv -- "$build" "$icons/$theme"

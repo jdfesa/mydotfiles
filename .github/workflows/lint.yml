@@ -85,7 +85,7 @@ jobs:
           launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop\nos/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop'
           bar=$'\nos/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar\nos/linux/kde/quickshell-bar.desktop|$HOME/.config/autostart/quickshell-bar.desktop\nos/linux/kde/quickshell-bar.desktop|$HOME/.local/share/applications/quickshell-bar.desktop'
           desktops=$'\nos/linux/kde/occupied-desktops/metadata.json|$HOME/.local/share/kwin/scripts/occupied-desktops/metadata.json\nos/linux/kde/occupied-desktops/contents/code/main.js|$HOME/.local/share/kwin/scripts/occupied-desktops/contents/code/main.js'
-          theme=$'\nos/linux/kde/theme/BlackViolet.colors|$HOME/.local/share/color-schemes/BlackViolet.colors\nos/linux/kde/theme/plasma|$HOME/.local/share/plasma/desktoptheme/black-violet'
+          theme=$'\nos/linux/kde/theme/BlackViolet.colors|$HOME/.local/share/color-schemes/BlackViolet.colors\nos/linux/kde/theme/plasma|$HOME/.local/share/plasma/desktoptheme/black-violet\nos/linux/kde/theme/window|$HOME/.local/share/aurorae/themes/BlackViolet'
           for profile in debian-workstation debian-kde debian-sway; do
             expected=$base
             [[ $profile == debian-workstation ]] || expected+=$kitty$fuzzel

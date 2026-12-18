@@ -13,6 +13,7 @@ os/linux/kde/occupied-desktops/contents/code/main.js|$HOME/.local/share/kwin/scr
 # System colors and the dock's look; see os/linux/kde/README.md#theme.
 os/linux/kde/theme/BlackViolet.colors|$HOME/.local/share/color-schemes/BlackViolet.colors
 os/linux/kde/theme/plasma|$HOME/.local/share/plasma/desktoptheme/black-violet
+os/linux/kde/theme/window|$HOME/.local/share/aurorae/themes/BlackViolet
 # Top bar; see os/linux/wayland/quickshell/README.md. The desktop entry starts it
 # with the session, and from applications/ it lets KWin share the window list.
 os/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar

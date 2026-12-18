@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="#fff">
+  <!-- Empty trash. Plasma paints it in one color, so the shading is opacity. -->
+  <rect x="13" y="10" width="38" height="5" rx="2.5"/>
+  <rect x="26" y="4.500" width="12" height="4" rx="2" fill-opacity=".8"/>
+  <path fill-opacity=".38" d="M17 18h30l-3 37a4 4 0 0 1-4 3.6H24a4 4 0 0 1-4-3.6z"/>
+  <path fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" d="M17 18h30l-3 37a4 4 0 0 1-4 3.6H24a4 4 0 0 1-4-3.6z"/>
+  <path fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round" d="M25.500 25l1 24M32 25v24M38.500 25l-1 24"/>
+</svg>

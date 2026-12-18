@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="110" height="18">
+  <!-- restore: normal, pointer over it, pressed, and in a window without focus. -->
+  <g id="active-center" transform="translate(0 0)"><path fill-opacity="0" d="M0 0H20V18H0Z"/><circle cx="10" cy="9" r="6.5" fill="#28c840"/></g>
+  <g id="hover-center" transform="translate(30 0)"><path fill-opacity="0" d="M0 0H20V18H0Z"/><circle cx="10" cy="9" r="6.5" fill="#28c840"/><path fill="#0b5a14" d="M9.6 5.2v3.4H6.2zM10.4 12.8V9.4h3.4z"/></g>
+  <g id="pressed-center" transform="translate(60 0)"><path fill-opacity="0" d="M0 0H20V18H0Z"/><circle cx="10" cy="9" r="6.5" fill="#28c840"/><circle cx="10" cy="9" r="6.5" fill-opacity=".25"/><path fill="#0b5a14" d="M9.6 5.2v3.4H6.2zM10.4 12.8V9.4h3.4z"/></g>
+  <g id="inactive-center" transform="translate(90 0)"><path fill-opacity="0" d="M0 0H20V18H0Z"/><circle cx="10" cy="9" r="6.5" fill="#45434d"/></g>
+</svg>

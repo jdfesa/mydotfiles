@@ -24,20 +24,27 @@ os/linux/kde/setup-bar.sh --execute
 
 ## Dock
 
-[`setup-dock.sh`](setup-dock.sh) convierte el panel inferior de Plasma en un dock: solo
-las aplicaciones ancladas, las abiertas y el portapapeles, centrado y oculto hasta que el
-puntero llega al borde inferior de la pantalla.
+[`setup-dock.sh`](setup-dock.sh) convierte el panel inferior de Plasma en un dock: un botón
+con todas las aplicaciones, las ancladas y las abiertas, el portapapeles y la papelera,
+centrado y oculto hasta que el puntero llega al borde inferior de la pantalla.
 
 ```bash
 os/linux/kde/setup-dock.sh
 os/linux/kde/setup-dock.sh --execute
 ```
 
-Reutiliza el panel existente, así que conserva lo que ya estaba anclado, y los demás
-widgets los reemplaza la [barra superior](#top-bar). Se puede repetir sin efectos
-adversos. Para elegir las aplicaciones: clic derecho sobre un ícono del dock → anclar o
-desanclar, y arrastrar para ordenar. Plasma guarda esa selección en un archivo que
-reescribe, por eso no se versiona.
+Las aplicaciones ancladas, y su orden, están en la lista `pinned` del script: Dolphin,
+Helium, Kitty, Obsidian, System Monitor, System Settings y Discover. Las que no están
+instaladas se omiten. Los widgets que el panel tenía de antes los reemplaza la
+[barra superior](#top-bar). Se puede repetir sin efectos adversos y vuelve a aplicar la
+lista, así que un cambio hecho con clic derecho → anclar o desanclar dura hasta la
+próxima ejecución; para que quede, se edita la lista.
+
+El primer botón muestra todas las aplicaciones a pantalla completa, con buscador, como el
+Launchpad de macOS. Es el widget *Application Dashboard* de Plasma, con el ícono
+[`app-grid`](icons/app-grid.svg) del [tema de íconos](#icons) y sin aplicaciones ni
+documentos recientes. La papelera es el widget de Plasma: abre la carpeta y, con clic
+derecho, la vacía.
 
 Debajo de cada ícono, un punto indica que la aplicación está abierta, uno más tenue que
 está minimizada y una marca violeta que es la activa; con varias ventanas hay un punto a
@@ -46,7 +53,7 @@ Esa apariencia es del [tema](#theme). Plasma no agranda los íconos al pasar el 
 
 El portapapeles se queda porque Plasma solo guarda el historial, que se abre con
 `Meta+V`, mientras exista ese widget. Con el panel se va el menú de aplicaciones: `Meta`
-sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`.
+sola ya no abre nada y Fuzzel lo reemplaza con `Meta+Space`, para buscar con el teclado.
 
 Para volver al panel original: quitar el dock desde su modo de edición y después, con
 clic derecho en el escritorio, agregar el panel predeterminado.
@@ -93,13 +100,17 @@ enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
 ## Theme
 
 [`setup-theme.sh`](setup-theme.sh) aplica los colores de la barra, Kitty y Fuzzel al resto
-del sistema. El perfil `debian-kde` enlaza sus dos partes:
+del sistema. El perfil `debian-kde` enlaza sus tres partes:
 
 - [`BlackViolet.colors`](theme/BlackViolet.colors): Breeze Dark con fondo casi negro y
   acento violeta. Plasma lo pasa también a las aplicaciones GTK.
 - [`plasma/`](theme/plasma/): estilo de Plasma con el panel redondeado y translúcido y los
   indicadores del [dock](#dock). Lo demás lo toma del estilo predeterminado, con los
   colores del sistema.
+- [`window/`](theme/window/): barra de título de las ventanas, como la de macOS: cerrar,
+  minimizar y maximizar a la izquierda, en círculos rojo, amarillo y verde que muestran
+  su símbolo al pasar el puntero y se vuelven grises en la ventana sin foco. Es un tema
+  de Aurorae, el motor de KWin para decoraciones en SVG, sin bordes.
 
 ```bash
 os/linux/kde/setup-theme.sh
@@ -111,7 +122,17 @@ Para volver a los colores originales:
 ```bash
 plasma-apply-colorscheme BreezeDark
 plasma-apply-desktoptheme breeze-dark
+for key in library theme ButtonsOnLeft ButtonsOnRight BorderSizeAuto BorderSize; do
+  kwriteconfig6 --file kwinrc --group org.kde.kdecoration2 --key "$key" --delete
+done
+gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KWin.reconfigure
 ```
+
+KWin dibuja la barra de título de casi todas las aplicaciones de Qt, y Plasma pasa el orden
+de los botones a GTK (`gtk-decoration-layout`), así que también quedan a la izquierda.
+Las aplicaciones que dibujan su propia barra, como las de GTK 4 o Helium, conservan la
+forma de sus botones; en Helium se cambia en *Settings* → *Appearance* → *Use system
+title bar and borders*.
 
 Plasma copia los colores al aplicarlos y guarda los dibujos en una caché. Después de
 editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; después de
@@ -157,6 +178,10 @@ paquete usa siluetas blancas; el script les da un tono claro del mismo color. Pl
 reconoce por sí solo las carpetas estándar del usuario; a otra se le asigna el ícono en
 Dolphin, desde *Properties*, que lo guarda en un archivo `.directory` dentro de ella. El
 script lo hace con `~/github` si existe y todavía no tiene ese archivo.
+
+El script agrega tres dibujos propios de [`icons/`](icons/): el botón de aplicaciones del
+[dock](#dock), una cuadrícula de puntos de colores, y la papelera vacía y llena, con
+relieve hecho de transparencias porque Plasma la pinta de un solo color.
 
 [Fuzzel](../wayland/fuzzel/fuzzel.ini) usa el mismo tema. Una aplicación que no está en el
 paquete conserva su propio ícono.
