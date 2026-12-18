@@ -181,6 +181,11 @@ mantenimiento exclusivamente documental.
     instalación reproducible y compatibilidad del test, sin generar artefactos
     ni hacer staging durante el commit.
 
+- [ ] **Revisar el layout del teclado Silakka54.**
+  - Evidencia: [Silakka54 Tasks](hardware/silakka54/TODO.md) reúne la revisión del
+    layout de Vial y la evaluación de kanata o keyd.
+  - Cierre: las dos tareas de ese archivo cerradas.
+
 - [ ] **Evaluar la redundancia de posición de la barra de tmux.**
   - Evidencia: [la base compartida](shared/tmux/tmux.conf) establece primero
     `bottom` y después `top`; las capas [macOS](os/macos/tmux/tmux.conf) y
