@@ -8,7 +8,8 @@ Wayland e incluye la [base de Debian](../debian/README.md) y
 Antes de incorporar ajustes, comprueba en Plasma la versión, los atajos y
 qué archivos reescribe el escritorio. Selecciona solo preferencias
 reproducibles; no enlaces `~/.config` en bloque ni guardes el estado de la
-sesión. Conserva los paneles, notificaciones y bloqueo de Plasma al probar Sway.
+sesión. Conserva los paneles, notificaciones y bloqueo de Plasma al probar Sway. Las
+reglas para cambiar este módulo están en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Top Bar
 

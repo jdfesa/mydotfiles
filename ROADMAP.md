@@ -34,7 +34,7 @@ instalaciones pendientes del roadmap.
 Las prioridades actuales no implican despliegues automáticos:
 
 1. Mantener explícita la sincronización desde GitHub antes de cualquier trabajo
-   en cada máquina, según [AGENTS.md](AGENTS.md#cross-machine-synchronization).
+   en cada máquina, según [CONTRIBUTING.md](CONTRIBUTING.md#cross-machine-synchronization).
 2. Separar capacidades existentes, tareas pendientes e ideas todavía no
    aprobadas, con evidencia enlazada y criterios de cierre en [TODO.md](TODO.md).
 3. Normalizar los README de herramientas: cuerpo en español, títulos en inglés,
@@ -81,4 +81,4 @@ Enlazar a las fuentes canónicas en lugar de duplicar comandos de instalación.
 No conservar como pendientes herramientas ya incorporadas ni marcar una
 capacidad como desplegada en todas las máquinas por su sola presencia en Git.
 El flujo de ramas, revisión e integración se define en
-[AGENTS.md](AGENTS.md#documentation-maintenance).
+[CONTRIBUTING.md](CONTRIBUTING.md#documentation-maintenance).

@@ -1,0 +1,99 @@
+#!/usr/bin/env python3
+"""Check that relative links in the tracked Markdown files reach a file and, when they
+name one, a heading of that file. External links are not fetched.
+
+Usage: scripts/check-doc-links [--self-test]
+"""
+import re
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+# Study material and generated specs keep the links of their sources.
+SKIP = ("references/", ".agents/")
+
+INLINE = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+\"[^\"]*\")?\s*\)")
+REFERENCE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s+(\S+)", re.M)
+HEADING = re.compile(r"^#{1,6}\s+(.*?)\s*#*\s*$")
+HTML_ID = re.compile(r"<a\s+(?:id|name)=\"([^\"]+)\"")
+
+
+def slug(heading):
+    """GitHub's anchor for a heading."""
+    text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", heading)
+    text = re.sub(r"[^\w\- ]", "", text.strip().lower())
+    return text.replace(" ", "-")
+
+
+def prose(text):
+    """The text outside code fences and inline code, where links count."""
+    lines, fence = [], None
+    for line in text.splitlines():
+        marker = re.match(r"\s*(```|~~~)", line)
+        if marker and (fence is None or marker.group(1) == fence):
+            fence = None if fence else marker.group(1)
+            lines.append("")
+            continue
+        lines.append("" if fence else re.sub(r"`[^`]*`", "", line))
+    return lines
+
+
+def anchors(path, cache={}):
+    if path not in cache:
+        found, seen = set(), {}
+        for line in prose(path.read_text(encoding="utf-8")):
+            heading = HEADING.match(line)
+            if heading:
+                base = slug(heading.group(1))
+                count = seen.get(base, 0)
+                seen[base] = count + 1
+                found.add(base if count == 0 else f"{base}-{count}")
+            found.update(HTML_ID.findall(line))
+        cache[path] = found
+    return cache[path]
+
+
+def problems(path):
+    lines = prose(path.read_text(encoding="utf-8"))
+    targets = [(n, m.group(1)) for n, line in enumerate(lines, 1) for m in INLINE.finditer(line)]
+    text = "\n".join(lines)
+    targets += [(text.count("\n", 0, m.start()) + 1, m.group(1)) for m in REFERENCE.finditer(text)]
+    for number, target in targets:
+        target = target.strip("<>")
+        if re.match(r"[a-z][a-z0-9+.-]*:", target, re.I):  # http:, mailto: and the like
+            continue
+        file, _, anchor = target.partition("#")
+        dest = path if not file else (ROOT / file.lstrip("/") if file.startswith("/") else path.parent / file)
+        dest = dest.resolve()
+        if not dest.exists():
+            yield f"{path.relative_to(ROOT)}:{number}: missing {target}"
+        elif anchor and dest.suffix == ".md" and anchor not in anchors(dest):
+            yield f"{path.relative_to(ROOT)}:{number}: no heading for #{anchor} in {file or path.name}"
+
+
+def main():
+    if sys.argv[1:] == ["--self-test"]:
+        assert slug("Window Corners") == "window-corners"
+        assert slug("Configurar RTK para Codex") == "configurar-rtk-para-codex"
+        assert slug("`setup.sh` y [Kitty](x.md)!") == "setupsh-y-kitty"
+        assert slug("Instalación rápida") == "instalación-rápida"
+        assert prose("a\n```\n[x](y)\n```\n`[z](w)` b") == ["a", "", "", "", " b"]
+        with tempfile.NamedTemporaryFile("w", suffix=".md", dir=ROOT) as probe:
+            probe.write("# T\n[a](README.md#nope) [b](missing.md) [c](#t) [d](https://x.y)\n")
+            probe.flush()
+            found = list(problems(Path(probe.name)))
+        assert len(found) == 2 and "#nope" in found[0] and "missing.md" in found[1], found
+        print("SELF_TEST_OK")
+        return 0
+    files = subprocess.run(["git", "-C", str(ROOT), "ls-files", "*.md"], capture_output=True,
+                           text=True, check=True).stdout.split()
+    checked = [f for f in files if not f.startswith(SKIP)]
+    found = [p for f in checked for p in problems(ROOT / f)]
+    print("\n".join(found) if found else f"Links OK in {len(checked)} Markdown files.")
+    return 1 if found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

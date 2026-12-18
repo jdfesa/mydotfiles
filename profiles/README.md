@@ -78,8 +78,31 @@ Previsualizar antes de aplicar:
 scripts/link --dry-run --repair arch-hyprland
 ```
 
+Aplicar, creando los enlaces ausentes y reparando los que apuntan a rutas antiguas:
+
+```sh
+scripts/link --repair arch-hyprland
+```
+
 El linker nunca reemplaza un archivo o directorio real. `--repair` solo cambia
-symlinks incorrectos.
+symlinks incorrectos. Si un destino existe y no es un symlink, se detiene para permitir
+una revisión y un respaldo manual.
+
+## Moving A Configuration
+
+Para mover una configuracion activa:
+
+1. Registrar su enlace actual en el perfil.
+2. Ejecutar `scripts/doctor <profile>` y obtener cero errores.
+3. Mover la fuente a su ubicacion canonica.
+4. Actualizar rutas internas y documentacion.
+5. Actualizar el origen en el perfil.
+6. Ejecutar `scripts/link --dry-run --repair <profile>`.
+7. Reparar los enlaces y volver a ejecutar `scripts/doctor <profile>`.
+8. Validar la aplicacion afectada antes de migrar la siguiente.
+
+No se borran configuraciones o scripts encontrados en una maquina remota antes
+de leerlos, clasificarlos y conservar un rollback.
 
 ## Adding A Tool
 

@@ -32,6 +32,9 @@ jobs:
       - name: Lint shell scripts
         run: scripts/lint-shell
 
+      - name: Check links between the Markdown documents
+        run: scripts/check-doc-links --self-test && scripts/check-doc-links
+
       - name: Test Quattro shell compatibility overlay
         run: os/linux/hyprland/quattro-lab/scripts/test-shell-compat
 
