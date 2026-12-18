@@ -89,8 +89,10 @@ de [`AGENTS.md`](AGENTS.md#platform-guides).
   trabajos.
 - Nombra la rama como `<type>/<description>`: empieza con un tipo de Conventional Commits
   (`feat`, `fix`, `chore`, `docs`, `ci`, etc.) y sigue con una descripción breve en inglés
-  y en `kebab-case`, por ejemplo `feat/terminal-workspaces` o `docs/recovery-guide`. No
-  incluyas el nombre de una herramienta o agente, como `codex`, en el nombre de la rama.
+  y en `kebab-case`, por ejemplo `feat/terminal-workspaces` o `docs/recovery-guide`. El
+  nombre dice de un vistazo qué tipo de cambio es, igual que el commit y el PR; por eso
+  nunca empieza con el nombre de un agente o herramienta (`codex/...`, `claude/...`), que
+  no dice nada del cambio.
 - Escribe todos los mensajes de commit en inglés y en formato Conventional Commits, por
   ejemplo `feat(tmux): add terminal workspaces`. El cuerpo explica qué cambia y por qué.
 - Revisa el diff antes de cada commit y confirma solo lo que pertenece al cambio.

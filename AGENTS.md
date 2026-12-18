@@ -90,8 +90,9 @@ saltearlas causa daños difíciles de revertir:
 
 - Nunca guardes credenciales, claves, tokens, datos personales ni estado privado de
   sesiones en Git, ni en la documentación, los commits o los PR.
-- Ramas `<type>/<description>` y commits en inglés con formato Conventional Commits; el
-  PR, también en inglés. Integración con merge commit y asunto `<PR title> (#<number>)`.
+- Conventional Commits en inglés en todo: la rama `<type>/<description>` (nunca
+  `codex/...`, `claude/...` ni el nombre de otro agente), cada commit y el título del PR.
+  Integración con merge commit y asunto `<PR title> (#<number>)`.
 - Revisa el diff antes de cada commit y haz commit de cada paso verificado.
 - No uses `reset --hard`, `clean`, stash automático ni force push para sincronizar o
   resolver divergencias.
