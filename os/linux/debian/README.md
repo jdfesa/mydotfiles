@@ -16,6 +16,7 @@ debian-workstation            → layers/shared-terminal → ~/.config/starship.
 ├── debian-kde                → KDE Plasma sobre Wayland + layers/debian-kitty, layers/debian-fuzzel
 │                             → ~/.local/share/applications/fuzzel.desktop
 │                             → ~/.local/share/applications/power-mode.desktop
+│                             → ~/.local/share/applications/screenshot.desktop
 │                             → ~/.local/share/kwin/scripts/occupied-desktops/
 │                             → ~/.config/quickshell/bar
 │                             → ~/.config/autostart/quickshell-bar.desktop

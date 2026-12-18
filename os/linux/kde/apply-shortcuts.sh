@@ -37,6 +37,9 @@ assigned=(
   'kitty.desktop|_launch|Super+Enter|[([285212676, 0, 0, 0],)]'
   'fuzzel.desktop|_launch|Super+Space|[([268435488, 0, 0, 0],)]'
   'power-mode.desktop|_launch|Super+B|[([268435522, 0, 0, 0],)]'
+  # Spectacle comes with Super+Shift+S as well; it keeps only Print.
+  'org.kde.spectacle.desktop|_launch|Print|[([16777225, 0, 0, 0],)]'
+  'screenshot.desktop|_launch|Super+Shift+S|[([301989971, 0, 0, 0],)]'
   'ksmserver|Lock Session|Super+Ctrl+Q and Screensaver|[([335544401, 0, 0, 0],), ([16777402, 0, 0, 0],)]'
   'kwin|KrohnkiteFocusRight|Super+L|[([268435532, 0, 0, 0],)]'
   'kwin|KrohnkiteSetMaster|Super+Shift+Enter|[([318767108, 0, 0, 0],)]'
@@ -96,10 +99,12 @@ assigned_ok() {
 
 # Register a launcher the way System Settings does: a throwaway action makes
 # Plasma load the desktop file. Registering _launch directly leaves it inactive
-# in kglobalacceld 6.3, so drop any earlier component first.
+# in kglobalacceld 6.3, so drop any earlier component first. An active one, such
+# as Spectacle's, is left alone: dropping it would lose its other shortcuts.
 register_launcher() {
   local path dummy="['$1', '', '${1%.desktop}', '']"
   path=$(component_path "$1")
+  [[ -z $path || $(component_call "$path" isActive) != '(true,)' ]] || return 0
   [[ -z $path ]] || component_call "$path" cleanUp >/dev/null
   accel doRegister "$dummy" >/dev/null
   accel unRegister "$dummy" >/dev/null
