@@ -1,10 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Io
 
-// Disk used, GPU, RAM with swap, and CPU with its system share. Click on the disk,
-// the GPU or RAM: its btop style panel; on CPU: system monitor.
+// Disk used, GPU, RAM with swap, and CPU with its system share. Click on any of
+// them: its btop style panel.
 RowLayout {
     id: root
 
@@ -81,11 +80,12 @@ RowLayout {
         onClicked: Menus.toggle(memoryPanel)
     }
     Meter {
+        id: cpuMeter
         title: `C ${Math.round(cpuTemperature.number)}°`
         titleColor: Theme.level(cpuTemperature.number, 70, 85)
         value: cpu.number
         secondary: cpuSystem.number
-        onClicked: Quickshell.execDetached(["plasma-systemmonitor"])
+        onClicked: Menus.toggle(cpuPanel)
     }
 
     DiskPanel {
@@ -101,5 +101,9 @@ RowLayout {
     MemoryPanel {
         id: memoryPanel
         anchor.item: memoryMeter
+    }
+    CpuPanel {
+        id: cpuPanel
+        anchor.item: cpuMeter
     }
 }

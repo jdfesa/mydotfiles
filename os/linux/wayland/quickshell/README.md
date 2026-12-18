@@ -23,7 +23,7 @@ Cada bloque tiene su archivo:
 | [`Countdown`](bar/Countdown.qml) | ciclos *Sit/Stand* y temporizadores | menú | menú | |
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
-| [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | disco, GPU y RAM: su panel; CPU: monitor del sistema | igual que el clic | |
+| [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
@@ -39,7 +39,7 @@ swap en RAM y el tiempo de sistema en CPU. `G`, `R` y `C` agregan la temperatura
 de la GPU, la swap usada y la temperatura de la CPU. El uso pasa a amarillo desde
 el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y 85°.
 
-El disco, la GPU y la RAM abren un panel con el aspecto de btop: un recuadro con el título
+Cada medidor abre un panel con el aspecto de btop: un recuadro con el título
 en el borde, barras de cuadrados de verde a rojo y gráficos en braille del último
 minuto. El del disco ([`DiskPanel`](bar/DiskPanel.qml)) muestra el espacio usado y
 libre y la lectura y escritura, una hacia arriba y otra hacia abajo. El de la GPU
@@ -47,7 +47,11 @@ libre y la lectura y escritura, una hacia arriba y otra hacia abajo. El de la GP
 temperatura, el consumo, las frecuencias y el ventilador; el modelo sale de la tabla
 de AMD de libdrm, porque el nombre PCI abarca toda la familia (RX 470 a 590). El de
 la RAM ([`MemoryPanel`](bar/MemoryPanel.qml)) muestra el uso, la caché, la memoria
-disponible y la swap. Se cierran con un clic fuera del panel.
+disponible y la swap. El de la CPU ([`CpuPanel`](bar/CpuPanel.qml)) muestra el
+modelo, la frecuencia, el uso total, cada núcleo lógico con su uso y temperatura, y la
+carga promedio; los sensores de cada núcleo solo se leen con el panel abierto. Se
+cierran con un clic fuera del panel. btop queda para la terminal; ver
+[Btop](../../../../shared/btop/README.md#debian).
 
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
