@@ -2,7 +2,7 @@
 
 Tareas concretas de mantenimiento del repositorio. Las prioridades generales
 viven en [ROADMAP.md](ROADMAP.md); las reglas de trabajo, en
-[AGENTS.md](AGENTS.md). Este archivo no sustituye los procedimientos técnicos ni
+[CONTRIBUTING.md](CONTRIBUTING.md). Este archivo no sustituye los procedimientos técnicos ni
 los ADR.
 
 ## Status Rules
@@ -192,7 +192,7 @@ mantenimiento exclusivamente documental.
 ## Completed Foundations
 
 - [x] **Explicitar la sincronización antes de cualquier trabajo en cada máquina.**
-  Evidencia: [Cross-Machine Synchronization](AGENTS.md#cross-machine-synchronization)
+  Evidencia: [Cross-Machine Synchronization](CONTRIBUTING.md#cross-machine-synchronization)
   distingue `fetch`, actualización de archivos, protección del trabajo local y
   despliegue.
 - [x] **Reconciliar el roadmap con las fuentes y perfiles actuales.**
@@ -200,5 +200,5 @@ mantenimiento exclusivamente documental.
   reconoce Lazygit, Yazi, Btop, tmux, Brewfiles y la ruta `shared/nvim/`, sin
   presentarlos como instalaciones futuras ni garantizar despliegue universal.
 - [x] **Separar prioridades y tareas verificables.**
-  Evidencia: [Documentation Maintenance](AGENTS.md#documentation-maintenance)
+  Evidencia: [Documentation Maintenance](CONTRIBUTING.md#documentation-maintenance)
   define el papel de este archivo, del roadmap y de las guías canónicas.

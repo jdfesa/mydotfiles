@@ -3,7 +3,8 @@
 Esta carpeta reúne las diferencias propias de Arch. Los [manifiestos y scripts
 de paquetes](../packages/README.md) de `pacman`, AUR y Reflector conservan su
 ruta histórica `os/linux/packages/` para no romper los comandos existentes.
-No son una base para Debian.
+No son una base para Debian. Las reglas para cambiar esta parte están en
+[`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Profiles
 

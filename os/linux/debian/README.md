@@ -6,6 +6,7 @@ cada herramienta instalada, en orden, con su comando; [`install-apps.sh`](instal
 instala las que vienen de APT. No hay inventario de hardware. Los perfiles de
 sesión despliegan [Kitty](kitty/README.md) y [Fuzzel](../wayland/fuzzel/fuzzel.ini),
 iguales en Plasma y en Sway; los atajos están en [Debian Shortcuts](shortcuts.md).
+Las reglas para cambiar esta parte están en [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## Profile Tree
 
