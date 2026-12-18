@@ -38,9 +38,7 @@ En esta maquina la carpeta previa quedo respaldada en
 Debian 13 trae btop 1.3.2 por APT, y btop reescribe su configuración cuando el
 archivo es de otra versión: con esta carpeta enlazada cambiaría la de macOS (1.4.5).
 Por eso Debian usa [`btop.conf`](../../os/linux/debian/btop/btop.conf), la misma
-configuración convertida por btop 1.3.2, con un preset más al final: `cpu:0:default`,
-solo el recuadro de la CPU. La [barra superior](../../os/linux/wayland/quickshell/README.md)
-lo abre con `btop -p 4`.
+configuración convertida por btop 1.3.2.
 
 El perfil `debian-workstation` enlaza ese archivo y el tema, no la carpeta:
 `~/.config/btop` queda como carpeta local, donde btop escribe su registro. Un ajuste

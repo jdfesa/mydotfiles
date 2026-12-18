@@ -25,7 +25,7 @@ packages=(
   zsh        # login shell and the shell Kitty opens
   starship   # prompt configured by shared/starship
   shellcheck # used by scripts/lint-shell
-  btop       # system monitor; the bar's CPU meter opens it
+  btop       # system monitor for the terminal, configured in os/linux/debian/btop
   kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
   quickshell # Plasma top bar; Debian 13 only has it in backports, see below
