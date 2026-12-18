@@ -101,7 +101,7 @@ enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
 ## Theme
 
 [`setup-theme.sh`](setup-theme.sh) aplica los colores de la barra, Kitty y Fuzzel al resto
-del sistema. El perfil `debian-kde` enlaza sus tres partes:
+del sistema, y el tamaño de las fuentes. El perfil `debian-kde` enlaza sus tres partes:
 
 - [`BlackViolet.colors`](theme/BlackViolet.colors): Breeze Dark con fondo casi negro y
   acento violeta. Plasma lo pasa también a las aplicaciones GTK.
@@ -145,6 +145,13 @@ Plasma copia los colores al aplicarlos y guarda los dibujos en una caché. Despu
 editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; después de
 editar un SVG, aumentar `Version` en `metadata.json` y reiniciar Plasma con
 `systemctl --user restart plasma-plasmashell.service`.
+
+La pantalla usa la escala de 100 %, la predeterminada de Plasma para un monitor de
+2560×1440: cada punto de la interfaz es un píxel. Para leer cómodo crece el texto, no
+toda la interfaz: el script sube las fuentes de Plasma al 115 % (11,5 pt; 9 pt la
+más chica). Una escala fraccionaria como 115 % da medidas que no son enteras, y con
+ellas fallan algunas aplicaciones. Kitty y la [barra](../wayland/quickshell/README.md)
+no usan estas fuentes: tienen su tamaño en `kitty.conf` y en `Theme.qml`.
 
 ## Window Corners
 
