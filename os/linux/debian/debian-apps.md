@@ -235,9 +235,11 @@ quedan en el disco; no hay archivos solo en línea.
 
 Dropbox se actualiza solo dentro de `~/.dropbox-dist`. El perfil `debian-kde` enlaza
 [`dropboxd.desktop`](dropboxd.desktop) en `~/.config/autostart` para iniciarlo con la
-sesión, y [`setup-places.sh`](../kde/setup-places.sh) agrega la carpeta a *Places*. Para
-quitarlo: cerrar Dropbox desde su ícono y borrar `~/.dropbox-dist` y `~/.dropbox`; la
-carpeta `~/Dropbox` queda con los archivos.
+sesión; su ícono aparece en la bandeja de la barra superior y muestra el estado de la
+sincronización. Si no aparece, `systemctl --user status app-dropboxd@autostart.service`
+muestra por qué no arrancó. [`setup-places.sh`](../kde/setup-places.sh) agrega la
+carpeta a *Places*. Para quitarlo: cerrar Dropbox desde su ícono y borrar
+`~/.dropbox-dist` y `~/.dropbox`; la carpeta `~/Dropbox` queda con los archivos.
 
 ### Rounded Corners
 
