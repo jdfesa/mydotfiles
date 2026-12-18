@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell.Io
 import org.kde.ksysguard.sensors as Sensors
 
 // The graphics card in btop style: usage over time, video memory, temperature,
@@ -9,6 +10,9 @@ BtopPopup {
 
     // Sensor path of the card, such as gpu/gpu1.
     required property string device
+    // pci.ids names the whole chip family, such as RX 470 to 590; libdrm's table
+    // tells AMD models apart by revision. Empty for other vendors.
+    property string model
 
     component Cell: Label {
         font.pixelSize: Theme.smallSize + 1
@@ -17,6 +21,14 @@ BtopPopup {
 
     title: "gpu"
 
+    Process {
+        running: true
+        // gpu/gpuN is the DRM device cardN.
+        command: ["sh", "-c", 'grep -i "^$(cut -c3- "$1/device"),[[:space:]]*$(cut -c3- "$1/revision")," /usr/share/libdrm/amdgpu.ids | cut -f3', "sh", `/sys/class/drm/card${root.device.replace(/\D/g, "")}/device`]
+        stdout: StdioCollector {
+            onStreamFinished: root.model = text.trim()
+        }
+    }
     Sensors.Sensor {
         id: name
         sensorId: `${root.device}/name`
@@ -56,8 +68,7 @@ BtopPopup {
 
     Cell {
         Layout.maximumWidth: graph.implicitWidth
-        // The card's own model, in parentheses after the chip name, when there is one.
-        text: (name.value ?? "").replace(/^.*\((.+)\)$/, "$1")
+        text: root.model || name.value || ""
         elide: Text.ElideRight
         font.bold: true
     }
