@@ -88,6 +88,7 @@ report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono
 report_manual 'Krohnkite' krohnkite kpackagetool6 --type KWin/Script --show krohnkite
 report_manual 'Gruvbox Plus icons' gruvbox-plus test -f "$HOME/.local/share/icons/Gruvbox-Plus-Dark/index.theme"
 report_manual 'Rounded Corners' rounded-corners installed kwin-effect-roundcorners
+report_manual 'Apple Cursor' apple-cursor test -f "$HOME/.icons/macOS/index.theme"
 
 if (( enable_backports )); then
   printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"
