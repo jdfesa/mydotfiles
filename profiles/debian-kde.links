@@ -6,6 +6,8 @@
 os/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop
 # Same for Super+B, which asks the top bar for the next power mode.
 os/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop
+# And Super+Shift+S, which opens the screenshot tool.
+os/linux/kde/screenshot.desktop|$HOME/.local/share/applications/screenshot.desktop
 # Desktop shortcuts for KWin, which does not follow a linked folder; see
 # os/linux/kde/README.md#virtual-desktops.
 os/linux/kde/occupied-desktops/metadata.json|$HOME/.local/share/kwin/scripts/occupied-desktops/metadata.json

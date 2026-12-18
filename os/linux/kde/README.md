@@ -203,6 +203,32 @@ Una carpeta que todavía no existe se deja para otra ejecución. Plasma guarda *
 agrega la entrada que falta, y lo demás queda como estaba. Dolphin la muestra al volver
 a abrirse. Para quitarla: clic derecho sobre ella → *Remove*.
 
+## Screenshots
+
+`Super+Shift+S` abre [Flameshot](https://flameshot.org) por medio de
+[`screenshot.desktop`](screenshot.desktop): se arrastra para elegir una región, o
+`Ctrl+A` toma la pantalla entera. Con la región elegida:
+
+| Tecla | Acción |
+|---|---|
+| `Ctrl+S` | guardar en `~/Dropbox/Screenshots`, sin diálogo |
+| `Enter` o `Ctrl+C` | copiar al portapapeles |
+| `Esc` | cancelar |
+
+Antes de guardar se puede anotar con la barra que aparece junto a la región: flechas,
+rectángulos, pixelado y texto. [`setup-flameshot.sh`](setup-flameshot.sh) fija la carpeta
+y el nombre, `Screenshot 2026-12-18 at 03.56.48 PM.png`: empieza por la fecha y no
+lleva `:`, así que se ordena igual y se abre sin problemas en Linux, macOS y Windows.
+
+```bash
+os/linux/kde/setup-flameshot.sh
+os/linux/kde/setup-flameshot.sh --execute
+```
+
+Flameshot reescribe su `flameshot.ini` al cambiar el color o el tamaño de una herramienta,
+por eso no se enlaza. Plasma trae `Super+Shift+S` asignado a Spectacle, la herramienta de
+KDE; [`apply-shortcuts.sh`](apply-shortcuts.sh) le deja solo `Print`.
+
 ## Icons
 
 [`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de

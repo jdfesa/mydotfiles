@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+Comment=Capture a region with Flameshot, with Super+Shift+S
+Exec=flameshot gui
+Icon=org.flameshot.Flameshot
+StartupNotify=false
+NoDisplay=true

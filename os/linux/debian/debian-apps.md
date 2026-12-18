@@ -16,7 +16,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 1 | Git, curl, GnuPG, xz, unzip | APT | [`install-apps.sh`](#apt-packages) |
 | 2 | Zsh, Starship, ShellCheck, btop | APT | [`install-apps.sh`](#apt-packages) |
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
-| 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
+| 4 | Fuzzel (lanzador de aplicaciones), Flameshot (capturas) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
 | 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
 | 7 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
@@ -296,6 +296,8 @@ Con las herramientas instaladas, desde la raíz del clon:
     [Window Corners](../kde/README.md#window-corners).
 13. Carpetas sincronizadas en *Places*, después de vincular [Dropbox](#dropbox):
     `os/linux/kde/setup-places.sh --execute`; ver [Places](../kde/README.md#places).
+14. Capturas en la carpeta de Dropbox: `os/linux/kde/setup-flameshot.sh --execute`; ver
+    [Screenshots](../kde/README.md#screenshots).
 
 ## Adding a Tool
 

@@ -85,7 +85,7 @@ jobs:
           base=$'shared/starship/starship.toml|$HOME/.config/starship.toml\nshared/zsh/zshrc|$HOME/.zshrc\nos/linux/debian/zsh/zprofile|$HOME/.zprofile\nos/linux/debian/btop/btop.conf|$HOME/.config/btop/btop.conf\nshared/btop/themes/btop-theme.theme|$HOME/.config/btop/themes/btop-theme.theme'
           kitty=$'\nos/linux/debian/kitty/kitty.conf|$HOME/.config/kitty/kitty.conf\nshared/kitty/pass_keys.py|$HOME/.config/kitty/pass_keys.py'
           fuzzel=$'\nos/linux/wayland/fuzzel/fuzzel.ini|$HOME/.config/fuzzel/fuzzel.ini'
-          launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop\nos/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop'
+          launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop\nos/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop\nos/linux/kde/screenshot.desktop|$HOME/.local/share/applications/screenshot.desktop'
           bar=$'\nos/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar\nos/linux/kde/quickshell-bar.desktop|$HOME/.config/autostart/quickshell-bar.desktop\nos/linux/kde/quickshell-bar.desktop|$HOME/.local/share/applications/quickshell-bar.desktop'
           desktops=$'\nos/linux/kde/occupied-desktops/metadata.json|$HOME/.local/share/kwin/scripts/occupied-desktops/metadata.json\nos/linux/kde/occupied-desktops/contents/code/main.js|$HOME/.local/share/kwin/scripts/occupied-desktops/contents/code/main.js'
           theme=$'\nos/linux/kde/theme/BlackViolet.colors|$HOME/.local/share/color-schemes/BlackViolet.colors\nos/linux/kde/theme/plasma|$HOME/.local/share/plasma/desktoptheme/black-violet\nos/linux/kde/theme/window|$HOME/.local/share/aurorae/themes/BlackViolet'

@@ -69,6 +69,7 @@ asigna los de la segunda.
 | `Meta+1` … `Meta+9` | abrir la aplicación anclada en esa posición del dock | Plasma: ir a un escritorio |
 | `Meta+B` | siguiente modo de energía, con un cartel en el centro | Barra superior: lo mismo, con el cartel debajo de su ícono |
 | `Meta+L` | bloquear la sesión, que pasa a `Meta+Ctrl+Q` | Krohnkite: enfocar a la derecha |
+| `Meta+Shift+S` | abrir Spectacle, que sigue en `Print` | captura de pantalla con Flameshot |
 
 ### Assigned Shortcuts
 
@@ -78,6 +79,7 @@ asigna los de la segunda.
 | `Meta+Return` | abrir Kitty, la terminal predeterminada |
 | `Meta+Space` | abrir Fuzzel, el lanzador de aplicaciones |
 | `Meta+B` | siguiente modo de energía (ahorro, equilibrado, rendimiento), que muestra la [barra superior](../wayland/quickshell/README.md#layout) |
+| `Meta+Shift+S` | captura de pantalla con Flameshot: región, guardar o anotar; ver [Screenshots](../kde/README.md#screenshots) |
 | `Meta+Ctrl+Q`, además de la tecla de bloqueo | bloquear la sesión, como `Ctrl+Cmd+Q` en macOS |
 
 ## Window Tiling

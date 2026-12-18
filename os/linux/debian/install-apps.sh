@@ -29,6 +29,7 @@ packages=(
   kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
   quickshell # Plasma top bar; Debian 13 only has it in backports, see below
+  flameshot  # screenshots with Super+Shift+S, configured by os/linux/kde/setup-flameshot.sh
   # Build the Rounded Corners effect, see build-rounded-corners.sh
   cmake gettext extra-cmake-modules kwin-dev qt6-base-private-dev qt6-base-dev-tools
   libkf6configwidgets-dev libkf6kcmutils-dev g++ dpkg-dev file
