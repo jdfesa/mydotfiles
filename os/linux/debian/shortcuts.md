@@ -134,7 +134,8 @@ Atajos de Plasma que siguen activos:
 
 ## Adding a Shortcut
 
-1. Comprueba que el atajo no esté en las tablas de este archivo ni en
+1. Elige la combinación según [Keyboard Shortcuts](../../../CONTRIBUTING.md#keyboard-shortcuts)
+   y comprueba que no esté en las tablas de este archivo ni en
    System Settings → Keyboard → Shortcuts.
 2. Defínelo en el archivo de la aplicación que aparece en la primera tabla. Si
    la aplicación todavía no figura, agrégala con su archivo y su forma de
