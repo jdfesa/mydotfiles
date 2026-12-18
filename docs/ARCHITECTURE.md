@@ -117,6 +117,36 @@ mydotfiles/
 Esta estructura ya esta activa. Las nuevas herramientas deben clasificarse antes
 de agregarse; no se crean carpetas de herramientas directamente en la raiz.
 
+## Placement Rules
+
+| Tipo | Ubicacion | Ejemplos |
+|---|---|---|
+| Compartido | `shared/<tool>/` | Kitty, Neovim, Starship, Yazi |
+| Script portable | `shared/scripts/<name>/` | CPU Watch y futuras utilidades personales |
+| Solo macOS | `os/macos/<tool>/` | AeroSpace, Sketchybar, Hammerspoon |
+| Solo Linux | `os/linux/<tool>/` | DWM, i3, X11, Wayland |
+| Distribución Linux | `os/linux/<distribution>/` | `arch/`, `debian/` |
+| Solo Windows | `os/windows/<tool>/` | PowerShell, Windows Terminal |
+| Rol instalable | `profiles/<role>.links` | `arch-workstation`, `arch-hyprland` |
+| Fragmento de perfil | `profiles/layers/` | terminal compartida, Wayland, DWM/X11 |
+| Maquina concreta | `hosts/<id>/` y `docs/machines/` | inventario, riesgo y notas operativas |
+| Periferico | `hardware/<device>/` | Silakka54 |
+| Fuente externa | `references/<category>/` | Dossiers y clones temporales ignorados |
+
+DWM comienza en `os/linux/dwm/`; Hyprland en `os/linux/hyprland/`; la
+infraestructura transversal permanece separada en `os/linux/x11/` y
+`os/linux/wayland/`. Los perfiles combinan esas fuentes sin confundirlas con el
+hardware de un host.
+
+`references/` es una zona de estudio no desplegable. Un clon externo permanece
+ignorado en `references/inbox/`; las decisiones y evidencia se registran en un
+dossier. Solo una adaptacion comprendida y probada puede entrar luego a una
+ubicacion canonica activa.
+
+`main-workstation` es el Hackintosh de produccion. `lab-desktop-01`, cuyo
+hostname actual es `arch-desktop`, es el canary donde se califican Arch y
+Hyprland antes de cualquier adopcion futura.
+
 ## Deployment Flow
 
 ```mermaid
@@ -349,6 +379,8 @@ futuro no requiere volver a decidir la clasificacion del repositorio.
    incompatibles;
 3. `macos-main` y los perfiles Linux principales se reconstruyen dentro de
    `$HOME` temporales y se validan con `scripts/doctor`.
+4. `scripts/check-doc-links` comprueba que los enlaces relativos entre documentos
+   lleguen a un archivo y, si nombran una sección, a un título de ese archivo.
 
 Estas pruebas nunca aplican enlaces en el Hackintosh real.
 
@@ -367,6 +399,23 @@ como programas independientes; por eso no forman parte del lint operativo.
 8. Mantener produccion sin cambios hasta que exista necesidad y aprobacion.
 
 Cada etapa debe dejar `scripts/doctor <profile>` sin errores y un rollback claro.
+
+## Management Boundaries
+
+El crecimiento del repositorio se separa por responsabilidad en lugar de buscar
+una herramienta unica para todo:
+
+| Capa | Estado |
+|---|---|
+| Configuracion de usuario | Los perfiles y symlinks siguen siendo productivos |
+| Chezmoi | [Piloto histórico](chezmoi-pilot-result.md); no despliega configuraciones ni se ejecuta en CI |
+| Provisioning de workstation | Ansible es candidato para paquetes, servicios y archivos privilegiados |
+| Gobierno de cambios | [CONTRIBUTING.md](../CONTRIBUTING.md) define el flujo; los cambios de impacto se revisan mediante PR |
+
+Ninguna evaluacion puede superponer ownership sobre un mismo target. La
+separacion, los limites de un futuro piloto de Ansible y los criterios para no
+sumar complejidad innecesaria se registran en
+[ADR 0008](adr/0008-separate-dotfile-deployment-from-workstation-provisioning.md).
 
 ## ADR Policy
 
