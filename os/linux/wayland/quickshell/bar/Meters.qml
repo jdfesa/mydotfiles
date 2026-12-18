@@ -3,8 +3,8 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 
-// Disk used, GPU, RAM with swap, and CPU with its system share. Click on the disk
-// or the GPU: its btop style panel; on RAM or CPU: system monitor.
+// Disk used, GPU, RAM with swap, and CPU with its system share. Click on the disk,
+// the GPU or RAM: its btop style panel; on CPU: system monitor.
 RowLayout {
     id: root
 
@@ -74,10 +74,11 @@ RowLayout {
         onClicked: Menus.toggle(gpuPanel)
     }
     Meter {
+        id: memoryMeter
         title: `R ${Math.round(swap.number / 2 ** 30)}G`
         value: ram.number
         secondary: swapPercent.number
-        onClicked: Quickshell.execDetached(["plasma-systemmonitor"])
+        onClicked: Menus.toggle(memoryPanel)
     }
     Meter {
         title: `C ${Math.round(cpuTemperature.number)}°`
@@ -96,5 +97,9 @@ RowLayout {
         id: gpuPanel
         anchor.item: gpuMeter
         device: root.gpu
+    }
+    MemoryPanel {
+        id: memoryPanel
+        anchor.item: memoryMeter
     }
 }
