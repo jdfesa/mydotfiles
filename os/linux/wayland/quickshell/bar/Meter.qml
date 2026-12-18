@@ -1,18 +1,14 @@
 import QtQuick
-import Quickshell
 import org.kde.quickcharts as Charts
 
-// Framed usage history with its values drawn on top. Click: system monitor.
+// Framed usage history with its values drawn on top.
 Block {
     id: root
 
     property string title
     property color titleColor: Theme.text
-    property string unit: "%"
     property real value: 0
     property real secondary: 0
-
-    onClicked: Quickshell.execDetached(["plasma-systemmonitor"])
 
     component History: Charts.HistoryProxySource {
         interval: 2000
@@ -69,7 +65,7 @@ Block {
             Label {
                 id: usage
                 anchors.right: parent.right
-                text: Math.round(root.value) + root.unit
+                text: Math.round(root.value) + "%"
                 color: Theme.level(root.value, 50, 85)
                 font.pixelSize: Theme.smallSize
             }

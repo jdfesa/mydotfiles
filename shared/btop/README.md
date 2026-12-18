@@ -32,3 +32,14 @@ En esta maquina la carpeta previa quedo respaldada en
 ## Notas
 
 `show_cpu_watts = false` queda desactivado para evitar warnings o permisos extra en macOS. Se puede activar mas adelante si el equipo lo soporta bien.
+
+## Debian
+
+Debian 13 trae btop 1.3.2 por APT, y btop reescribe su configuración cuando el
+archivo es de otra versión: con esta carpeta enlazada cambiaría la de macOS (1.4.5).
+Por eso Debian usa [`btop.conf`](../../os/linux/debian/btop/btop.conf), la misma
+configuración convertida por btop 1.3.2.
+
+El perfil `debian-workstation` enlaza ese archivo y el tema, no la carpeta:
+`~/.config/btop` queda como carpeta local, donde btop escribe su registro. Un ajuste
+nuevo se agrega en las dos configuraciones.

@@ -23,7 +23,7 @@ Cada bloque tiene su archivo:
 | [`Countdown`](bar/Countdown.qml) | ciclos *Sit/Stand* y temporizadores | menú | menú | |
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
-| [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | monitor del sistema | monitor del sistema | |
+| [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
@@ -38,6 +38,20 @@ cada recuadro muestra el último minuto: el área violeta es el uso y la azul, l
 swap en RAM y el tiempo de sistema en CPU. `G`, `R` y `C` agregan la temperatura
 de la GPU, la swap usada y la temperatura de la CPU. El uso pasa a amarillo desde
 el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y 85°.
+
+Cada medidor abre un panel con el aspecto de btop: un recuadro con el título
+en el borde, barras de cuadrados de verde a rojo y gráficos en braille del último
+minuto. El del disco ([`DiskPanel`](bar/DiskPanel.qml)) muestra el espacio usado y
+libre y la lectura y escritura, una hacia arriba y otra hacia abajo. El de la GPU
+([`GpuPanel`](bar/GpuPanel.qml)) muestra el uso, la memoria de video, la
+temperatura, el consumo, las frecuencias y el ventilador; el modelo sale de la tabla
+de AMD de libdrm, porque el nombre PCI abarca toda la familia (RX 470 a 590). El de
+la RAM ([`MemoryPanel`](bar/MemoryPanel.qml)) muestra el uso, la caché, la memoria
+disponible y la swap. El de la CPU ([`CpuPanel`](bar/CpuPanel.qml)) muestra el
+modelo, la frecuencia, el uso total, cada núcleo lógico con su uso y temperatura, y la
+carga promedio; los sensores de cada núcleo solo se leen con el panel abierto. Se
+cierran con un clic fuera del panel. btop queda para la terminal; ver
+[Btop](../../../../shared/btop/README.md#debian).
 
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
@@ -132,6 +146,13 @@ quickshell -c bar kill
 El primer comando inicia la barra en segundo plano, el segundo muestra el
 registro y el último la cierra. Al guardar un archivo `.qml`, la barra se
 recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
+
+Un panel nuevo se prueba en un KWin anidado, como indica la
+[guía de KDE](../../kde/CONTRIBUTING.md#testing-without-touching-the-session), con
+`quickshell -p` en lugar de Dolphin. `ksystemstats` arranca solo en ese bus de
+D-Bus, así que los sensores tienen datos. Para verlo sin hacer clic, en la copia se
+agrega `visible: true` al panel y `grabFocus: false` a
+[`BtopPopup`](bar/BtopPopup.qml).
 
 ## Bottom Panel
 

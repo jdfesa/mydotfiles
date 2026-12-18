@@ -36,4 +36,10 @@ Singleton {
     function level(value: real, warning: real, critical: real): color {
         return value >= critical ? red : value >= warning ? yellow : text;
     }
+
+    // Green, then yellow, then red as t goes from 0 to 1, like btop's meters.
+    function gradient(t: real): color {
+        const mix = (a, b, f) => Qt.rgba(a.r + (b.r - a.r) * f, a.g + (b.g - a.g) * f, a.b + (b.b - a.b) * f, 1);
+        return t < 0.5 ? mix(green, yellow, 2 * t) : mix(yellow, red, 2 * t - 1);
+    }
 }
