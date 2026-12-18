@@ -82,7 +82,7 @@ jobs:
         shell: bash
         run: |
           test_home=$(mktemp -d)
-          base=$'shared/starship/starship.toml|$HOME/.config/starship.toml\nshared/zsh/zshrc|$HOME/.zshrc\nos/linux/debian/zsh/zprofile|$HOME/.zprofile'
+          base=$'shared/starship/starship.toml|$HOME/.config/starship.toml\nshared/zsh/zshrc|$HOME/.zshrc\nos/linux/debian/zsh/zprofile|$HOME/.zprofile\nos/linux/debian/btop/btop.conf|$HOME/.config/btop/btop.conf\nshared/btop/themes/btop-theme.theme|$HOME/.config/btop/themes/btop-theme.theme'
           kitty=$'\nos/linux/debian/kitty/kitty.conf|$HOME/.config/kitty/kitty.conf\nshared/kitty/pass_keys.py|$HOME/.config/kitty/pass_keys.py'
           fuzzel=$'\nos/linux/wayland/fuzzel/fuzzel.ini|$HOME/.config/fuzzel/fuzzel.ini'
           launcher=$'\nos/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop\nos/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop'

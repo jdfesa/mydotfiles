@@ -3,3 +3,5 @@
 
 shared/zsh/zshrc|$HOME/.zshrc
 os/linux/debian/zsh/zprofile|$HOME/.zprofile
+os/linux/debian/btop/btop.conf|$HOME/.config/btop/btop.conf
+shared/btop/themes/btop-theme.theme|$HOME/.config/btop/themes/btop-theme.theme

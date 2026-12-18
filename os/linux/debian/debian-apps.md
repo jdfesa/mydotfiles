@@ -14,7 +14,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | # | Herramienta | Origen | Instalación |
 |---|---|---|---|
 | 1 | Git, curl, GnuPG, xz, unzip | APT | [`install-apps.sh`](#apt-packages) |
-| 2 | Zsh, Starship, ShellCheck | APT | [`install-apps.sh`](#apt-packages) |
+| 2 | Zsh, Starship, ShellCheck, btop | APT | [`install-apps.sh`](#apt-packages) |
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
 | 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
