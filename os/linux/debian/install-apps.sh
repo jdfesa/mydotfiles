@@ -28,6 +28,9 @@ packages=(
   kitty      # 0.41 fallback and system terminfo; daily Kitty lives in ~/.local
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
   quickshell # Plasma top bar; Debian 13 only has it in backports, see below
+  # Build the Rounded Corners effect, see build-rounded-corners.sh
+  cmake gettext extra-cmake-modules kwin-dev qt6-base-private-dev qt6-base-dev-tools
+  libkf6configwidgets-dev libkf6kcmutils-dev g++ dpkg-dev file
 )
 
 # shellcheck source=/dev/null
@@ -56,13 +59,14 @@ fi
 }
 
 printf 'Debian %s packages, in installation order:\n' "${VERSION_ID:-unknown}"
+# shellcheck disable=SC2016 # dpkg-query fields, not shell variables
+installed() { [[ $(dpkg-query -W -f='${Status}' "$1" 2>/dev/null) == 'install ok installed' ]]; }
 for package in "${packages[@]}"; do
-  # shellcheck disable=SC2016 # dpkg-query fields, not shell variables
-  if [[ $(dpkg-query -W -f='${Status}' "$package" 2>/dev/null) == 'install ok installed' ]]; then
+  if installed "$package"; then
     # shellcheck disable=SC2016
-    printf '  %-10s installed %s\n' "$package" "$(dpkg-query -W -f='${Version}' "$package")"
+    printf '  %-24s installed %s\n' "$package" "$(dpkg-query -W -f='${Version}' "$package")"
   else
-    printf '  %-10s missing\n' "$package"
+    printf '  %-24s missing\n' "$package"
   fi
 done
 
@@ -83,6 +87,7 @@ report_manual 'Kitty >= 0.49' kitty test -x "$HOME/.local/opt/kitty/bin/kitty"
 report_manual 'MesloLGM Nerd Font Mono' font fc-list -q 'MesloLGM Nerd Font Mono'
 report_manual 'Krohnkite' krohnkite kpackagetool6 --type KWin/Script --show krohnkite
 report_manual 'Gruvbox Plus icons' gruvbox-plus test -f "$HOME/.local/share/icons/Gruvbox-Plus-Dark/index.theme"
+report_manual 'Rounded Corners' rounded-corners installed kwin-effect-roundcorners
 
 if (( enable_backports )); then
   printf '\nQuickshell needs %s-backports, which --execute enables.\n' "$VERSION_CODENAME"

@@ -18,11 +18,13 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 3 | Kitty 0.41 (respaldo y terminfo) | APT | [`install-apps.sh`](#apt-packages) |
 | 4 | Fuzzel (lanzador de aplicaciones) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
-| 6 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 7 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 8 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
-| 9 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
-| 10 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
+| 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
+| 7 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 8 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 9 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 10 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
+| 11 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
+| 12 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -47,6 +49,11 @@ en `/etc/apt/sources.list.d/`. No actualiza otros paquetes: APT solo toma de ah�
 que no existe en otra fuente o se pide de forma explícita. El paquete exige la
 versión exacta de Qt con la que se compiló, así que APT avisa del conflicto en lugar
 de dejar la barra rota tras un cambio de Qt.
+
+La lista también trae lo necesario para compilar
+[Rounded Corners](#rounded-corners): CMake, g++, `kwin-dev` y las cabeceras de Qt y KDE
+Frameworks. Se quedan instalados porque el efecto se vuelve a compilar con cada versión
+nueva de KWin.
 
 El script también comprueba las [instalaciones manuales](#manual-installs): las
 informa como presentes o le indica la sección que hay que seguir, pero nunca las
@@ -169,6 +176,35 @@ rm -rf ~/.local/share/icons/Gruvbox-Plus-Dark
 cp -a Gruvbox-Plus-Dark ~/.local/share/icons/
 ```
 
+### Rounded Corners
+
+[Efecto de KWin](https://github.com/matinlotfali/KDE-Rounded-Corners) con licencia
+GPL-3.0 que redondea las esquinas de las ventanas y dibuja un borde alrededor; su
+configuración está en [Window Corners](../kde/README.md#window-corners). No está en los
+repositorios de Debian, y el `.deb` que publica el proyecto es una compilación nocturna
+sin versión fija. [`build-rounded-corners.sh`](build-rounded-corners.sh) lo compila desde
+un commit fijo, comprobado después de clonar, y arma un paquete propio que se instala con
+APT y `sudo`, a diferencia de las demás instalaciones manuales:
+
+```bash
+os/linux/debian/build-rounded-corners.sh
+os/linux/debian/build-rounded-corners.sh --execute
+```
+
+Un efecto solo carga en la versión de KWin para la que se compiló, así que el paquete
+exige exactamente la instalada. Cuando Debian publica una versión nueva de KWin,
+`apt upgrade` la retiene en lugar de dejar el efecto desparejado. Para actualizar:
+
+```bash
+sudo apt full-upgrade   # actualiza KWin y quita el efecto
+os/linux/debian/build-rounded-corners.sh --execute
+```
+
+Mientras tanto las ventanas solo pierden las esquinas y el borde. El script no repite
+la compilación si el paquete ya está instalado. Para otra versión del efecto hay que
+revisar los cambios del proyecto y cambiar `version` y `commit` juntos. Para quitarlo:
+`sudo apt remove kwin-effect-roundcorners`.
+
 ## Configuration
 
 Con las herramientas instaladas, desde la raíz del clon:
@@ -190,6 +226,9 @@ Con las herramientas instaladas, desde la raíz del clon:
 10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
 11. Colores y estilo del dock: `os/linux/kde/setup-theme.sh --execute`; ver
     [Theme](../kde/README.md#theme).
+12. Esquinas redondeadas y borde de la ventana activa:
+    `os/linux/kde/setup-corners.sh --execute`; ver
+    [Window Corners](../kde/README.md#window-corners).
 
 ## Adding a Tool
 
