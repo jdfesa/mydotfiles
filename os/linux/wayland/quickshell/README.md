@@ -57,22 +57,23 @@ El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entra
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
 
-El panel de Dropbox ([`DropboxMenu`](bar/DropboxMenu.qml)) muestra los últimos diez
-archivos y carpetas sincronizados, agrupados por ubicación: la ruta, relativa a
-`~/Dropbox`, aparece una vez y debajo van sus cambios. Primero va la ubicación con el
-cambio más reciente. Cada fila tiene el ícono de archivo o de carpeta, la hora y una flecha
-hacia arriba si subió, hacia abajo si bajó o un cesto si se borró. Un clic lo muestra en
-Dolphin. Debajo están las opciones del propio cliente, leídas de su menú, así que cambian
-con él; las que tienen submenú lo abren debajo del ícono. El clic derecho abre el menú
-original.
+El panel de Dropbox ([`DropboxMenu`](bar/DropboxMenu.qml)) muestra el estado del cliente,
+los últimos diez archivos y carpetas sincronizados, la cuenta con el espacio usado y las
+opciones del cliente. Los cambios forman un árbol ([`DropboxRow`](bar/DropboxRow.qml)):
+cada carpeta aparece una vez, primero la del cambio más reciente, y los archivos sueltos
+van al final. La flecha verde indica que subió, la violeta que bajó y el cesto rojo que se
+borró. Una ruta o un nombre que no entra se acorta, y se ve completo al pasar el puntero.
+Un clic lo muestra en Dolphin. El clic derecho en el ícono abre el menú original.
+
+Los botones son opciones del menú del cliente, que se reconocen por su texto en inglés. Las
+que no tienen botón, o cuyo texto cambió, están en `…`.
 
 El cliente solo ofrece los archivos recientes en un submenú, sin hora, dirección ni
 ubicación, que el panel omite por repetido. El panel los lee, sin modificarlos, de
 `~/.dropbox/instance1/sync_history.db`. Esa base es interna de Dropbox y guarda una sola
 entrada por archivo, así que la hora puede ser la de una edición anterior. Si una
-actualización la cambia, la lista queda vacía y las opciones del cliente siguen
-disponibles. Los archivos de `.obsidian/` se omiten porque Obsidian los reescribe todo el
-tiempo.
+actualización la cambia, el árbol queda vacío y las opciones siguen disponibles. Los
+archivos de `.obsidian/` se omiten porque Obsidian los reescribe todo el tiempo.
 
 El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
 del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
