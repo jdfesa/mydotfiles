@@ -24,6 +24,7 @@ MouseArea {
         x: Theme.margin
         width: parent.width - 2 * Theme.margin
         elide: Text.ElideRight
+        textFormat: Text.PlainText
         anchors.verticalCenter: parent.verticalCenter
         color: !root.enabled ? Theme.dim : root.checked ? Theme.green : Theme.text
         font.pixelSize: Theme.smallSize + 1

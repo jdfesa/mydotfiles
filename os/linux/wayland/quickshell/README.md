@@ -24,7 +24,7 @@ Cada bloque tiene su archivo:
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
-| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
+| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación; en Dropbox, los archivos recientes | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
@@ -56,6 +56,15 @@ cierran con un clic fuera del panel. btop queda para la terminal; ver
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
+
+El menú de Dropbox ([`DropboxMenu`](bar/DropboxMenu.qml)) muestra los últimos diez archivos
+sincronizados: una flecha hacia arriba si subieron, hacia abajo si bajaron y un cesto si se
+borraron. Un clic muestra el archivo en Dolphin. En Linux, el cliente no ofrece esa lista
+desde su ícono; el menú la lee, sin modificarla, de `~/.dropbox/instance1/sync_history.db`.
+Esa base es interna de Dropbox y guarda una sola entrada por archivo, así que la hora puede
+ser la de una edición anterior. Si una actualización la cambia, el menú queda vacío y el
+clic derecho sigue abriendo el de Dropbox. Los archivos de `.obsidian/` se omiten porque
+Obsidian los reescribe todo el tiempo.
 
 El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
 del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
