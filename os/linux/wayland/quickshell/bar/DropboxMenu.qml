@@ -6,14 +6,22 @@ import Quickshell.Services.SystemTray
 
 // Dropbox's state, what it synced last as a tree, and the options of the client's
 // own menu. An option is recognized by its text; any other one goes under "…".
+// Pausing offers the same durations as the Dropbox app on macOS and Windows.
 Menu {
     id: root
 
     property SystemTrayItem item: null
     // [[root, [[folder, [file, ...]], ...]], ...], the latest change first.
     property var trees: []
-    property bool more: false
-    property var submenu: null
+    // The list below the buttons: "more", "pause" or a submenu of the client.
+    property var shown: null
+    readonly property bool paused: Dropbox.kind === "paused"
+    readonly property var durations: [
+        { text: "For 30 minutes", minutes: 30, enabled: true },
+        { text: "For 1 hour", minutes: 60, enabled: true },
+        { text: "Until tomorrow", minutes: -1, enabled: true },
+        { text: "Until I resume", minutes: 0, enabled: true }
+    ]
 
     readonly property var entries: client.children.values.filter(e => !e.isSeparator)
     readonly property var folder: find(/^Open Dropbox Folder/)
@@ -22,14 +30,14 @@ Menu {
     readonly property var account: before(email)
     readonly property var usage: find(/^[\d.]+% of .* used/)
     readonly property var sync: find(/^(Pause|Resume) Syncing/)
-    readonly property bool paused: !!sync && /^Resume/.test(sync.text)
+    // The client's status line, left out: Dropbox.status is always current.
     readonly property var status: before(sync)?.enabled ? null : before(sync)
     readonly property var snooze: find(/^Snooze/)
     readonly property var preferences: find(/^Preferences/)
     // The tree replaces the client's own list, which has no times or locations.
     readonly property var recent: find(/^Recently Changed Files/)
     readonly property var rest: entries.filter(e => ![folder, website, email, account, usage, sync, status, snooze, preferences, recent].includes(e))
-    readonly property var options: submenu ? nested.children.values.filter(e => !e.isSeparator) : more ? rest : []
+    readonly property var options: shown === "more" ? rest : shown === "pause" ? durations : shown ? nested.children.values.filter(e => !e.isSeparator) : []
 
     component Line: Rectangle {
         Layout.fillWidth: true
@@ -46,14 +54,20 @@ Menu {
         return entries[entries.indexOf(entry) - 1] ?? null;
     }
 
+    function toggle(list: var): void {
+        shown = shown === list ? null : list;
+    }
+
     function pick(entry: var): void {
         if (entry.hasChildren) {
-            more = false;
-            submenu = submenu === entry ? null : entry;
-        } else {
-            Menus.close();
-            entry.triggered();
+            toggle(entry);
+            return;
         }
+        Menus.close();
+        if (entry.minutes !== undefined)
+            Dropbox.pause(entry.minutes);
+        else
+            entry.triggered();
     }
 
     // Keeps the first folder and as many of the last ones as fit.
@@ -86,11 +100,8 @@ Menu {
     }
 
     onVisibleChanged: {
-        if (!visible)
-            return;
-        more = false;
-        submenu = null;
-        list.running = true;
+        shown = null;
+        list.running = visible;
     }
 
     // shortcut: sync_history.db is internal to Dropbox and may change in an
@@ -118,13 +129,15 @@ print(json.dumps([[top, list(folders.items())] for top, folders in trees.items()
             onStreamFinished: root.trees = text ? JSON.parse(text) : []
         }
     }
+    // Opening the menu again on every visit makes the client rebuild it; until
+    // then it keeps the options of the state it had when last opened.
     QsMenuOpener {
         id: client
-        menu: root.item?.menu ?? null
+        menu: root.visible ? root.item?.menu ?? null : null
     }
     QsMenuOpener {
         id: nested
-        menu: root.submenu
+        menu: root.shown?.hasChildren ? root.shown : null
     }
 
     RowLayout {
@@ -143,15 +156,15 @@ print(json.dumps([[top, list(folders.items())] for top, folders in trees.items()
         Label {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignRight
-            visible: root.status
-            text: root.paused ? "\u{f03e6}" : root.status?.text === "Up to date" ? "\u{f05e1}" : "\u{f04e6}"
-            color: root.paused ? Theme.yellow : root.status?.text === "Up to date" ? Theme.green : Theme.blue
+            visible: Dropbox.icon
+            text: Dropbox.icon
+            color: Dropbox.color
             font.pixelSize: Theme.iconSize
         }
         Label {
             Layout.maximumWidth: 280
-            visible: root.status
-            text: root.status?.text.trim() ?? ""
+            visible: Dropbox.status
+            text: Dropbox.status + (Dropbox.remaining ? ` · ${Dropbox.remaining} left` : "")
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.pixelSize: Theme.smallSize + 1
@@ -250,23 +263,27 @@ print(json.dumps([[top, list(folders.items())] for top, folders in trees.items()
             Layout.fillWidth: true
             visible: root.sync
             icon: root.paused ? "\u{f040a}" : "\u{f03e4}"
-            text: root.paused ? "Resume syncing" : "Pause syncing"
-            onClicked: root.pick(root.sync)
+            text: root.paused ? "Resume syncing" : "Pause syncing…"
+            onClicked: {
+                if (root.paused) {
+                    Menus.close();
+                    Dropbox.resume();
+                } else {
+                    root.toggle("pause");
+                }
+            }
         }
         IconButton {
             Layout.fillWidth: true
             visible: root.snooze
             icon: "\u{f009c}"
-            text: "Snooze"
+            text: "Snooze notifications"
             onClicked: root.pick(root.snooze)
         }
         IconButton {
             visible: root.rest.length
             icon: "\u{f01d8}"
-            onClicked: {
-                root.more = !root.more;
-                root.submenu = null;
-            }
+            onClicked: root.toggle("more")
         }
     }
     Repeater {
