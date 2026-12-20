@@ -5,13 +5,16 @@ import Quickshell.Io
 import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 
-// Files Dropbox synced last, and the client's own menu below them.
+// Files and folders Dropbox synced last, grouped by location, and the client's
+// own menu below them.
 // Click a file: show it in its folder.
 Menu {
     id: root
 
     property SystemTrayItem item: null
-    property var files: []
+    // [[location, [file, ...]], ...], the location with the latest change first.
+    property var folders: []
+    readonly property int wide: 520
 
     component Line: Rectangle {
         Layout.fillWidth: true
@@ -33,15 +36,20 @@ Menu {
         id: list
         command: ["python3", "-I", "-c", `
 import json, pathlib, sqlite3
-db = pathlib.Path.home() / ".dropbox/instance1/sync_history.db"
-rows = sqlite3.connect(f"{db.as_uri()}?mode=ro", uri=True).execute("""
-    SELECT local_path, direction, file_event_type, timestamp FROM sync_history
-    WHERE event_type = 'file' AND local_path NOT LIKE '%/.obsidian/%'
-    ORDER BY timestamp DESC LIMIT 10""")
-print(json.dumps([dict(zip(("path", "direction", "event", "time"), row)) for row in rows]))
+home = pathlib.Path.home()
+db = home / ".dropbox/instance1/sync_history.db"
+folders = {}
+for path, kind, direction, event, time in sqlite3.connect(f"{db.as_uri()}?mode=ro", uri=True).execute("""
+    SELECT local_path, event_type, direction, file_event_type, timestamp FROM sync_history
+    WHERE event_type IN ('file', 'directory') AND local_path NOT LIKE '%/.obsidian/%'
+    ORDER BY timestamp DESC LIMIT 10"""):
+    folder, name = path.rsplit("/", 1)
+    folder = (folder + "/").removeprefix(f"{home}/Dropbox/").rstrip("/") or "Dropbox"
+    folders.setdefault(folder, []).append(dict(path=path, name=name, kind=kind, direction=direction, event=event, time=time))
+print(json.dumps(list(folders.items())))
 `]
         stdout: StdioCollector {
-            onStreamFinished: root.files = text ? JSON.parse(text) : []
+            onStreamFinished: root.folders = text ? JSON.parse(text) : []
         }
     }
 
@@ -59,20 +67,45 @@ print(json.dumps([dict(zip(("path", "direction", "event", "time"), row)) for row
         }
     }
     MenuRow {
-        text: root.files.length ? "Recent files" : "No recent files"
+        text: root.folders.length ? "Recent files" : "No recent files"
         enabled: false
     }
     Repeater {
-        model: root.files
+        model: root.folders
 
-        MenuRow {
+        ColumnLayout {
+            id: folder
+
             required property var modelData
 
-            readonly property string icon: modelData.event === "delete" ? "\u{f01b4}" : modelData.direction === "upload" ? "\u{f005d}" : "\u{f0045}"
+            spacing: 0
 
-            Layout.maximumWidth: 420
-            text: `${icon}  ${root.when(new Date(modelData.time * 1000))}  ${modelData.path.split("/").pop()}`
-            onClicked: Quickshell.execDetached(["dolphin", "--select", modelData.path])
+            Label {
+                Layout.preferredWidth: root.wide - 2 * Theme.margin
+                Layout.leftMargin: Theme.margin
+                Layout.topMargin: Theme.gap
+                text: folder.modelData[0]
+                textFormat: Text.PlainText
+                wrapMode: Text.Wrap
+                color: Theme.blue
+                font.pixelSize: Theme.smallSize + 1
+            }
+            Repeater {
+                model: folder.modelData[1]
+
+                MenuRow {
+                    required property var modelData
+
+                    readonly property string change: modelData.event === "delete" ? "\u{f01b4}" : modelData.direction === "upload" ? "\u{f005d}" : "\u{f0045}"
+
+                    Layout.maximumWidth: root.wide
+                    icon: modelData.kind === "directory" ? "folder" : "text-x-generic"
+                    text: modelData.name
+                    elide: Text.ElideMiddle
+                    detail: `${change}  ${root.when(new Date(modelData.time * 1000))}`
+                    onClicked: Quickshell.execDetached(["dolphin", "--select", modelData.path])
+                }
+            }
         }
     }
 
@@ -89,7 +122,9 @@ print(json.dumps([dict(zip(("path", "direction", "event", "time"), row)) for row
 
             required property QsMenuEntry modelData
 
-            Layout.maximumWidth: 420
+            // The list above replaces this submenu, which has no times or locations.
+            visible: modelData.text.trim() !== "Recently Changed Files"
+            Layout.maximumWidth: root.wide
             spacing: 0
 
             Line {

@@ -58,17 +58,21 @@ predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
 
 El panel de Dropbox ([`DropboxMenu`](bar/DropboxMenu.qml)) muestra los últimos diez
-archivos sincronizados: una flecha hacia arriba si subieron, hacia abajo si bajaron y un
-cesto si se borraron. Un clic muestra el archivo en Dolphin. Debajo están las opciones del
-propio cliente, leídas de su menú, así que cambian con él; las que tienen submenú lo abren
-debajo del ícono. El clic derecho abre el menú original.
+archivos y carpetas sincronizados, agrupados por ubicación: la ruta, relativa a
+`~/Dropbox`, aparece una vez y debajo van sus cambios. Primero va la ubicación con el
+cambio más reciente. Cada fila tiene el ícono de archivo o de carpeta, la hora y una flecha
+hacia arriba si subió, hacia abajo si bajó o un cesto si se borró. Un clic lo muestra en
+Dolphin. Debajo están las opciones del propio cliente, leídas de su menú, así que cambian
+con él; las que tienen submenú lo abren debajo del ícono. El clic derecho abre el menú
+original.
 
-El cliente solo ofrece los archivos recientes en un submenú, sin la hora ni la dirección.
-El panel los lee, sin modificarlos, de `~/.dropbox/instance1/sync_history.db`. Esa base es
-interna de Dropbox y guarda una sola entrada por archivo, así que la hora puede ser la de
-una edición anterior. Si una actualización la cambia, la lista queda vacía y las opciones
-del cliente siguen disponibles. Los archivos de `.obsidian/` se omiten porque Obsidian los
-reescribe todo el tiempo.
+El cliente solo ofrece los archivos recientes en un submenú, sin hora, dirección ni
+ubicación, que el panel omite por repetido. El panel los lee, sin modificarlos, de
+`~/.dropbox/instance1/sync_history.db`. Esa base es interna de Dropbox y guarda una sola
+entrada por archivo, así que la hora puede ser la de una edición anterior. Si una
+actualización la cambia, la lista queda vacía y las opciones del cliente siguen
+disponibles. Los archivos de `.obsidian/` se omiten porque Obsidian los reescribe todo el
+tiempo.
 
 El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
 del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
