@@ -17,10 +17,11 @@ RowLayout {
             id: entry
 
             required property SystemTrayItem modelData
+            readonly property bool dropbox: modelData.id.startsWith("dropbox-client")
 
             visible: modelData.status !== Status.Passive
             onClicked: mouse => {
-                if (mouse.button === Qt.LeftButton && modelData.id.startsWith("dropbox-client"))
+                if (mouse.button === Qt.LeftButton && dropbox)
                     Menus.toggle(recent);
                 else if (mouse.button === Qt.RightButton || modelData.onlyMenu)
                     menu.open();
@@ -39,6 +40,7 @@ RowLayout {
             DropboxMenu {
                 id: recent
                 anchor.item: entry
+                item: entry.dropbox ? entry.modelData : null
             }
             IconImage {
                 implicitSize: Theme.iconSize - 2

@@ -2,12 +2,23 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
+import Quickshell.Services.SystemTray
+import Quickshell.Widgets
 
-// Files Dropbox synced last. Click one: show it in its folder.
+// Files Dropbox synced last, and the client's own menu below them.
+// Click a file: show it in its folder.
 Menu {
     id: root
 
+    property SystemTrayItem item: null
     property var files: []
+
+    component Line: Rectangle {
+        Layout.fillWidth: true
+        Layout.margins: Theme.gap
+        implicitHeight: 1
+        color: Theme.frame
+    }
 
     function when(date: var): string {
         const today = date.toDateString() === new Date().toDateString();
@@ -17,7 +28,7 @@ Menu {
     onVisibleChanged: if (visible) list.running = true
 
     // shortcut: sync_history.db is internal to Dropbox and may change in an
-    // update; the list is then empty and the right click menu still works.
+    // update; the list is then empty and the client's menu still works.
     Process {
         id: list
         command: ["python3", "-I", "-c", `
@@ -34,6 +45,19 @@ print(json.dumps([dict(zip(("path", "direction", "event", "time"), row)) for row
         }
     }
 
+    RowLayout {
+        Layout.margins: Theme.gap
+        Layout.leftMargin: Theme.margin
+        spacing: Theme.margin
+
+        IconImage {
+            implicitSize: Theme.iconSize - 2
+            source: root.item?.icon ?? ""
+        }
+        Label {
+            text: "Dropbox"
+        }
+    }
     MenuRow {
         text: root.files.length ? "Recent files" : "No recent files"
         enabled: false
@@ -49,6 +73,41 @@ print(json.dumps([dict(zip(("path", "direction", "event", "time"), row)) for row
             Layout.maximumWidth: 420
             text: `${icon}  ${root.when(new Date(modelData.time * 1000))}  ${modelData.path.split("/").pop()}`
             onClicked: Quickshell.execDetached(["dolphin", "--select", modelData.path])
+        }
+    }
+
+    QsMenuOpener {
+        id: client
+        menu: root.item?.menu ?? null
+    }
+    Line {}
+    Repeater {
+        model: client.children
+
+        ColumnLayout {
+            id: option
+
+            required property QsMenuEntry modelData
+
+            Layout.maximumWidth: 420
+            spacing: 0
+
+            Line {
+                visible: option.modelData.isSeparator
+            }
+            MenuRow {
+                visible: !option.modelData.isSeparator
+                enabled: option.modelData.enabled
+                text: option.modelData.text + (option.modelData.hasChildren ? "  \u{f0142}" : "")
+                onClicked: {
+                    if (!option.modelData.hasChildren)
+                        return option.modelData.triggered();
+                    // This menu is closed by now, so the submenu hangs from the icon.
+                    const icon = root.anchor.item;
+                    const at = icon.mapToItem(null, 0, icon.height);
+                    option.modelData.display(icon.QsWindow.window, at.x, at.y);
+                }
+            }
         }
     }
 }
