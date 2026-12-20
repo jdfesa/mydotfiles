@@ -5,7 +5,8 @@ import Quickshell.Services.SystemTray
 import Quickshell.Widgets
 
 // Icons of background applications, without the ones that ask to be hidden.
-// Click: open, or the recent files for Dropbox, whose icon has nothing to open.
+// Click: open, or the recent files for Dropbox, whose icon has nothing to open
+// and gets a badge with its sync state.
 // Right click: the application's own menu.
 RowLayout {
     spacing: Theme.gap
@@ -45,6 +46,31 @@ RowLayout {
             IconImage {
                 implicitSize: Theme.iconSize - 2
                 source: entry.modelData.icon
+
+                // Dropbox's sync state, as a badge like on macOS and Windows.
+                Rectangle {
+                    visible: entry.dropbox && Dropbox.icon
+                    anchors.right: parent.right
+                    anchors.bottom: parent.bottom
+                    anchors.margins: -3
+                    width: 13
+                    height: 13
+                    radius: width / 2
+                    color: Qt.alpha(Theme.popup, 1)
+
+                    Label {
+                        anchors.centerIn: parent
+                        text: Dropbox.icon
+                        color: Dropbox.color
+                        font.pixelSize: 12
+                    }
+                }
+            }
+            Label {
+                visible: entry.dropbox && Dropbox.remaining
+                text: Dropbox.remaining
+                color: Theme.yellow
+                font.pixelSize: Theme.smallSize + 1
             }
         }
     }

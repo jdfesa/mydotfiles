@@ -24,7 +24,7 @@ Cada bloque tiene su archivo:
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
-| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
+| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano; en Dropbox, el estado de la sincronización | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
@@ -66,7 +66,25 @@ borró. Una ruta o un nombre que no entra se acorta, y se ve completo al pasar e
 Un clic lo muestra en Dolphin. El clic derecho en el ícono abre el menú original.
 
 Los botones son opciones del menú del cliente, que se reconocen por su texto en inglés. Las
-que no tienen botón, o cuyo texto cambió, están en `…`.
+que no tienen botón, o cuyo texto cambió, están en `…`. *Snooze notifications* silencia los
+avisos de Dropbox; no pausa la sincronización.
+
+Sobre el ícono de Dropbox, una insignia muestra el estado de la sincronización, como en
+macOS y Windows: verde si está al día, azul mientras sincroniza, amarilla en pausa y roja
+si hay un error o el cliente no responde. Una pausa con plazo muestra al lado el tiempo que
+falta. [`Dropbox`](bar/Dropbox.qml) lee el estado cada segundo del socket del cliente,
+`~/.dropbox/command_socket`, con el mismo pedido que `dropbox.py status`.
+
+*Pause syncing…* ofrece las duraciones de Dropbox en macOS y Windows: 30 minutos, una hora,
+hasta mañana (medianoche) o hasta reanudarla. El cliente de Linux solo pausa sin plazo, así
+que la barra lo reanuda al vencer. El plazo sobrevive a una recarga de la barra, no a un
+reinicio: entonces la pausa queda sin plazo. Si se reanuda desde el menú original, el plazo
+se descarta.
+
+El cliente reconstruye su menú, con identificadores nuevos, solo cuando se le avisa que se va
+a mostrar (`AboutToShow`) y si su estado cambió. Por eso el panel vuelve a abrir el menú en
+cada visita, y pausar o reanudar busca la opción justo antes de accionarla: de lo contrario,
+el panel muestra el estado de la visita anterior y el clic acciona su opción.
 
 El cliente solo ofrece los archivos recientes en un submenú, sin hora, dirección ni
 ubicación, que el panel omite por repetido. El panel los lee, sin modificarlos, de
