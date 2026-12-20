@@ -24,7 +24,7 @@ Cada bloque tiene su archivo:
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
-| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación | menú de la aplicación | la que defina la aplicación |
+| [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
@@ -56,6 +56,24 @@ cierran con un clic fuera del panel. btop queda para la terminal; ver
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
 elección.
+
+El panel de Dropbox ([`DropboxMenu`](bar/DropboxMenu.qml)) muestra el estado del cliente,
+los últimos diez archivos y carpetas sincronizados, la cuenta con el espacio usado y las
+opciones del cliente. Los cambios forman un árbol ([`DropboxRow`](bar/DropboxRow.qml)):
+cada carpeta aparece una vez, primero la del cambio más reciente, y los archivos sueltos
+van al final. La flecha verde indica que subió, la violeta que bajó y el cesto rojo que se
+borró. Una ruta o un nombre que no entra se acorta, y se ve completo al pasar el puntero.
+Un clic lo muestra en Dolphin. El clic derecho en el ícono abre el menú original.
+
+Los botones son opciones del menú del cliente, que se reconocen por su texto en inglés. Las
+que no tienen botón, o cuyo texto cambió, están en `…`.
+
+El cliente solo ofrece los archivos recientes en un submenú, sin hora, dirección ni
+ubicación, que el panel omite por repetido. El panel los lee, sin modificarlos, de
+`~/.dropbox/instance1/sync_history.db`. Esa base es interna de Dropbox y guarda una sola
+entrada por archivo, así que la hora puede ser la de una edición anterior. Si una
+actualización la cambia, el árbol queda vacío y las opciones siguen disponibles. Los
+archivos de `.obsidian/` se omiten porque Obsidian los reescribe todo el tiempo.
 
 El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
 del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
