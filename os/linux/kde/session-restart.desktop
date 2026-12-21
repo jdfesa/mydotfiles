@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Restart
+GenericName=Reboot
+Comment=Close the session and restart, typed in Fuzzel
+# Plasma's own logout lets applications save first; systemctl covers other sessions.
+Exec=sh -c "qdbus6 org.kde.Shutdown /Shutdown logoutAndReboot || systemctl reboot"
+Icon=system-reboot
+StartupNotify=false

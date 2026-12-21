@@ -118,6 +118,9 @@ cambiar `symbols` en [`apply-shortcuts.sh`](../kde/apply-shortcuts.sh).
 | `Enter` | abrir la aplicación |
 | `Esc` | cerrar |
 
+Escribir *Shutdown*, *Restart* o *Suspend* y `Enter` apaga, reinicia o suspende la máquina;
+ver [Session Power](../kde/README.md#session-power).
+
 ### Kept Shortcuts
 
 Atajos de Plasma que siguen activos:

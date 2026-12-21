@@ -2,6 +2,9 @@
 Type=Application
 Name=Fuzzel
 Comment=Application launcher, opened with Super+Space
-Exec=fuzzel
+# Fuzzel lists what was launched most first. The session-*.desktop entries are dropped
+# from that count before it opens, so Shutdown never ends up preselected for a stray
+# Enter. shortcut: assumes the default cache path; follow XDG_CACHE_HOME if it is set.
+Exec=sh -c "sed -i /^session-/d ~/.cache/fuzzel 2>/dev/null; exec fuzzel"
 Icon=system-search
 NoDisplay=true

@@ -229,6 +229,25 @@ Flameshot reescribe su `flameshot.ini` al cambiar el color o el tamaño de una h
 por eso no se enlaza. Plasma trae `Super+Shift+S` asignado a Spectacle, la herramienta de
 KDE; [`apply-shortcuts.sh`](apply-shortcuts.sh) le deja solo `Print`.
 
+## Session Power
+
+En [Fuzzel](../wayland/fuzzel/fuzzel.ini), que se abre con `Super+Space`, se escribe
+*Shutdown*, *Restart* o *Suspend*, y `Enter` apaga, reinicia o suspende la máquina sin
+otra confirmación. También aparecen escribiendo *Power off*, *Reboot* o *Sleep*. Son tres
+entradas de aplicación, [`session-shutdown.desktop`](session-shutdown.desktop),
+[`session-restart.desktop`](session-restart.desktop) y
+[`session-suspend.desktop`](session-suspend.desktop), que el perfil `debian-kde` enlaza
+en `~/.local/share/applications`; por eso también figuran en el menú de aplicaciones de
+Plasma.
+
+Apagar y reiniciar usan `org.kde.Shutdown`, el cierre de sesión de Plasma: las
+aplicaciones se cierran en orden y la que tiene algo sin guardar puede preguntar antes.
+Fuera de Plasma usan `systemctl`. Suspender es `systemctl suspend`.
+
+Fuzzel pone primero lo que más se abrió desde él, y con la búsqueda vacía `Enter` abre
+el primero. Para que *Shutdown* nunca quede ahí, [`fuzzel.desktop`](fuzzel.desktop)
+borra el recuento de estas tres entradas en `~/.cache/fuzzel` antes de abrir Fuzzel.
+
 ## Icons
 
 [`setup-icons.sh`](setup-icons.sh) genera `Gruvbox-Plus-Vivid` a partir de
