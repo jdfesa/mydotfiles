@@ -60,12 +60,13 @@ que negoció la placa: 100 Mb/s en lugar de 1000 indica un cable o un puerto que
 gigabit. Quickshell no ofrece las direcciones ni la banda; esas salen de `nmcli`, cada tres
 segundos con el panel abierto.
 
-*Ethernet* y *Wi-Fi* conectan cada una; la que lleva el tráfico se ve en verde. Las dos
-quedan conectadas a la vez y NetworkManager enruta por el cable, que tiene la ruta de menor
-métrica: al desenchufarlo, el tráfico pasa solo al Wi-Fi, y al enchufarlo vuelve al cable.
-El panel nunca desconecta la otra conexión, porque desconectar y reconectar el Wi-Fi seguido
-lo hacía fallar con *supplicant failed*. Si una conexión falla, por ejemplo por una
-contraseña equivocada, la que estaba en uso sigue igual.
+*Ethernet* y *Wi-Fi* eligen la conexión, una sola a la vez; la que está en uso se ve en
+verde. Elegir el cable apaga el Wi-Fi, que sigue apagado después de reiniciar; elegir
+*Wi-Fi* lo enciende, NetworkManager se une a la red guardada y recién entonces el cable se
+desconecta. La conexión anterior se suelta solo cuando la elegida conectó: una contraseña
+equivocada o un cable desenchufado no dejan la máquina sin red. El cambio no es
+automático: si se corta el cable, se elige el Wi-Fi o el celular en el panel. Al reiniciar
+estando en Wi-Fi, NetworkManager vuelve a conectar el cable; elegir *Wi-Fi* lo suelta.
 
 Un celular que comparte internet por USB aparece como una segunda placa de cable, con una
 interfaz `usb*` o `enx*`; el ícono pasa a un teléfono y el panel dice *Phone (USB)*, para que
@@ -210,7 +211,7 @@ recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
 Un panel nuevo se prueba en un KWin anidado, como indica la
 [guía de KDE](../../kde/CONTRIBUTING.md#testing-without-touching-the-session), con
 `quickshell -p` en lugar de Dolphin. `ksystemstats` arranca solo en ese bus de
-D-Bus, así que los sensores tienen datos. Para verlo sin hacer clic, en la copia se
+D-Bus, así que los sensores tienen datos, y el scope de la prueba lo cierra al final. Para verlo sin hacer clic, en la copia se
 agrega `visible: true` al panel y `grabFocus: false` a
 [`BtopPopup`](bar/BtopPopup.qml).
 

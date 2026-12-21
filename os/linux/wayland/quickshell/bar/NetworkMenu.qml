@@ -42,10 +42,12 @@ Menu {
         ["MAC", device.address]
     ].filter(([, value]) => value)
 
-    // The network being connected, so a failure reports against it. Devices coexist:
-    // NetworkManager routes over the cable and falls back to Wi-Fi on its own, so the
-    // other device is never disconnected (reconnecting Wi-Fi then failed in the supplicant).
-    property Network keep: null
+    // One connection at a time, chosen here. Once the chosen device is up, the other
+    // wired devices are disconnected and, unless it is Wi-Fi, Wi-Fi is turned off;
+    // until then nothing is let go, so a wrong password or a missing cable keeps the
+    // current one. `trying` is the network asked for, to report why it failed.
+    property NetworkDevice keep: null
+    property Network trying: null
     property WifiNetwork asking: null
     property Network failed: null
     property string reason: ""
@@ -58,11 +60,24 @@ Menu {
         if (!network)
             return;
         failed = null;
-        keep = network;
+        trying = network;
+        keep = network.device;
         if (password)
             network.connectWithPsk(password);
         else if (!network.connected)
             network.connect();
+        release();
+    }
+
+    function release(): void {
+        if (!keep?.connected)
+            return;
+        for (const d of devices)
+            if (d.type === DeviceType.Wired && d.name !== keep.name && d.connected)
+                d.disconnect();
+        if (keep.type !== DeviceType.Wifi)
+            Networking.wifiEnabled = false;
+        keep = null;
     }
 
     function parse(text: string): var {
@@ -86,12 +101,20 @@ Menu {
         target: root.keep
 
         function onConnectedChanged(): void {
-            if (root.keep?.connected)
-                root.keep = null;
+            root.release();
+        }
+    }
+    Connections {
+        target: root.trying
+
+        function onConnectedChanged(): void {
+            if (root.trying?.connected)
+                root.trying = null;
         }
         function onConnectionFailed(reason: var): void {
-            root.failed = root.keep;
+            root.failed = root.trying;
             root.reason = reason === ConnectionFailReason.NoSecrets || reason === ConnectionFailReason.WifiAuthTimeout ? "Wrong password?" : ConnectionFailReason.toString(reason);
+            root.trying = null;
             root.keep = null;
         }
     }
@@ -184,13 +207,16 @@ nmcli -t -f IN-USE,FREQ,CHAN,RATE device wifi list ifname "$1" --rescan no 2>/de
             visible: root.wifi
             checked: root.device === root.wifi
             icon: "\u{f0928}"
-            text: Networking.wifiEnabled ? "Wi-Fi" : "Turn on Wi-Fi"
+            text: "Wi-Fi"
             onClicked: {
                 const saved = root.networks.find(n => n.known);
-                if (!Networking.wifiEnabled)
+                if (!Networking.wifiEnabled) {
+                    // NetworkManager joins a saved network by itself; the cable goes once it does.
+                    root.keep = root.wifi;
                     Networking.wifiEnabled = true;
-                else if (saved)
+                } else if (saved) {
                     root.use(saved, "");
+                }
             }
         }
     }

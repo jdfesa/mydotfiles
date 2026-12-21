@@ -63,7 +63,7 @@ test=$(mktemp -d)
 mkdir -p "$test/config"
 cp ~/.config/kwinrc ~/.config/kdeglobals "$test/config/"
 # Cambia la copia con XDG_CONFIG_HOME="$test/config" kwriteconfig6 ...
-TEST=$test dbus-run-session -- bash -c '
+TEST=$test systemd-run --user --scope --unit=kwin-test -- dbus-run-session -- bash -c '
   XDG_CONFIG_HOME=$TEST/config kwin_wayland --socket wayland-test \
     --width 1400 --height 850 --no-lockscreen --no-global-shortcuts --no-kactivities &
   kwin=$!
@@ -73,11 +73,18 @@ TEST=$test dbus-run-session -- bash -c '
   sleep 5
   spectacle -b -n -f -o "$TEST/shot.png"
   kill "$kwin"'
+systemctl --user stop kwin-test.scope 2>/dev/null
 ```
 
 KWin se abre como una ventana dentro de la sesión, con las aplicaciones que se lancen en
 ese socket, y la captura queda en `$test/shot.png`. Si falla, la sesión en uso no se
 entera. Solo después se aplica en la sesión real, con el script del repo.
+
+Los servicios que el bus de prueba arranca solos, como `ksystemstats`, siguen vivos
+después de `dbus-run-session`; el último comando detiene el scope y cierra lo que quedó.
+Sin ese paso, cada prueba deja una copia de `ksystemstats` pidiéndole estadísticas a
+NetworkManager: con varias lo saturan, y el Wi-Fi deja de conectarse con
+*supplicant failed*. `pgrep -a ksystemstats` debe mostrar una sola copia.
 
 ## Reloading
 
