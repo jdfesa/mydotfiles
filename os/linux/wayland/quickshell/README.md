@@ -30,7 +30,7 @@ Cada bloque tiene su archivo:
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
-| [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | pronóstico en el navegador | pronóstico en el navegador | |
+| [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | su panel | pronóstico en el navegador | |
 | [`Clock`](bar/Clock.qml) | fecha y hora | | | |
 
 `Media` y `Sessions` se ocultan cuando no hay nada que mostrar. En los gráficos,
@@ -155,6 +155,13 @@ que en la [barra de macOS](../../../macos/sketchybar/README.md). Se actualiza ca
 minutos y, si falla la conexión, reintenta cada minuto y conserva el último dato. El
 lugar es fijo: se cambia en `latitude` y `longitude` de
 [`Weather.qml`](bar/Weather.qml).
+
+Su panel ([`WeatherPanel`](bar/WeatherPanel.qml)) muestra el tiempo actual con la sensación
+térmica, la humedad y el viento, y debajo la temperatura del día hora por hora, de 00:00 a
+23:00, con la máxima, la mínima y la probabilidad de lluvia. La línea vertical marca la hora
+del último dato. El porcentaje junto a la gota es la probabilidad más alta de esas tres
+horas. Abajo está la semana: un clic en un día muestra sus horas, y al volver a abrir el
+panel se ve otra vez el día de hoy. Mientras no haya datos, el clic abre el navegador.
 
 Los colores, la fuente y las medidas están en [`Theme.qml`](bar/Theme.qml);
 para otra variante visual se cambia solo ese archivo. Los colores siguen el
