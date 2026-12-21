@@ -25,10 +25,12 @@ Separar explicitamente las responsabilidades:
 - Chezmoi sigue siendo un candidato no adoptado para esa misma capa;
 - Ansible se evaluara solamente como posible capa superior para paquetes,
   servicios, archivos root-owned y orquestacion por sistema operativo o host;
-- los cambios se gobiernan con ramas, pull requests y las guias del repositorio
-  (`AGENTS.md`, `CONTRIBUTING.md`); OpenSpec cumplia ese papel y se quito el
-  2026-12-21 porque no se usaba;
+- OpenSpec gobierna cambios relevantes, pero no despliega configuracion;
 - dos herramientas nunca administraran el mismo target.
+
+> OpenSpec dejo de gobernar los cambios con el PR #17, y ADR 0011 lo registra: los
+> cambios se gobiernan con ramas, pull requests y las guias del repositorio. El
+> resto de esta decision continua vigente.
 
 Cualquier piloto de Ansible debe ser aislado, comenzar en el canary
 `lab-desktop-01`, reutilizar los manifests y checks existentes, demostrar

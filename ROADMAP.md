@@ -64,7 +64,7 @@ requiere un alcance propio, validación y aceptación antes de integrarse.
   y privacidad. No equivalen a tareas de instalación aprobadas.
 - **Chezmoi:** un piloto no encontró un beneficio claro frente a los perfiles y
   symlinks, que siguen siendo el mecanismo productivo; ver
-  [ADR 0003](docs/adr/0003-keep-symlinks-now-evaluate-chezmoi-later.md#pilot-outcome).
+  [ADR 0011](docs/adr/0011-remove-openspec-and-the-chezmoi-pilot.md).
 - **Stow, Yabai, Warp y frameworks de Zsh:** no tienen una adopción programada en
   este roadmap. Una reconsideración debe justificar una necesidad concreta y
   documentar convivencia o sustitución, verificación y recuperación.

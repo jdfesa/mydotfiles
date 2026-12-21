@@ -408,7 +408,7 @@ una herramienta unica para todo:
 | Capa | Estado |
 |---|---|
 | Configuracion de usuario | Los perfiles y symlinks siguen siendo productivos |
-| Chezmoi | Evaluado en un piloto, sin adopción; ver [ADR 0003](adr/0003-keep-symlinks-now-evaluate-chezmoi-later.md#pilot-outcome) |
+| Chezmoi | Evaluado en un piloto, sin adopción; ver [ADR 0011](adr/0011-remove-openspec-and-the-chezmoi-pilot.md) |
 | Provisioning de workstation | Ansible es candidato para paquetes, servicios y archivos privilegiados |
 | Gobierno de cambios | [CONTRIBUTING.md](../CONTRIBUTING.md) define el flujo; los cambios de impacto se revisan mediante PR |
 
