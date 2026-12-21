@@ -96,9 +96,3 @@ Las reglas de ubicación y el flujo de despliegue están en
 | [Workstation Lifecycle](docs/WORKSTATION_LIFECYCLE.md) | producción, canary y promoción de cambios |
 | [Hosts](hosts/README.md) | máquinas físicas y su relación con los perfiles |
 | [External References](references/README.md) | cómo se estudian dotfiles ajenos |
-
-## License
-
-[MIT](LICENSE). Lo que viene de otro proyecto, como el código de `dwm` o los temas de
-Kitty, conserva su licencia original, que está en un archivo `LICENSE` dentro de su
-carpeta.
