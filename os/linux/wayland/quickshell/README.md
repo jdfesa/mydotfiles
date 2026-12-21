@@ -26,7 +26,7 @@ Cada bloque tiene su archivo:
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano; en Dropbox, el estado de la sincronización | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
-| [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo, sin internet | su panel | ajustes de red | |
+| [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo y con un `!` al lado, conectado pero sin internet | su panel | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |

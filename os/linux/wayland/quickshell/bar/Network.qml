@@ -1,7 +1,8 @@
 import QtQuick
 import Quickshell
 
-// Ethernet, a phone over USB, the Wi-Fi signal or no connection; yellow without internet.
+// Ethernet, a phone over USB, the Wi-Fi signal or no connection; yellow with a "!"
+// without internet.
 // Click: the connection's details and the switch between Ethernet and Wi-Fi.
 // Right click: network settings.
 Block {
@@ -22,5 +23,17 @@ Block {
         text: menu.icon
         color: menu.color
         font.pixelSize: Theme.iconSize
+
+        // Connected without internet: a "!" beside the icon, as on phones. It hangs
+        // into the gap after the block, so the bar does not shift when it shows.
+        Label {
+            visible: menu.device && !menu.online
+            anchors.left: parent.right
+            anchors.leftMargin: -1
+            anchors.baseline: parent.baseline
+            text: "!"
+            color: parent.color
+            font.pixelSize: Theme.iconSize - 3
+        }
     }
 }
