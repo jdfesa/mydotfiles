@@ -1,18 +1,26 @@
 import QtQuick
 import Quickshell
-import Quickshell.Networking
 
-// Click: network settings.
+// Ethernet, the Wi-Fi signal or no connection; yellow without internet.
+// Click: the connection's details and the switch between Ethernet and Wi-Fi.
+// Right click: network settings.
 Block {
     id: root
 
-    readonly property NetworkDevice device: Networking.devices.values.find(d => d.connected) ?? null
+    onClicked: mouse => {
+        if (mouse.button === Qt.RightButton)
+            Quickshell.execDetached(["systemsettings", "kcm_networkmanagement"]);
+        else
+            Menus.toggle(menu);
+    }
 
-    onClicked: Quickshell.execDetached(["systemsettings", "kcm_networkmanagement"])
-
+    NetworkMenu {
+        id: menu
+        anchor.item: root
+    }
     Label {
-        text: !root.device ? "\u{f0319}" : root.device.type === DeviceType.Wifi ? "\uf1eb" : "\u{f0200}"
-        color: root.device ? Theme.text : Theme.red
+        text: menu.icon
+        color: menu.color
         font.pixelSize: Theme.iconSize
     }
 }

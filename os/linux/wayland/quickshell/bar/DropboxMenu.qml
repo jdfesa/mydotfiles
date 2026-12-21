@@ -39,13 +39,6 @@ Menu {
     readonly property var rest: entries.filter(e => ![folder, website, email, account, usage, sync, status, snooze, preferences, recent].includes(e))
     readonly property var options: shown === "more" ? rest : shown === "pause" ? durations : shown ? nested.children.values.filter(e => !e.isSeparator) : []
 
-    component Line: Rectangle {
-        Layout.fillWidth: true
-        Layout.margins: Theme.gap
-        implicitHeight: 1
-        color: Theme.frame
-    }
-
     function find(pattern: var): var {
         return entries.find(e => pattern.test(e.text.trim())) ?? null;
     }
