@@ -31,7 +31,7 @@ Cada bloque tiene su archivo:
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
 | [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | su panel | pronóstico en el navegador | |
-| [`Clock`](bar/Clock.qml) | fecha y hora | | | |
+| [`Clock`](bar/Clock.qml) | fecha y hora | su calendario | su calendario | |
 
 `Media` y `Sessions` se ocultan cuando no hay nada que mostrar. En los gráficos,
 cada recuadro muestra el último minuto: el área violeta es el uso y la azul, la
@@ -162,6 +162,11 @@ térmica, la humedad y el viento, y debajo la temperatura del día hora por hora
 del último dato. El porcentaje junto a la gota es la probabilidad más alta de esas tres
 horas. Abajo está la semana: un clic en un día muestra sus horas, y al volver a abrir el
 panel se ve otra vez el día de hoy. Mientras no haya datos, el clic abre el navegador.
+
+El calendario ([`CalendarPanel`](bar/CalendarPanel.qml)) muestra el mes actual, con semanas
+que empiezan el lunes y el día de hoy sobre un recuadro violeta. Las flechas simples pasan
+de mes y las dobles, de año; al volver a abrirlo se ve otra vez el mes actual. En gris están
+los días del mes anterior y del siguiente.
 
 Los colores, la fuente y las medidas están en [`Theme.qml`](bar/Theme.qml);
 para otra variante visual se cambia solo ese archivo. Los colores siguen el

@@ -1,10 +1,21 @@
 import QtQuick
 import Quickshell
 
+// Date and time. Click: the calendar.
 Block {
+    id: root
+
+    onClicked: Menus.toggle(panel)
+
     SystemClock {
         id: clock
         precision: SystemClock.Minutes
+    }
+
+    CalendarPanel {
+        id: panel
+        anchor.item: root
+        today: clock.date
     }
 
     Column {
