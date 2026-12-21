@@ -28,6 +28,10 @@ Separar explicitamente las responsabilidades:
 - OpenSpec gobierna cambios relevantes, pero no despliega configuracion;
 - dos herramientas nunca administraran el mismo target.
 
+> OpenSpec dejo de gobernar los cambios con el PR #17, y ADR 0011 lo registra: los
+> cambios se gobiernan con ramas, pull requests y las guias del repositorio. El
+> resto de esta decision continua vigente.
+
 Cualquier piloto de Ansible debe ser aislado, comenzar en el canary
 `lab-desktop-01`, reutilizar los manifests y checks existentes, demostrar
 `check`/`diff`, una segunda ejecucion sin cambios y rollback. No autoriza cambios

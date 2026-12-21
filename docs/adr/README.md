@@ -21,6 +21,7 @@ repositorio.
 - [0008: Separate Dotfile Deployment From Workstation Provisioning](0008-separate-dotfile-deployment-from-workstation-provisioning.md)
 - [0009: Separate Linux Distributions and Sessions](0009-separate-linux-distributions-and-sessions.md)
 - [0010: Split Contributor and Platform Guides](0010-split-contributor-and-platform-guides.md)
+- [0011: Remove OpenSpec and the Chezmoi Pilot](0011-remove-openspec-and-the-chezmoi-pilot.md)
 
 ## When To Add An ADR
 

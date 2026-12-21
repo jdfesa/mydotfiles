@@ -27,6 +27,10 @@ migracion futura, pero no migrar todo a `chezmoi` todavia.
 `chezmoi` se evaluara cuando existan pruebas reales en Arch Linux, Windows o VMs
 que muestren friccion clara con symlinks manuales.
 
+> Chezmoi se evaluo en un piloto aislado que no encontro un beneficio claro; su
+> resultado y el retiro del piloto estan en ADR 0011. La decision de mantener
+> symlinks continua vigente.
+
 ## Consequences
 
 Ventajas:
