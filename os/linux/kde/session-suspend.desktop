@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Suspend
+GenericName=Sleep
+Comment=Suspend to RAM, typed in Fuzzel
+Exec=systemctl suspend
+Icon=system-suspend
+StartupNotify=false

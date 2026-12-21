@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Shutdown
+GenericName=Power off
+Comment=Close the session and power off, typed in Fuzzel
+# Plasma's own logout lets applications save first; systemctl covers other sessions.
+Exec=sh -c "qdbus6 org.kde.Shutdown /Shutdown logoutAndShutdown || systemctl poweroff"
+Icon=system-shutdown
+StartupNotify=false

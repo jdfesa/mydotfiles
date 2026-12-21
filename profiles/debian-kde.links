@@ -8,6 +8,10 @@ os/linux/kde/fuzzel.desktop|$HOME/.local/share/applications/fuzzel.desktop
 os/linux/kde/power-mode.desktop|$HOME/.local/share/applications/power-mode.desktop
 # And Super+Shift+S, which opens the screenshot tool.
 os/linux/kde/screenshot.desktop|$HOME/.local/share/applications/screenshot.desktop
+# Shutdown, Restart and Suspend, typed in Fuzzel; see os/linux/kde/README.md#session-power.
+os/linux/kde/session-shutdown.desktop|$HOME/.local/share/applications/session-shutdown.desktop
+os/linux/kde/session-restart.desktop|$HOME/.local/share/applications/session-restart.desktop
+os/linux/kde/session-suspend.desktop|$HOME/.local/share/applications/session-suspend.desktop
 # Desktop shortcuts for KWin, which does not follow a linked folder; see
 # os/linux/kde/README.md#virtual-desktops.
 os/linux/kde/occupied-desktops/metadata.json|$HOME/.local/share/kwin/scripts/occupied-desktops/metadata.json
