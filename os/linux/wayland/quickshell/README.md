@@ -26,7 +26,7 @@ Cada bloque tiene su archivo:
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano; en Dropbox, el estado de la sincronización | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
-| [`Network`](bar/Network.qml) | cable, Wi-Fi o sin conexión | ajustes de red | ajustes de red | |
+| [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo y con un `!` al lado, conectado pero sin internet | su panel | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
@@ -52,6 +52,33 @@ modelo, la frecuencia, el uso total, cada núcleo lógico con su uso y temperatu
 carga promedio; los sensores de cada núcleo solo se leen con el panel abierto. Se
 cierran con un clic fuera del panel. btop queda para la terminal; ver
 [Btop](../../../../shared/btop/README.md#debian).
+
+El panel de red ([`NetworkMenu`](bar/NetworkMenu.qml)) muestra la conexión en uso y sus
+datos: velocidad del enlace, IPv4 e IPv6, puerta de enlace, DNS, interfaz y MAC; en Wi-Fi
+agrega la red, la señal, la banda con su canal y la seguridad. La velocidad del cable es la
+que negoció la placa: 100 Mb/s en lugar de 1000 indica un cable o un puerto que no llega a
+gigabit. Quickshell no ofrece las direcciones ni la banda; esas salen de `nmcli`, cada tres
+segundos con el panel abierto.
+
+*Ethernet* y *Wi-Fi* eligen la conexión, una sola a la vez; la que está en uso se ve en
+verde. Elegir el cable apaga el Wi-Fi, que sigue apagado después de reiniciar; elegir
+*Wi-Fi* lo enciende, NetworkManager se une a la red guardada y recién entonces el cable se
+desconecta. La conexión anterior se suelta solo cuando la elegida conectó: una contraseña
+equivocada o un cable desenchufado no dejan la máquina sin red. El cambio no es
+automático: si se corta el cable, se elige el Wi-Fi o el celular en el panel. Al reiniciar
+estando en Wi-Fi, NetworkManager vuelve a conectar el cable; elegir *Wi-Fi* lo suelta.
+
+Un celular que comparte internet por USB aparece como otra placa de cable, con una interfaz
+`usb*` o `enx*`, y tiene su propio botón, *Phone (USB)*. Activar el anclaje USB en el
+teléfono equivale a elegirlo: cuando NetworkManager lo conecta, el cable y el Wi-Fi se
+sueltan y el ícono pasa a un teléfono, para que se note que se usan los datos del celular.
+Al apagar el anclaje o desenchufarlo, si no queda otra conexión, el panel vuelve al cable.
+Compartido por Wi-Fi, el celular es una red más, con el nombre que tenga en el teléfono.
+
+Debajo están las redes Wi-Fi a la vista, que se buscan solo con el panel abierto. Un clic
+conecta a una red guardada o abierta; una red nueva con contraseña la pide en el lugar, y
+NetworkManager la guarda para la próxima vez. *Wi-Fi* conecta la red guardada con mejor
+señal y, si el Wi-Fi está apagado, lo enciende.
 
 El menú de audio ([`AudioMenu`](bar/AudioMenu.qml)) cambia la salida y la entrada
 predeterminadas de todo el sistema, igual que Plasma, y WirePlumber recuerda la
@@ -186,7 +213,7 @@ recarga sola. Para probar una copia sin enlazarla: `quickshell -p <carpeta>`.
 Un panel nuevo se prueba en un KWin anidado, como indica la
 [guía de KDE](../../kde/CONTRIBUTING.md#testing-without-touching-the-session), con
 `quickshell -p` en lugar de Dolphin. `ksystemstats` arranca solo en ese bus de
-D-Bus, así que los sensores tienen datos. Para verlo sin hacer clic, en la copia se
+D-Bus, así que los sensores tienen datos, y el scope de la prueba lo cierra al final. Para verlo sin hacer clic, en la copia se
 agrega `visible: true` al panel y `grabFocus: false` a
 [`BtopPopup`](bar/BtopPopup.qml).
 
