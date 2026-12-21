@@ -25,7 +25,9 @@ Separar explicitamente las responsabilidades:
 - Chezmoi sigue siendo un candidato no adoptado para esa misma capa;
 - Ansible se evaluara solamente como posible capa superior para paquetes,
   servicios, archivos root-owned y orquestacion por sistema operativo o host;
-- OpenSpec gobierna cambios relevantes, pero no despliega configuracion;
+- los cambios se gobiernan con ramas, pull requests y las guias del repositorio
+  (`AGENTS.md`, `CONTRIBUTING.md`); OpenSpec cumplia ese papel y se quito el
+  2026-12-21 porque no se usaba;
 - dos herramientas nunca administraran el mismo target.
 
 Cualquier piloto de Ansible debe ser aislado, comenzar en el canary
