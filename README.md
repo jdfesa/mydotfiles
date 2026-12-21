@@ -3,10 +3,6 @@
 [![Lint](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml)
 [![Perfiles de instalación](https://img.shields.io/badge/Install-profiles-blue)](profiles/README.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
-![Windows](https://img.shields.io/badge/Windows-0078D6)
-![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=archlinux&logoColor=white)
-![Debian](https://img.shields.io/badge/Debian-A81D33?logo=debian&logoColor=white)
 
 Repositorio central de configuraciones reproducibles para macOS, GNU/Linux y Windows.
 Los archivos versionados son la fuente de verdad y se despliegan en las rutas que espera
@@ -14,6 +10,32 @@ cada aplicación mediante symlinks declarados en perfiles.
 
 > Una fuente de verdad para reconstruir el entorno, entender por qué existe cada
 > configuración y detectar enlaces rotos antes de que se conviertan en problemas.
+
+## Tech Stack
+
+Lo más representativo de cada sistema. Cada badge lleva a su configuración o documentación;
+los de Windows están planificados.
+
+| [![macOS](https://img.shields.io/badge/macOS-48484A?style=for-the-badge&logo=apple&logoColor=white)](os/macos/README.md) | [![Debian](https://img.shields.io/badge/Debian-A81D33?style=for-the-badge&logo=debian&logoColor=white)](os/linux/debian/README.md) | [![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?style=for-the-badge&logo=archlinux&logoColor=white)](os/linux/arch/README.md) | [![Windows](https://img.shields.io/badge/Windows-0078D6?style=for-the-badge)](os/windows/README.md) |
+|:---:|:---:|:---:|:---:|
+| [![AeroSpace](https://img.shields.io/badge/AeroSpace-48484A)](os/macos/aerospace/README.md) | [![KDE Plasma](https://img.shields.io/badge/KDE_Plasma-A81D33?logo=kdeplasma&logoColor=white)](os/linux/kde/README.md) | [![Hyprland](https://img.shields.io/badge/Hyprland-1793D1?logo=hyprland&logoColor=white)](os/linux/hyprland/README.md) | [![Windows Terminal (planned)](https://img.shields.io/badge/Windows_Terminal-planned-0078D6)](os/windows/README.md) |
+| [![SketchyBar](https://img.shields.io/badge/SketchyBar-48484A)](os/macos/sketchybar/README.md) | [![Quickshell](https://img.shields.io/badge/Quickshell-A81D33)](os/linux/wayland/quickshell/README.md) | [![Waybar](https://img.shields.io/badge/Waybar-1793D1)](os/linux/wayland/waybar) | [![PowerShell (planned)](https://img.shields.io/badge/PowerShell-planned-0078D6)](os/windows/README.md) |
+| [![JankyBorders](https://img.shields.io/badge/JankyBorders-48484A)](os/macos/borders/bordersrc) | [![Krohnkite](https://img.shields.io/badge/Krohnkite-A81D33)](os/linux/kde/README.md#tiling) | [![Wofi](https://img.shields.io/badge/Wofi-1793D1)](os/linux/wayland/wofi) | [![winget (planned)](https://img.shields.io/badge/winget-planned-0078D6)](os/windows/README.md) |
+| [![Hammerspoon](https://img.shields.io/badge/Hammerspoon-48484A)](os/macos/hammerspoon/README.md) | [![Fuzzel](https://img.shields.io/badge/Fuzzel-A81D33)](os/linux/wayland/fuzzel) | [![Mako](https://img.shields.io/badge/Mako-1793D1)](os/linux/wayland/mako) |  |
+| [![Homebrew](https://img.shields.io/badge/Homebrew-48484A?logo=homebrew&logoColor=white)](os/macos/packages/homebrew/README.md) | [![APT](https://img.shields.io/badge/APT-A81D33)](os/linux/debian/debian-apps.md#apt-packages) | [![pacman](https://img.shields.io/badge/pacman-1793D1)](os/linux/packages/README.md) |  |
+
+Herramientas con configuración compartida entre sistemas:
+
+[![Kitty](https://img.shields.io/badge/Kitty-784421?logo=kitty&logoColor=white)](shared/kitty/README.md)
+[![Neovim](https://img.shields.io/badge/Neovim-57A143?logo=neovim&logoColor=white)](shared/nvim/README.md)
+[![Zsh](https://img.shields.io/badge/Zsh-F15A24?logo=zsh&logoColor=white)](shared/zsh/README.md)
+[![Starship](https://img.shields.io/badge/Starship-DD0B78?logo=starship&logoColor=white)](shared/starship/README.md)
+[![tmux](https://img.shields.io/badge/tmux-1BB91F?logo=tmux&logoColor=white)](shared/tmux/README.md)
+[![VS Code](https://img.shields.io/badge/VS_Code-007ACC)](shared/vscode/README.md)
+[![Yazi](https://img.shields.io/badge/Yazi-7C3AED)](shared/yazi/README.md)
+[![Lazygit](https://img.shields.io/badge/Lazygit-7C3AED)](shared/lazygit/README.md)
+[![btop](https://img.shields.io/badge/btop-7C3AED)](shared/btop/README.md)
+[![fastfetch](https://img.shields.io/badge/fastfetch-7C3AED)](shared/fastfetch/README.md)
 
 ## Platforms
 
