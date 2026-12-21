@@ -2,6 +2,7 @@
 
 [![Lint](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml/badge.svg)](https://github.com/jdfesa/mydotfiles/actions/workflows/lint.yml)
 [![Perfiles de instalación](https://img.shields.io/badge/Install-profiles-blue)](profiles/README.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 ![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6)
 ![Arch Linux](https://img.shields.io/badge/Arch_Linux-1793D1?logo=archlinux&logoColor=white)
@@ -74,3 +75,9 @@ Las reglas de ubicación y el flujo de despliegue están en
 | [Workstation Lifecycle](docs/WORKSTATION_LIFECYCLE.md) | producción, canary y promoción de cambios |
 | [Hosts](hosts/README.md) | máquinas físicas y su relación con los perfiles |
 | [External References](references/README.md) | cómo se estudian dotfiles ajenos |
+
+## License
+
+[MIT](LICENSE). Lo que viene de otro proyecto, como el código de `dwm` o los temas de
+Kitty, conserva su licencia original, que está en un archivo `LICENSE` dentro de su
+carpeta.
