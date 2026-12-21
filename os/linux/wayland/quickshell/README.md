@@ -68,10 +68,12 @@ equivocada o un cable desenchufado no dejan la máquina sin red. El cambio no es
 automático: si se corta el cable, se elige el Wi-Fi o el celular en el panel. Al reiniciar
 estando en Wi-Fi, NetworkManager vuelve a conectar el cable; elegir *Wi-Fi* lo suelta.
 
-Un celular que comparte internet por USB aparece como una segunda placa de cable, con una
-interfaz `usb*` o `enx*`; el ícono pasa a un teléfono y el panel dice *Phone (USB)*, para que
-se note que la red sale del celular. Compartido por Wi-Fi, el celular es una red más, con el
-nombre que tenga en el teléfono.
+Un celular que comparte internet por USB aparece como otra placa de cable, con una interfaz
+`usb*` o `enx*`, y tiene su propio botón, *Phone (USB)*. Activar el anclaje USB en el
+teléfono equivale a elegirlo: cuando NetworkManager lo conecta, el cable y el Wi-Fi se
+sueltan y el ícono pasa a un teléfono, para que se note que se usan los datos del celular.
+Al apagar el anclaje o desenchufarlo, si no queda otra conexión, el panel vuelve al cable.
+Compartido por Wi-Fi, el celular es una red más, con el nombre que tenga en el teléfono.
 
 Debajo están las redes Wi-Fi a la vista, que se buscan solo con el panel abierto. Un clic
 conecta a una red guardada o abierta; una red nueva con contraseña la pide en el lugar, y

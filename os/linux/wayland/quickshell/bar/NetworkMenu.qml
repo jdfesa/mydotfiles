@@ -11,16 +11,16 @@ Menu {
     id: root
 
     readonly property var devices: Networking.devices.values
-    // A phone shared over USB is a second wired device; prefer whichever wired is up.
-    readonly property WiredDevice wired: devices.filter(d => d.type === DeviceType.Wired).find(d => d.connected) ?? devices.find(d => d.type === DeviceType.Wired) ?? null
+    // A phone sharing its connection over USB is one more wired device, named usb0 or
+    // enx… (a USB network adapter too); the built-in cable is enp…, eno… or eth….
+    readonly property WiredDevice phone: devices.find(d => d.type === DeviceType.Wired && /^(usb|enx)/.test(d.name)) ?? null
+    readonly property WiredDevice cable: devices.find(d => d.type === DeviceType.Wired && d !== phone) ?? null
     readonly property WifiDevice wifi: devices.find(d => d.type === DeviceType.Wifi) ?? null
-    // usb0 / enx… is a phone or USB adapter, not the built-in cable (enp…, eth…).
-    readonly property bool tether: /^(usb|enx)/.test(wired?.name ?? "")
-    // With both up, Ethernet carries the traffic: its route has the lower metric.
-    readonly property NetworkDevice device: wired?.connected ? wired : wifi?.connected ? wifi : null
+    // Only one is up at a time, except for a moment while switching.
+    readonly property NetworkDevice device: [phone, cable, wifi].find(d => d?.connected) ?? null
     readonly property WifiNetwork network: wifi?.networks.values.find(n => n.connected) ?? null
     readonly property bool online: Networking.connectivity === NetworkConnectivity.Full || Networking.connectivity === NetworkConnectivity.Unknown
-    readonly property string icon: !device ? "\u{f0319}" : device === wired ? (tether ? "\u{f011c}" : "\u{f0200}") : bars(network?.signalStrength ?? 0)
+    readonly property string icon: !device ? "\u{f0319}" : device === phone ? "\u{f011c}" : device === cable ? "\u{f0200}" : bars(network?.signalStrength ?? 0)
     readonly property color color: !device ? Theme.red : online ? Theme.text : Theme.yellow
     readonly property var networks: (wifi?.networks.values ?? []).filter(n => n.name).sort((a, b) => b.connected - a.connected || b.signalStrength - a.signalStrength).slice(0, 8)
 
@@ -33,7 +33,7 @@ Menu {
         ["Signal", network ? `${Math.round(network.signalStrength * 100)} %` : ""],
         ["Band", frequency ? `${frequency < 3000 ? "2.4" : frequency < 5925 ? "5" : "6"} GHz · channel ${radio[1]}` : ""],
         ["Security", network ? WifiSecurityType.toString(network.security) : ""],
-        ["Speed", device === wired ? `${wired.linkSpeed} Mb/s` : radio[2]?.replace("Mbit/s", "Mb/s")],
+        ["Speed", device === cable ? `${cable.linkSpeed} Mb/s` : radio[2]?.replace("Mbit/s", "Mb/s")],
         ["IPv4", details["IP4.ADDRESS"]?.join(", ")],
         ["Gateway", details["IP4.GATEWAY"]?.join(", ")],
         ["DNS", details["IP4.DNS"]?.join(", ")],
@@ -96,7 +96,25 @@ Menu {
             wifi.scannerEnabled = visible;
     }
     onDeviceChanged: details = {}
+    // Turning USB tethering off (or unplugging the phone) with nothing else up goes back
+    // to the cable; the phone's own connection is chosen below, when it comes up.
+    onPhoneChanged: {
+        if (!phone && cable?.hasLink && !cable.connected && !wifi?.connected)
+            use(cable.network, "");
+    }
 
+    // Turning USB tethering on is the choice: once NetworkManager connects the phone,
+    // the cable and Wi-Fi are let go.
+    Connections {
+        target: root.phone
+
+        function onConnectedChanged(): void {
+            if (root.phone.connected) {
+                root.keep = root.phone;
+                root.release();
+            }
+        }
+    }
     Connections {
         target: root.keep
 
@@ -147,7 +165,7 @@ nmcli -t -f IN-USE,FREQ,CHAN,RATE device wifi list ifname "$1" --rescan no 2>/de
         }
         Label {
             Layout.fillWidth: true
-            text: !root.device ? "Not connected" : root.device === root.wired ? (root.tether ? "Phone (USB)" : "Ethernet") : root.network?.name ?? "Wi-Fi"
+            text: !root.device ? "Not connected" : root.device === root.phone ? "Phone (USB)" : root.device === root.cable ? "Ethernet" : root.network?.name ?? "Wi-Fi"
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.pixelSize: Theme.textSize + 2
@@ -195,12 +213,20 @@ nmcli -t -f IN-USE,FREQ,CHAN,RATE device wifi list ifname "$1" --rescan no 2>/de
 
         IconButton {
             Layout.fillWidth: true
-            visible: root.wired
-            enabled: root.wired?.hasLink ?? false
-            checked: root.device === root.wired
-            icon: root.tether ? "\u{f011c}" : "\u{f0200}"
-            text: root.wired?.hasLink ? (root.tether ? "Phone (USB)" : "Ethernet") : "No cable"
-            onClicked: root.use(root.wired.network, "")
+            visible: root.cable
+            enabled: root.cable?.hasLink ?? false
+            checked: root.device === root.cable
+            icon: "\u{f0200}"
+            text: root.cable?.hasLink ? "Ethernet" : "No cable"
+            onClicked: root.use(root.cable.network, "")
+        }
+        IconButton {
+            Layout.fillWidth: true
+            visible: root.phone
+            checked: root.device === root.phone
+            icon: "\u{f011c}"
+            text: "Phone (USB)"
+            onClicked: root.use(root.phone.network, "")
         }
         IconButton {
             Layout.fillWidth: true
