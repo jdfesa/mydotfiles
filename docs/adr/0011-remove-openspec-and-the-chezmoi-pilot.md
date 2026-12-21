@@ -26,7 +26,7 @@ hizo de `AGENTS.md` la guía de trabajo y eliminó el workflow del piloto, porqu
 validación necesitaba esos archivos. Conservó el piloto como evidencia histórica, pero
 dejó en `.agents/skills/` las seis skills de OpenSpec y no actualizó ADR 0008.
 
-Desde entonces el piloto no puede ejecutarse ni lo corre el CI. Sus 32 archivos, unas 9300
+Desde entonces el piloto no puede ejecutarse ni lo corre el CI. Sus 29 archivos, unas 9300
 líneas en `experiments/` y `docs/`, mezclaban una evaluación cerrada con la configuración
 real, y las skills remitían a los agentes a una herramienta que el repositorio ya no tiene.
 Mientras tanto, los symlinks declarados en perfiles funcionan en macOS, Arch y Debian, y el
