@@ -55,7 +55,6 @@ mydotfiles/
   scripts/       # link, doctor y validaciones del repositorio
   docs/          # arquitectura, ADR, restauración e inventarios
   references/    # dotfiles externos en estudio; nunca se despliegan
-  experiments/   # evaluaciones aisladas; nunca son fuente de un perfil
 ```
 
 Las reglas de ubicación y el flujo de despliegue están en
