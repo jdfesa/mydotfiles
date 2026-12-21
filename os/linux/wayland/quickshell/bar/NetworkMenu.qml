@@ -11,13 +11,16 @@ Menu {
     id: root
 
     readonly property var devices: Networking.devices.values
-    readonly property WiredDevice wired: devices.find(d => d.type === DeviceType.Wired) ?? null
+    // A phone shared over USB is a second wired device; prefer whichever wired is up.
+    readonly property WiredDevice wired: devices.filter(d => d.type === DeviceType.Wired).find(d => d.connected) ?? devices.find(d => d.type === DeviceType.Wired) ?? null
     readonly property WifiDevice wifi: devices.find(d => d.type === DeviceType.Wifi) ?? null
+    // usb0 / enx… is a phone or USB adapter, not the built-in cable (enp…, eth…).
+    readonly property bool tether: /^(usb|enx)/.test(wired?.name ?? "")
     // With both up, Ethernet carries the traffic: its route has the lower metric.
     readonly property NetworkDevice device: wired?.connected ? wired : wifi?.connected ? wifi : null
     readonly property WifiNetwork network: wifi?.networks.values.find(n => n.connected) ?? null
     readonly property bool online: Networking.connectivity === NetworkConnectivity.Full || Networking.connectivity === NetworkConnectivity.Unknown
-    readonly property string icon: !device ? "\u{f0319}" : device === wired ? "\u{f0200}" : bars(network?.signalStrength ?? 0)
+    readonly property string icon: !device ? "\u{f0319}" : device === wired ? (tether ? "\u{f011c}" : "\u{f0200}") : bars(network?.signalStrength ?? 0)
     readonly property color color: !device ? Theme.red : online ? Theme.text : Theme.yellow
     readonly property var networks: (wifi?.networks.values ?? []).filter(n => n.name).sort((a, b) => b.connected - a.connected || b.signalStrength - a.signalStrength).slice(0, 8)
 
@@ -39,8 +42,9 @@ Menu {
         ["MAC", device.address]
     ].filter(([, value]) => value)
 
-    // The network to switch to: once it connects, the other device is let go,
-    // so a wrong password or a missing cable keeps the current connection.
+    // The network being connected, so a failure reports against it. Devices coexist:
+    // NetworkManager routes over the cable and falls back to Wi-Fi on its own, so the
+    // other device is never disconnected (reconnecting Wi-Fi then failed in the supplicant).
     property Network keep: null
     property WifiNetwork asking: null
     property Network failed: null
@@ -59,16 +63,6 @@ Menu {
             network.connectWithPsk(password);
         else if (!network.connected)
             network.connect();
-        release();
-    }
-
-    function release(): void {
-        if (!keep?.connected)
-            return;
-        for (const d of [wired, wifi])
-            if (d && d !== keep.device && d.connected)
-                d.disconnect();
-        keep = null;
     }
 
     function parse(text: string): var {
@@ -92,7 +86,8 @@ Menu {
         target: root.keep
 
         function onConnectedChanged(): void {
-            root.release();
+            if (root.keep?.connected)
+                root.keep = null;
         }
         function onConnectionFailed(reason: var): void {
             root.failed = root.keep;
@@ -129,7 +124,7 @@ nmcli -t -f IN-USE,FREQ,CHAN,RATE device wifi list ifname "$1" --rescan no 2>/de
         }
         Label {
             Layout.fillWidth: true
-            text: !root.device ? "Not connected" : root.device === root.wired ? "Ethernet" : root.network?.name ?? "Wi-Fi"
+            text: !root.device ? "Not connected" : root.device === root.wired ? (root.tether ? "Phone (USB)" : "Ethernet") : root.network?.name ?? "Wi-Fi"
             textFormat: Text.PlainText
             elide: Text.ElideRight
             font.pixelSize: Theme.textSize + 2
@@ -180,8 +175,8 @@ nmcli -t -f IN-USE,FREQ,CHAN,RATE device wifi list ifname "$1" --rescan no 2>/de
             visible: root.wired
             enabled: root.wired?.hasLink ?? false
             checked: root.device === root.wired
-            icon: "\u{f0200}"
-            text: root.wired?.hasLink ? "Ethernet" : "No cable"
+            icon: root.tether ? "\u{f011c}" : "\u{f0200}"
+            text: root.wired?.hasLink ? (root.tether ? "Phone (USB)" : "Ethernet") : "No cable"
             onClicked: root.use(root.wired.network, "")
         }
         IconButton {

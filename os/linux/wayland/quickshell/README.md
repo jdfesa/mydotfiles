@@ -26,7 +26,7 @@ Cada bloque tiene su archivo:
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano; en Dropbox, el estado de la sincronización | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
 | [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
-| [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal o sin conexión; en amarillo, sin internet | su panel | ajustes de red | |
+| [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo, sin internet | su panel | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
 | [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
@@ -60,12 +60,17 @@ que negoció la placa: 100 Mb/s en lugar de 1000 indica un cable o un puerto que
 gigabit. Quickshell no ofrece las direcciones ni la banda; esas salen de `nmcli`, cada tres
 segundos con el panel abierto.
 
-*Ethernet* y *Wi-Fi* eligen la conexión; la que está en uso se ve en verde. Con las dos
-activas, el tráfico va por el cable, que tiene la ruta de menor métrica, así que usar Wi-Fi
-desconecta el cable, y volver al cable desconecta el Wi-Fi. La otra conexión se suelta
-recién cuando la elegida conectó: una contraseña equivocada o un cable desenchufado no dejan
-la máquina sin red. Lo desconectado sigue así hasta elegirlo de nuevo o reiniciar; al
-iniciar, NetworkManager conecta las dos y el cable vuelve a ser el preferido.
+*Ethernet* y *Wi-Fi* conectan cada una; la que lleva el tráfico se ve en verde. Las dos
+quedan conectadas a la vez y NetworkManager enruta por el cable, que tiene la ruta de menor
+métrica: al desenchufarlo, el tráfico pasa solo al Wi-Fi, y al enchufarlo vuelve al cable.
+El panel nunca desconecta la otra conexión, porque desconectar y reconectar el Wi-Fi seguido
+lo hacía fallar con *supplicant failed*. Si una conexión falla, por ejemplo por una
+contraseña equivocada, la que estaba en uso sigue igual.
+
+Un celular que comparte internet por USB aparece como una segunda placa de cable, con una
+interfaz `usb*` o `enx*`; el ícono pasa a un teléfono y el panel dice *Phone (USB)*, para que
+se note que la red sale del celular. Compartido por Wi-Fi, el celular es una red más, con el
+nombre que tenga en el teléfono.
 
 Debajo están las redes Wi-Fi a la vista, que se buscan solo con el panel abierto. Un clic
 conecta a una red guardada o abierta; una red nueva con contraseña la pide en el lugar, y

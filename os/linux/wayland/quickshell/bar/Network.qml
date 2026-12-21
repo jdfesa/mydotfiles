@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 
-// Ethernet, the Wi-Fi signal or no connection; yellow without internet.
+// Ethernet, a phone over USB, the Wi-Fi signal or no connection; yellow without internet.
 // Click: the connection's details and the switch between Ethernet and Wi-Fi.
 // Right click: network settings.
 Block {
