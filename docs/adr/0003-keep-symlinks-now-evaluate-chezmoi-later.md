@@ -46,3 +46,20 @@ Costos:
 Esta decision puede revisarse cuando existan perfiles reales como `arch-dwm`,
 `arch-i3` o `windows-native`.
 
+## Pilot Outcome
+
+Un piloto aislado (PR #14) comparo Chezmoi con `scripts/link` y los perfiles para
+la configuracion de usuario. Resultado: `keep-and-continue-evaluation`. Todos sus
+controles de seguridad pasaron, pero Chezmoi no mostro un beneficio claro: un solo
+comando de entrada en lugar de tres, a cambio de 10 pasos internos contra 6, un
+estado persistente propio en cada ejecucion y unas 2900 lineas de automatizacion y
+pruebas contra 393. Tampoco hubo evidencia nativa en Windows. No se autorizo
+ninguna migracion.
+
+El 2026-12-21 se quitaron el piloto y su documentacion, que dependian de OpenSpec,
+porque no se iban a volver a ejecutar. Siguen en el historial de Git:
+`git checkout 08422c8 -- experiments/chezmoi-pilot docs/chezmoi-pilot-result.md`
+los recupera. GNU Stow, que tambien crea symlinks, sigue como alternativa sin
+evaluar. Mientras el linker propio funcione sin friccion, no hay motivo para
+cambiarlo.
+
