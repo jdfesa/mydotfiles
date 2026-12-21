@@ -5,22 +5,23 @@ import Quickshell
 Block {
     id: root
 
+    readonly property var phases: JSON.parse(state.phases)
     property int remaining: 0
 
     function start(phases: var, index: int): void {
-        state.phases = phases;
+        state.phases = JSON.stringify(phases);
         state.index = index;
         state.endsAt = Date.now() + phases[index].minutes * 60000;
     }
 
     function finish(): void {
-        const next = (state.index + 1) % state.phases.length;
-        const cycle = state.phases.length > 1;
-        const message = cycle ? `Time to ${state.phases[next].label.toLowerCase()}` : "Time is up";
+        const next = (state.index + 1) % phases.length;
+        const cycle = phases.length > 1;
+        const message = cycle ? `Time to ${phases[next].label.toLowerCase()}` : "Time is up";
         Quickshell.execDetached(["busctl", "--user", "call", "org.freedesktop.Notifications", "/org/freedesktop/Notifications", "org.freedesktop.Notifications", "Notify", "susssasa{sv}i", "Timer", "0", "chronometer", message, "", "0", "0", "10000"]);
         Quickshell.execDetached(["pw-play", "/usr/share/sounds/freedesktop/stereo/complete.oga"]);
         if (cycle)
-            start(state.phases, next);
+            start(phases, next);
         else
             state.endsAt = 0;
     }
@@ -32,7 +33,8 @@ Block {
         id: state
         reloadableId: "countdown"
 
-        property var phases: []
+        // JSON, because a reload uses another QML engine and drops a list.
+        property string phases: "[]"
         property int index: 0
         property double endsAt: 0
     }
@@ -84,6 +86,6 @@ Block {
     }
     Label {
         visible: state.endsAt > 0
-        text: visible ? `${state.phases[state.index].label}: ${String(Math.floor(root.remaining / 60)).padStart(2, "0")}:${String(root.remaining % 60).padStart(2, "0")}` : ""
+        text: visible ? `${root.phases[state.index].label}: ${String(Math.floor(root.remaining / 60)).padStart(2, "0")}:${String(root.remaining % 60).padStart(2, "0")}` : ""
     }
 }
