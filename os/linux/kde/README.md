@@ -137,9 +137,14 @@ gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KW
 
 KWin dibuja la barra de título de casi todas las aplicaciones de Qt, y Plasma pasa el orden
 de los botones a GTK (`gtk-decoration-layout`), así que también quedan a la izquierda.
-Las aplicaciones que dibujan su propia barra, como las de GTK 4 o Helium, conservan la
-forma de sus botones; en Helium se cambia en *Settings* → *Appearance* → *Use system
-title bar and borders*.
+Las aplicaciones que dibujan su propia barra, como las de GTK 4, conservan la forma de sus
+botones.
+
+Helium también dibuja la suya, pero puede tomar los botones y los colores de este tema: en
+*Settings* → *Appearance* se elige *Use GTK*. Los botones quedan en la fila de las
+pestañas. La otra opción, *Use system title bar and borders*, usa la barra de KWin y ocupa
+una fila más. *Use Classic* vuelve al aspecto original. Se elige a mano porque Helium lo
+guarda en su perfil, junto con datos privados, y lo reescribe.
 
 Plasma copia los colores al aplicarlos y guarda los dibujos en una caché. Después de
 editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; después de
