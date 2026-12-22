@@ -146,6 +146,16 @@ pestañas. La otra opción, *Use system title bar and borders*, usa la barra de 
 una fila más. *Use Classic* vuelve al aspecto original. Se elige a mano porque Helium lo
 guarda en su perfil, junto con datos privados, y lo reescribe.
 
+Los botones del tema miden 20×20 porque Plasma los exporta a GTK en un cuadrado: con otra
+proporción, los círculos salen ovalados. Los exporta al iniciar la sesión; después de editar
+sus SVG se puede repetir sin cerrarla, y Helium los toma al volver a abrirse:
+
+```bash
+for method in unloadModule loadModule; do
+  gdbus call --session --dest org.kde.kded6 --object-path /kded --method "org.kde.kded6.$method" gtkconfig
+done
+```
+
 Plasma copia los colores al aplicarlos y guarda los dibujos en una caché. Después de
 editar `BlackViolet.colors` hay que aplicar otro esquema y volver a este; después de
 editar un SVG, aumentar `Version` en `metadata.json` y reiniciar Plasma con
