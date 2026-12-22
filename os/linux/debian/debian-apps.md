@@ -290,7 +290,8 @@ Con las herramientas instaladas, desde la raíz del clon:
    [Dock](../kde/README.md#dock).
 10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
 11. Colores, estilo del dock, barra de título y cursor:
-    `os/linux/kde/setup-theme.sh --execute`; ver [Theme](../kde/README.md#theme).
+    `os/linux/kde/setup-theme.sh --execute`; después, en Helium, *Use GTK*. Ver
+    [Theme](../kde/README.md#theme).
 12. Esquinas redondeadas y borde de la ventana activa:
     `os/linux/kde/setup-corners.sh --execute`; ver
     [Window Corners](../kde/README.md#window-corners).
