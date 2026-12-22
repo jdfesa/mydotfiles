@@ -101,7 +101,7 @@ enlazada. Los [atajos](../debian/shortcuts.md#virtual-desktops) los asigna
 ## Theme
 
 [`setup-theme.sh`](setup-theme.sh) aplica los colores de la barra, Kitty y Fuzzel al resto
-del sistema, y el tamaño de las fuentes. El perfil `debian-kde` enlaza sus tres partes:
+del sistema, y el tamaño de las fuentes. El perfil `debian-kde` enlaza sus cuatro partes:
 
 - [`BlackViolet.colors`](theme/BlackViolet.colors): Breeze Dark con fondo casi negro y
   acento violeta. Plasma lo pasa también a las aplicaciones GTK.
@@ -112,6 +112,10 @@ del sistema, y el tamaño de las fuentes. El perfil `debian-kde` enlaza sus tres
   minimizar y maximizar a la izquierda, en círculos rojo, amarillo y verde que muestran
   su símbolo al pasar el puntero y se vuelven grises en la ventana sin foco. Es un tema
   de Aurorae, el motor de KWin para decoraciones en SVG, sin bordes.
+- [`gtk-window-buttons.css`](theme/gtk-window-buttons.css): los mismos botones en las
+  aplicaciones GTK 3 que dibujan su propia barra, con el tamaño y la separación de
+  `window/`: 20 px entre centros, como en macOS. El script lo importa en
+  `~/.config/gtk-3.0/gtk.css`, que Plasma reescribe y por eso no se enlaza.
 
 Además aplica el cursor de macOS, que se [instala aparte](../debian/debian-apps.md#apple-cursor).
 Plasma lo pasa a las aplicaciones GTK; las que ya estaban abiertas lo toman al
@@ -137,8 +141,8 @@ gdbus call --session --dest org.kde.KWin --object-path /KWin --method org.kde.KW
 
 KWin dibuja la barra de título de casi todas las aplicaciones de Qt, y Plasma pasa el orden
 de los botones a GTK (`gtk-decoration-layout`), así que también quedan a la izquierda.
-Las aplicaciones que dibujan su propia barra, como las de GTK 4, conservan la forma de sus
-botones.
+Las aplicaciones que dibujan sus propios botones los conservan: las de GTK 4, Firefox y
+ChatGPT.
 
 Helium también dibuja la suya, pero puede tomar los botones y los colores de este tema: en
 *Settings* → *Appearance* se elige *Use GTK*. Los botones quedan en la fila de las

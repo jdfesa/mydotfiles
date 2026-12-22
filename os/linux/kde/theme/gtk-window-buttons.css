@@ -1,0 +1,17 @@
+/* Title bar buttons of GTK 3 applications, Helium included, with the spacing of
+   window/BlackVioletrc: 20 px between centers. GTK and Helium add 6 px between
+   buttons, which the negative margin takes back. */
+headerbar button.titlebutton,
+.titlebar button.titlebutton {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0 -6px 0 0;
+  border: 0;
+  padding: 0;
+  background-size: 20px 20px;
+}
+
+headerbar button.titlebutton.close,
+.titlebar button.titlebutton.close {
+  margin-left: 2px;
+}
