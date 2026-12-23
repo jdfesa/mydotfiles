@@ -11,7 +11,8 @@ local function fixture(with_front_app)
   local anonymous = 0
   package.loaded["helpers.spaces_util.app_icons"] = { default = "?" }
   SPACES = { ITEM_PADDING = 4 }
-  COLORS = { mauve = 1, text = 2, subtext0 = 3, lavender = 4, base = 5, surface1 = 6, red = 7 }
+  COLORS = { text = 1, dim = 2, purple = 3, pill = 4, transparent = 5, red = 6 }
+  UI = { SINGLE_SIZE = 13, ITEM_GAP = 5, RADIUS = 9, PILL_HEIGHT = 24 }
   GROUP_PADDINGS = 2
   SBAR = {
     add = function(kind, name, config)
@@ -69,14 +70,16 @@ local function fixture(with_front_app)
     assert(respond(rows, 0):match("%-%-all"))
     assert(respond({ { workspace = focused } }, 0):match("%-%-focused"))
     assert(not items.aerospace_retry, "Eliminar el timer al completar la inicialización")
-    local last_item = "space." .. names[#names]
-    local quoted_item = "'" .. last_item:gsub("'", "'\\''") .. "'"
-    local expected_move = "/usr/local/bin/sketchybar --move front_app after " .. quoted_item
+    local expected_move = "/usr/local/bin/sketchybar"
+    for _, name in ipairs(names) do
+      local quoted_item = "'" .. ("space." .. name):gsub("'", "'\\''") .. "'"
+      expected_move = expected_move .. " --move " .. quoted_item .. " before front_app"
+    end
     local found_move = false
     for _, command in ipairs(commands) do
       if command == expected_move then found_move = true end
     end
-    assert(found_move == (with_front_app ~= false), "Posicionar la app activa tras el último workspace")
+    assert(found_move == (with_front_app ~= false), "Ubicar los workspaces delante de la app activa")
     for _, name in ipairs(names) do
       local item = assert(items["space." .. name])
       assert(item.config.icon.string == name)

@@ -35,30 +35,33 @@ function Window_Manager:create_workspace_items(current_workspace)
     local selected = workspace == current_workspace
 
     if not workspace_items[workspace] then
+      -- update_sketchybar_workspace.sh in AeroSpace repaints the highlight and
+      -- the border when the focus changes.
       local space_item = SBAR.add("item", "space." .. workspace, {
         icon = {
           string = workspace,
-          padding_left = SPACES.ITEM_PADDING,
-          padding_right = 8,
-          color = selected and COLORS.mauve or COLORS.text,
-          highlight_color = COLORS.mauve,
+          font = { size = UI.SINGLE_SIZE },
+          padding_left = 7,
+          padding_right = 4,
+          color = COLORS.text,
+          highlight_color = COLORS.purple,
           highlight = selected,
         },
         label = {
-          padding_right = SPACES.ITEM_PADDING,
-          color = COLORS.subtext0,
-          highlight_color = COLORS.lavender,
-          font = "sketchybar-app-font:Regular:16.0",
+          padding_right = 7,
+          color = COLORS.dim,
+          highlight_color = COLORS.text,
+          font = "sketchybar-app-font:Regular:13.0",
           y_offset = -1,
           highlight = selected,
         },
-        padding_right = GROUP_PADDINGS,
-        padding_left = 1,
+        padding_right = UI.ITEM_GAP,
         background = {
-          color = COLORS.base,
+          color = COLORS.pill,
           border_width = 2,
-          height = 26,
-          border_color = selected and COLORS.lavender or COLORS.surface1,
+          height = UI.PILL_HEIGHT,
+          corner_radius = UI.RADIUS,
+          border_color = selected and COLORS.purple or COLORS.transparent,
         },
         position = "left",
       })
@@ -75,18 +78,22 @@ function Window_Manager:create_workspace_items(current_workspace)
   end
 end
 
-function Window_Manager:place_front_app_after_workspaces()
-  -- La consulta IPC confirma los ítems pendientes antes de lanzar --move.
-  -- No usa procesos síncronos ni depende del orden de los callbacks de carga.
+function Window_Manager:place_workspaces_before_front_app()
+  -- Los workspaces se crean después que la app activa y los bloques que la
+  -- siguen; se mueven delante de ella, en orden. La consulta IPC confirma los
+  -- ítems pendientes antes de lanzar --move, sin procesos síncronos.
   local bar = SBAR.query("bar")
   if type(bar) ~= "table" or type(bar.items) ~= "table" then
     return
   end
   for _, name in ipairs(bar.items) do
     if name == "front_app" then
-      local last_item = "space." .. aerospace_workspaces[#aerospace_workspaces]
-      local quoted_item = "'" .. last_item:gsub("'", "'\\''") .. "'"
-      SBAR.exec(SKETCHYBAR .. " --move front_app after " .. quoted_item)
+      local command = SKETCHYBAR
+      for _, workspace in ipairs(aerospace_workspaces) do
+        local quoted_item = "'" .. ("space." .. workspace):gsub("'", "'\\''") .. "'"
+        command = command .. " --move " .. quoted_item .. " before front_app"
+      end
+      SBAR.exec(command)
       return
     end
   end
@@ -102,17 +109,20 @@ function Window_Manager:init()
     drawing = false,
     icon = {
       string = "[S]",
+      font = { size = UI.SINGLE_SIZE },
       color = COLORS.red,
-      padding_left = 6,
-      padding_right = 6,
+      padding_left = 7,
+      padding_right = 7,
     },
     label = {
       drawing = false,
     },
+    padding_right = UI.ITEM_GAP,
     background = {
-      color = COLORS.base,
+      color = COLORS.pill,
       border_width = 2,
-      height = 26,
+      height = UI.PILL_HEIGHT,
+      corner_radius = UI.RADIUS,
       border_color = COLORS.red,
     },
   })
@@ -168,7 +178,7 @@ function Window_Manager:init()
         init_done = true
         pending = false
         self:create_workspace_items(focused[1].workspace)
-        self:place_front_app_after_workspaces()
+        self:place_workspaces_before_front_app()
         self:update_space_labels()
         stop_retry()
       end)
@@ -206,14 +216,15 @@ function Window_Manager:update_space_labels()
     SBAR.exec(
       AEROSPACE .. " list-windows --workspace " .. workspace .. " --format '%{app-name}' ",
       function(apps)
-        local icon_line = ""
+        local icons = {}
         for _, name in ipairs(parse_string_to_table(apps)) do
           if name and name ~= "" then
             local icon = app_icons[name] or app_icons["default"] or "?"
-            icon_line = icon_line .. icon
+            table.insert(icons, icon)
           end
         end
-        icon_line = icon_line ~= "" and icon_line or "—"
+        -- A thin space: the icons of this font have no room around them.
+        local icon_line = #icons > 0 and table.concat(icons, "\u{2009}") or "—"
         if workspace_items[workspace] then
           SBAR.animate("tanh", 10, function()
             workspace_items[workspace]:set({ label = icon_line })

@@ -44,16 +44,10 @@ jobs:
       - name: Install Lua test interpreter
         run: sudo apt-get update && sudo apt-get install -y lua5.4
 
-      - name: Test asynchronous Sketchybar workspace initialization
-        run: lua5.4 os/macos/sketchybar/tests/test-aerospace.lua
-
-      - name: Test Sketchybar front-app icon selection
-        run: lua5.4 os/macos/sketchybar/tests/test-front-app.lua
-
-      - name: Test the local Sketchybar log warning
+      - name: Test the SketchyBar items without a bar
         run: |
-          lua5.4 os/macos/sketchybar/tests/test-log-warning.lua
-          python3 os/macos/sketchybar/tests/test-log-warning.py
+          for test in os/macos/sketchybar/tests/test-*.lua; do lua5.4 "$test"; done
+          for test in os/macos/sketchybar/tests/test-*.py; do python3 "$test"; done
 
       - name: Validate repository metadata and profile graph
         run: |

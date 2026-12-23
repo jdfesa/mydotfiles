@@ -155,6 +155,37 @@ los ADR.
   - Integración en `main` y despliegue se verifican por separado. No recargar
     procesos ni mover ventanas automáticamente como parte de las pruebas aisladas.
 
+- [x] **Completar No molestar en la SketchyBar de macOS.**
+  - Resultado: la [luna](os/macos/sketchybar/README.md#do-not-disturb) se ve siempre, gris o
+    violeta, y un clic activa o desactiva No molestar, como en la
+    [barra de Debian](os/linux/wayland/quickshell/README.md#layout). Usa un atajo de
+    *Shortcuts* que se crea a mano, en el paso 5 de
+    [Install](os/macos/sketchybar/README.md#install), porque macOS no tiene un comando para
+    cambiar un *Focus*.
+  - La [cápsula de estado](os/macos/sketchybar/items/status/status.lua) sigue agrupando
+    volumen, red, No molestar y Homebrew, como la barra de referencia. No lleva su indicador
+    de batería, un rayo cuando está enchufada, porque este equipo no tiene batería.
+  - Evidencia: [`dnd`](os/macos/sketchybar/items/dnd/dnd.lua) y su
+    [prueba](os/macos/sketchybar/tests/test-dnd.lua). En la barra en uso, con macOS 15.5, un
+    clic lo activó y otro lo desactivó, y un cambio hecho fuera de la barra se vio en 10
+    segundos o menos.
+
+- [ ] **Probar en uso los clics de red de la SketchyBar que piden la contraseña.**
+  - Alcance: *Flush the DNS cache* y *Renew the DHCP lease*, en el
+    [menú de red](os/macos/sketchybar/README.md#network-menu). Los demás clics de
+    [Checking the Clicks](os/macos/sketchybar/README.md#checking-the-clicks) ya se probaron en
+    la barra en uso; el de Homebrew, hasta su pedido de confirmación.
+  - Motivo: las [pruebas](os/macos/sketchybar/README.md#use) comprueban el comando que arma
+    cada clic, no su efecto en el sistema. Queda para otra ocasión y no impide integrar la
+    barra.
+  - Cierre: cada acción hecha con un clic en la barra en uso, y lo que falle, corregido.
+
+- [x] **Retirar la configuración anterior de SketchyBar.**
+  - Resultado: se borró `os/macos/old-sketchybar`, una copia para comparar durante el
+    rediseño que ningún perfil enlazaba.
+  - Evidencia: sus archivos siguen en el historial de Git, en la
+    [versión anterior al rediseño](https://github.com/jdfesa/mydotfiles/tree/8bd0beca9779703a648c257e0491585d36742f3f/os/macos/sketchybar).
+
 ## Decisions Required
 
 Las siguientes revisiones no forman parte de una limpieza automática ni del

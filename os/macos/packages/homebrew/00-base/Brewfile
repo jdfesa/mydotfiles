@@ -6,6 +6,7 @@ tap "homebrew/bundle"
 tap "homebrew/services"
 tap "jesseduffield/lazygit"
 tap "FelixKratz/formulae"
+tap "joncrangle/tap"
 
 brew "wget"
 # coreutils includes ls with colors, not needed since I now use eza
@@ -39,4 +40,9 @@ cask "coconutbattery"
 
 brew "jq"
 brew "shellcheck"
+# The bar, with its language, its readings of the system and its icon fonts
 brew "sketchybar"
+brew "lua"
+brew "sketchybar-system-stats"
+cask "font-sketchybar-app-font"
+cask "font-sf-pro"
