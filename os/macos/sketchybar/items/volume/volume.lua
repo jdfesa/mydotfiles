@@ -4,7 +4,9 @@ local popup_width = 150
 local volume_icon = SBAR.add("item", "widgets.volume", {
   position = "right",
   padding_left = 7,
-  icon = { string = ICONS.volume._100 },
+  -- Fixed, so the pill does not change with the level. SketchyBar also cuts
+  -- the last wave otherwise: it leaves out the space before the glyph.
+  icon = { string = ICONS.volume._100, width = 24 },
   label = { drawing = false },
 })
 

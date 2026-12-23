@@ -16,13 +16,13 @@ end
 
 -- Items on the right are added from the right edge, so the first meter added
 -- is the rightmost one.
-local function add_meter(name, width, gap_left, gap_right, with_secondary)
+local function add_meter(name, letter, width, gap_left, gap_right, with_secondary)
   local meter = {}
   meter.graph = SBAR.add("graph", "meter." .. name, width, {
     position = "right",
     padding_left = gap_left,
     padding_right = gap_right,
-    graph = { color = COLORS.magenta, fill_color = COLORS.with_alpha(COLORS.magenta, 0.3), line_width = 1 },
+    graph = { color = COLORS.magenta },
     background = {
       drawing = true,
       color = COLORS.transparent,
@@ -30,6 +30,8 @@ local function add_meter(name, width, gap_left, gap_right, with_secondary)
       corner_radius = 0,
       border_width = 1,
       border_color = COLORS.frame,
+      -- SketchyBar draws a graph 1 pt to the right of its background.
+      x_offset = 1,
     },
     icon = { drawing = false },
     label = { drawing = false },
@@ -43,28 +45,35 @@ local function add_meter(name, width, gap_left, gap_right, with_secondary)
       position = "right",
       width = 0,
       padding_right = overlay,
-      graph = { color = COLORS.blue, fill_color = COLORS.with_alpha(COLORS.blue, 0.3), line_width = 1 },
+      graph = { color = COLORS.blue },
+      -- As high as the frame; without a background it takes the whole bar.
+      background = { drawing = true, color = COLORS.transparent, height = UI.BOX_HEIGHT },
       icon = { drawing = false },
       label = { drawing = false },
     })
   end
 
-  local function text(line, y_offset)
+  local function text(line, y_offset, icon)
     return SBAR.add("item", "meter." .. name .. "." .. line, {
       position = "right",
       width = 0,
       padding_right = overlay,
-      icon = { drawing = false },
+      icon = {
+        drawing = icon ~= nil,
+        string = icon,
+        font = { size = UI.STACKED_SIZE },
+        -- Narrower than a space, which is as wide as a letter in this font.
+        padding_right = 2,
+        y_offset = y_offset,
+      },
       label = {
         font = { size = UI.STACKED_SIZE },
-        width = width,
-        align = "right",
         padding_right = 2,
         y_offset = y_offset,
       },
     })
   end
-  meter.title = text("title", 6)
+  meter.title = text("title", 6, letter)
   meter.usage = text("usage", -6)
 
   meter.unit = "%"
@@ -85,8 +94,10 @@ local function add_meter(name, width, gap_left, gap_right, with_secondary)
     self.usage:set({ label = { string = math.floor(value + 0.5) .. self.unit, color = level(value, 50, 85) } })
   end
 
-  function meter:title_text(string, color)
-    self.title:set({ label = { string = string, color = color or COLORS.text } })
+  --- The value beside the letter: a temperature, or the swap in use.
+  function meter:detail(string, color)
+    color = color or COLORS.text
+    self.title:set({ icon = { color = color }, label = { string = string, color = color } })
   end
 
   -- Each part of the meter takes the clicks on the part it covers.
@@ -107,15 +118,13 @@ local function add_meter(name, width, gap_left, gap_right, with_secondary)
 end
 
 -- The disk meter only holds "D" and two digits, so it is narrower.
-local cpu = add_meter("cpu", 36, UI.ITEM_GAP, UI.ITEM_GAP, false)
-local ram = add_meter("ram", 36, UI.ITEM_GAP, 0, true)
-local gpu = add_meter("gpu", 36, UI.ITEM_GAP, 0, false)
-local disk = add_meter("disk", 24, UI.ITEM_GAP, 0, false)
-disk:title_text("D")
+local cpu = add_meter("cpu", "C", 36, UI.ITEM_GAP, UI.ITEM_GAP, false)
+local ram = add_meter("ram", "R", 36, UI.ITEM_GAP, 0, true)
+local gpu = add_meter("gpu", "G", 36, UI.ITEM_GAP, 0, false)
+local disk = add_meter("disk", "D", 24, UI.ITEM_GAP, 0, false)
 disk.unit = ""
-cpu:title_text("C")
-gpu:title_text("G")
-ram:title_text("R")
+-- No value beside its letter, which goes right over the digits.
+disk.title:set({ icon = { drawing = false }, label = { string = "D" } })
 
 -- CPU, RAM and swap come from stats_provider (init.lua) every 2 s.
 cpu.graph:subscribe("system_stats", function(env)
@@ -123,10 +132,10 @@ cpu.graph:subscribe("system_stats", function(env)
   local temperature = tonumber(env.CPU_TEMP)
   if temperature then
     cpu.temperature = temperature
-    cpu:title_text("C " .. math.floor(temperature + 0.5) .. "°", level(temperature, 70, 90))
+    cpu:detail(math.floor(temperature + 0.5) .. "°", level(temperature, 70, 90))
   end
   ram:push(env.RAM_USAGE, env.SWP_USAGE)
-  ram:title_text("R " .. math.floor((tonumber(env.SWP_USED) or 0) + 0.5) .. "G")
+  ram:detail(math.floor((tonumber(env.SWP_USED) or 0) + 0.5) .. "G")
 end)
 
 -- The Radeon driver publishes its usage and temperature in the I/O Registry.
@@ -142,7 +151,7 @@ gpu.graph:subscribe({ "routine", "forced" }, function()
       gpu:push(usage)
     end
     if temperature then
-      gpu:title_text("G " .. temperature .. "°", level(temperature, 70, 90))
+      gpu:detail(temperature .. "°", level(temperature, 70, 90))
     end
   end)
 end)
@@ -153,7 +162,10 @@ disk.graph:subscribe({ "routine", "forced" }, function()
   SBAR.exec("/bin/df -k /System/Volumes/Data | awk 'NR == 2 { print $5 + 0 }'", function(result)
     local used = tonumber(tostring(result):match("%d+"))
     if used then
-      disk:push(used)
+      -- It hardly changes between two readings, so the first one fills the graph.
+      for _ = 1, disk.value and 1 or 24 do
+        disk:push(used)
+      end
     end
   end)
 end)
