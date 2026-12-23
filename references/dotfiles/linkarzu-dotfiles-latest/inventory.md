@@ -27,7 +27,8 @@ probablemente fue importado o adaptado y que necesita una decision consciente.
 | Area local | Clasificacion | Motivo |
 |---|---|---|
 | `shared/nvim/` | `reference-only` para Neobean | Neobean aporta ideas, pero LazyVim es la base oficial y su boilerplate no debe atribuirse a Linkarzu |
-| AeroSpace, Hammerspoon y Sketchybar | Influencia no confirmada | La configuracion actual tiene poca o ninguna coincidencia directa con la revision auditada |
+| `os/macos/sketchybar/` | Diseno reproducido | La disposicion, los tamanos y los glifos siguen la barra del upstream; el codigo es propio porque la fuente no declara licencia |
+| AeroSpace y Hammerspoon | Influencia no confirmada | La configuracion actual tiene poca o ninguna coincidencia directa con la revision auditada |
 | Starship y Zsh | Influencia no confirmada | La similitud actual es insuficiente para afirmar una derivacion concreta |
 
 ## Foreign Session Inventory

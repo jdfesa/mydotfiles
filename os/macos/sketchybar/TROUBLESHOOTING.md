@@ -9,7 +9,7 @@ Si el proceso todavía usa letras, la ausencia de `space.1` no demuestra un fall
 la [migración controlada](../aerospace/WORKSPACES.md#migration-and-verification) sigue pendiente.
 
 Registro de problemas encontrados en producción y sus soluciones confirmadas.
-Para problemas genéricos de instalación, ver el [README](README.md#-troubleshooting-solución-de-problemas).
+Para problemas genéricos de instalación, ver el [README](README.md#common-problems).
 
 ---
 
@@ -289,18 +289,6 @@ La prueba de Python también ejecuta el checker como un proceso independiente,
 con un prefijo de Homebrew temporal. Aumenta cada log de prueba por separado
 y verifica que ambos disparen el aviso sin modificar los archivos.
 
-### Known Log Messages
-
-Si el log contiene muchas líneas como esta:
-
-```text
-[i] sketchybar: [?] Regex: No match found for regex '/brew.package\..*/'
-```
-
-el ruido viene del módulo de Brew intentando borrar ítems `brew.package.*` aunque no existan.
-
-También se detectó ruido desde el módulo de música cuando `media-control get` devolvía `null`, generando errores repetidos sobre `music.anchor` y artwork ausente.
-
 ### Missing Front-App Icons
 
 Si aparecen avisos `Image: Invalid application name` al cambiar de app,
@@ -333,15 +321,19 @@ Después de aplicar el cambio de forma controlada, abre un seguimiento con
 avisos de ese tipo. Esto no borra el log existente ni lo rota, y no corrige
 avisos de ítems duplicados.
 
-### Causas observadas
-
-1. El módulo `brew` ejecutaba `brew update && brew outdated` y dejaba que parte del output terminara en el log de Sketchybar.
-2. `SBAR.remove("/brew.package\\..*/")` generaba una línea de log cada vez que no había ítems que coincidieran con ese regex.
-3. El módulo `music` consultaba `media-control` cada segundo. Si no había reproducción activa o `media-control` respondía `null`, el módulo intentaba pintar valores inválidos y ensuciaba el log.
-
 ### Solución aplicada
 
-1. Vaciar el log gigante sin borrar el archivo:
+1. Buscar qué mensaje se repite:
+
+```bash
+tail -n 4000 /usr/local/var/log/sketchybar/sketchybar.out.log | sort | uniq -c | sort -rn | head
+```
+
+2. Corregir el módulo que lo escribe o apagarlo en `MODULES`, en
+   [`settings.lua`](settings.lua). Un comando que escribe su progreso, como
+   `brew update`, va con la salida a `/dev/null`.
+
+3. Vaciar los logs sin borrar los archivos:
 
 ```bash
 truncate -s 0 /usr/local/var/log/sketchybar/sketchybar.out.log
@@ -350,35 +342,10 @@ truncate -s 0 /usr/local/var/log/sketchybar/sketchybar.err.log
 
 No usar `rm` para esto: mantener el archivo evita problemas con el `LaunchAgent` que ya tiene esa ruta abierta.
 
-2. Desactivar módulos ruidosos o de bajo valor:
-
-```lua
--- settings.lua
-music = { enable = false },
-```
-
-3. En el módulo Brew, silenciar `brew update` / `brew outdated` y evitar llamar a `SBAR.remove(...)` si antes no se renderizaron paquetes:
-
-```lua
-local rendered_package_count = 0
-
-local function render_popup(outdated)
-  if rendered_package_count > 0 then
-    SBAR.remove("/brew.package\\..*/")
-    rendered_package_count = 0
-  end
-  ...
-end
-
-SBAR.exec("/bin/zsh -lc '/usr/local/bin/brew update >/dev/null 2>&1 && /usr/local/bin/brew outdated 2>/dev/null'", function(outdated)
-  ...
-end)
-```
-
-4. Recargar solo Sketchybar para probar:
+4. Reiniciar solo la barra:
 
 ```bash
-sketchybar --reload
+launchctl kickstart -k gui/$(id -u)/homebrew.mxcl.sketchybar
 ```
 
 **No tocar AeroSpace para este problema.** No agregar hooks de reload en `aerospace.toml`.
@@ -393,6 +360,26 @@ tail -n 40 /usr/local/var/log/sketchybar/sketchybar.out.log
 ```
 
 El resultado esperado es que los logs queden en `0B` o unos pocos KB y no vuelvan a crecer con el mismo patrón repetitivo.
+
+---
+
+## The Bar Disappears on a Click
+
+**Síntoma**: al abrir un menú o un panel la barra desaparece y vuelve un segundo después.
+SketchyBar se cerró y `launchd` lo inició de nuevo.
+
+**Causa conocida**: un ítem con relleno negativo (`padding_left` o `padding_right`) dentro de
+un popup. Fuera de un popup el relleno negativo es válido; así se superponen el texto y el
+gráfico de los medidores.
+
+**Verificación**: hay un informe nuevo en la carpeta de diagnósticos.
+
+```bash
+ls -t ~/Library/Logs/DiagnosticReports | grep -i sketchybar | head -3
+```
+
+Un panel que necesita superponer contenido se dibuja como imagen con
+[`helpers/panel.lua`](helpers/panel.lua).
 
 ---
 
