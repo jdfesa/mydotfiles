@@ -31,7 +31,7 @@ local function months_from_now(months)
 end
 -- A click at this place of the content, 280 points wide with a margin of 12.
 local function click(x)
-  bar.send("clock.panel.band", "mouse.clicked", { PERCENTAGE = tostring((x + 12) * 100 // 304) })
+  bar.send("clock.panel.strip", "mouse.clicked", { PERCENTAGE = tostring((x + 12) * 100 // 304) })
 end
 toggle()
 assert(month_in_view() == months_from_now(0), month_in_view())

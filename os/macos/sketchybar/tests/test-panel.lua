@@ -21,13 +21,14 @@ local function shown()
 end
 local clicked
 local panel = PANEL.new(host, "cpu", 14, function(panel)
+  panel:clickable(28)
   panel:text(0, "a\nEND\nb", COLORS.dim, { bold = true })
   panel:next()
   panel:squares(0, 50, 4)
   panel:next()
   panel:graph({ 9, 9, 9, 0, 0.1, 50, 100 }, 2, 100)
   panel:graph({ 1, 2 }, 2, nil, true)
-end, { band = { y = 17, height = 28, click = function(x) clicked = x end } })
+end, "center", function(x) clicked = x end)
 
 panel:draw()
 assert(#draws == 0, "a closed panel is not drawn")
@@ -49,9 +50,9 @@ draws[1].callback("", 0)
 assert(shown())
 -- The items of the popup are as high as the picture.
 local function item_height(name) return bar.items["meter.cpu.panel." .. name].state.background.height end
-assert(item_height("top") + item_height("band") + item_height("rest") == tonumber(height))
--- A click in the band comes as a place in the content: 38 points, less the margin.
-bar.send("meter.cpu.panel.band", "mouse.clicked", { PERCENTAGE = "50" })
+assert(item_height("top") + item_height("strip") + item_height("rest") == tonumber(height))
+-- A click in the strip comes as a place in the content: 38 points, less the margin.
+bar.send("meter.cpu.panel.strip", "mouse.clicked", { PERCENTAGE = "50" })
 assert(clicked == 7)
 
 -- A drawing that ends after closing the panel does not open it again.

@@ -41,6 +41,7 @@ function M.attach(host)
     -- Text in the middle of a cell.
     local middle = { align = "c", y = (ROW - PANEL.LINE) // 2 }
 
+    self:clickable(ROW)
     for _, arrow in ipairs(ARROWS) do
       self:text(arrow.x + ARROW // 2, arrow.icon, COLORS.text, { align = "c", size = 16, y = 3 })
     end
@@ -64,21 +65,14 @@ function M.attach(host)
       self:text(x + CELL // 2, day.day, is_today and COLORS.base or day.month == shown.month and COLORS.text or COLORS.frame, middle)
     end
     self:next(ROW)
-  end, {
-    align = "right",
-    band = {
-      y = PANEL.LINE,
-      height = ROW,
-      click = function(x)
-        for _, arrow in ipairs(ARROWS) do
-          if x >= arrow.x and x < arrow.x + ARROW then
-            offset = offset + arrow.months
-            panel:draw()
-          end
-        end
-      end,
-    },
-  })
+  end, "right", function(x)
+    for _, arrow in ipairs(ARROWS) do
+      if x >= arrow.x and x < arrow.x + ARROW then
+        offset = offset + arrow.months
+        panel:draw()
+      end
+    end
+  end)
   return function()
     offset = 0
     panel:toggle()

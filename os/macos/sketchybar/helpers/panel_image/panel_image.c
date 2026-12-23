@@ -62,7 +62,9 @@ static void draw_text(double x, double y, char align, double size, const char *s
   CFDictionaryRef attributes = CFDictionaryCreate(NULL, keys, values, 3, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
   CTLineRef line = CTLineCreateWithAttributedString(CFAttributedStringCreate(NULL, text, attributes));
   double width = CTLineGetTypographicBounds(line, NULL, NULL, NULL);
-  if (align != 'l') x -= align == 'c' ? width / 2 : width;
+  // An icon can be wider than its character: center what shows of it.
+  if (align == 'c' && (*string & 0x80)) x -= CGRectGetMidX(CTLineGetBoundsWithOptions(line, kCTLineBoundsUseGlyphPathBounds));
+  else if (align != 'l') x -= align == 'c' ? width / 2 : width;
   set_color(color, 1);
   CGContextSetTextPosition(canvas, round(x), y + round(CTFontGetAscent(font)));
   CTLineDraw(line, canvas);
