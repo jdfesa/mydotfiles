@@ -93,3 +93,5 @@ fi
 if command -v zoxide >/dev/null 2>&1; then
   eval "$(zoxide init zsh)"
 fi
+export PATH="/Users/jd/.config/herd-lite/bin:$PATH"
+export PHP_INI_SCAN_DIR="/Users/jd/.config/herd-lite/bin:$PHP_INI_SCAN_DIR"
