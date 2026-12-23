@@ -44,10 +44,11 @@ SketchyBar no recibe ese evento.
 
 ### Meters
 
-Los recuadros de GPU, RAM y CPU muestran poco más del último minuto, y el del disco, los
-últimos 24. El área violeta es el uso y la azul, la swap en RAM. `G`, `R` y `C` agregan la temperatura de la GPU, la swap usada y la
-temperatura de la CPU. El uso pasa a amarillo desde el 50 % y a rojo desde el 85 %; la
-temperatura, desde 70° y 90°.
+Cada recuadro muestra el uso en porcentaje y su gráfico: poco más del último minuto en GPU,
+RAM y CPU, y los últimos 36 minutos en el disco. El área violeta es el uso y la azul, la swap
+en RAM. `G`, `R` y `C` agregan la temperatura de la GPU, la swap usada y la temperatura de la
+CPU. El uso pasa a amarillo desde el 50 % y a rojo desde el 85 %; la temperatura, desde 70° y
+90°.
 
 Los [paneles](items/meters/panels.lua) tienen el contenido de los de Debian, con lo que
 macOS informa sin permisos de administrador:

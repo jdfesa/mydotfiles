@@ -6,6 +6,8 @@ local POPUP = require("helpers.popup")
 
 -- Readings kept for the graph of a panel.
 local HISTORY = 120
+-- Width of a meter: it fits "100%". Its graph has one reading per point.
+local WIDTH = 36
 
 local M = {}
 
@@ -27,9 +29,9 @@ end
 
 -- Items on the right are added from the right edge, so the first meter added
 -- is the rightmost one.
-local function add_meter(name, letter, width, gap_left, gap_right, with_secondary)
-  local meter = { history = {}, unit = "%" }
-  meter.graph = SBAR.add("graph", "meter." .. name, width, {
+local function add_meter(name, letter, gap_left, gap_right, with_secondary)
+  local meter = { history = {} }
+  meter.graph = SBAR.add("graph", "meter." .. name, WIDTH, {
     position = "right",
     padding_left = gap_left,
     padding_right = gap_right,
@@ -50,9 +52,9 @@ local function add_meter(name, letter, width, gap_left, gap_right, with_secondar
 
   -- A zero width item does not take space; the negative padding moves it back
   -- over the graph, after the gap on its left.
-  local overlay = -(width + gap_left)
+  local overlay = -(WIDTH + gap_left)
   if with_secondary then
-    meter.secondary = SBAR.add("graph", "meter." .. name .. ".secondary", width, {
+    meter.secondary = SBAR.add("graph", "meter." .. name .. ".secondary", WIDTH, {
       position = "right",
       width = 0,
       padding_right = overlay,
@@ -95,7 +97,7 @@ local function add_meter(name, letter, width, gap_left, gap_right, with_secondar
     if self.secondary then
       self.secondary:push({ (tonumber(secondary) or 0) / 100 })
     end
-    self.usage:set({ label = { string = math.floor(value + 0.5) .. self.unit, color = M.level(value, 50, 85) } })
+    self.usage:set({ label = { string = math.floor(value + 0.5) .. "%", color = M.level(value, 50, 85) } })
   end
 
   --- The value beside the letter: a temperature, or the swap in use.
@@ -128,14 +130,12 @@ local function add_meter(name, letter, width, gap_left, gap_right, with_secondar
   return meter
 end
 
--- The disk meter only holds "D" and two digits, so it is narrower.
-M.cpu = add_meter("cpu", "C", 36, UI.ITEM_GAP, UI.ITEM_GAP, false)
-M.ram = add_meter("ram", "R", 36, UI.ITEM_GAP, 0, true)
-M.gpu = add_meter("gpu", "G", 36, UI.ITEM_GAP, 0, false)
-M.disk = add_meter("disk", "D", 24, UI.ITEM_GAP, 0, false)
+M.cpu = add_meter("cpu", "C", UI.ITEM_GAP, UI.ITEM_GAP, false)
+M.ram = add_meter("ram", "R", UI.ITEM_GAP, 0, true)
+M.gpu = add_meter("gpu", "G", UI.ITEM_GAP, 0, false)
+M.disk = add_meter("disk", "D", UI.ITEM_GAP, 0, false)
 local cpu, ram, gpu, disk = M.cpu, M.ram, M.gpu, M.disk
-disk.unit = ""
--- No value beside its letter, which goes right over the digits.
+-- No value beside its letter, which goes right over the usage.
 disk.title:set({ icon = { drawing = false }, label = { string = "D" } })
 
 -- CPU, RAM and swap come from stats_provider (init.lua) every 2 s.
@@ -178,7 +178,7 @@ disk.graph:subscribe({ "routine", "forced" }, function()
     local percent, used, free = tostring(result):match("(%d+) (%d+) (%d+)")
     if percent then
       -- It hardly changes between two readings, so the first one fills the graph.
-      for _ = 1, disk.value and 1 or 24 do
+      for _ = 1, disk.value and 1 or WIDTH do
         disk:push(percent)
       end
       disk.used, disk.free = used * 1024, free * 1024
