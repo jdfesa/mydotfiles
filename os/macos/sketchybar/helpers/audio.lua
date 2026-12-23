@@ -1,9 +1,10 @@
 -- The default sound devices: their level, their mute and the menu to choose
--- others. audio_watch triggers audio_change with the name, level and mute of the
--- input (INPUT, INPUT_VOLUME, INPUT_MUTED) and of the output (OUTPUT...) at the
--- start and on every change, whoever makes it.
+-- others. helpers/audio triggers audio_change with the name, level and mute of
+-- the input (INPUT, INPUT_VOLUME, INPUT_MUTED) and of the output (OUTPUT...) at
+-- the start and on every change, whoever makes it.
 local POPUP = require("helpers.popup")
 
+local AUDIO = '"$CONFIG_DIR/helpers/audio/bin/audio" '
 -- SketchyBar starts without the shell PATH.
 local SWITCH = "/usr/local/bin/SwitchAudioSource"
 local STEP = 5
@@ -12,7 +13,7 @@ local MENU_WIDTH, LEVEL_WIDTH = 260, 220
 SBAR.add("event", "audio_change")
 -- Once the items exist: nobody would get the first event.
 SBAR.delay(0, function()
-  SBAR.exec('exec "$CONFIG_DIR/helpers/audio_watch/bin/audio_watch" sketchybar')
+  SBAR.exec("exec " .. AUDIO .. "watch sketchybar")
 end)
 
 local Control = {}
@@ -83,22 +84,22 @@ function Control:set_level(level)
   if level then
     -- Two steps of the wheel can come before the first one is done.
     self.level = math.max(0, math.min(100, level))
-    SBAR.exec(("osascript -e 'set volume %s volume %d'"):format(self.direction, self.level))
+    SBAR.exec(("%slevel %s %d"):format(AUDIO, self.direction, self.level))
   end
 end
 
---- @param state "mute" | "unmute" | "toggle"
+--- @param state "on" | "off" | "toggle"
 --- shortcut: nothing happens on a device without a mute control; set its level
 --- to 0 and back if one of them needs it.
 function Control:mute(state)
-  SBAR.exec(("%s -t %s -m %s"):format(SWITCH, self.direction, state))
+  SBAR.exec(("%smute %s %s"):format(AUDIO, self.direction, state))
 end
 
 --- Mutes the device the first time the bar starts after a boot, which empties
 --- /tmp. Reloading the bar keeps the state, or it would cut a call.
 function Control:start_muted()
-  SBAR.exec(('mark="/tmp/sketchybar_muted_%s_$(id -u)"; [ -e "$mark" ] || { %s -t %s -m mute && touch "$mark"; }')
-    :format(self.direction, SWITCH, self.direction))
+  SBAR.exec(('mark="/tmp/sketchybar_muted_%s_$(id -u)"; [ -e "$mark" ] || { %smute %s on && touch "$mark"; }')
+    :format(self.direction, AUDIO, self.direction))
 end
 
 --- Shows the level for a moment, unless the menu is open.

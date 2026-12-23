@@ -1,13 +1,17 @@
-// Tells the bar about the sound devices: triggers the audio_change event with
-// the name, level and mute of the default input and output, at the start and on
-// every change. No command of macOS reads the mute of an input.
-// Usage: audio_watch <sketchybar>
+// The default sound devices, for the bar:
+//   audio watch <sketchybar>                  triggers audio_change with the name,
+//                                             level and mute of both, at the start
+//                                             and on every change
+//   audio level input|output <0-100>
+//   audio mute input|output on|off|toggle
+// No command of macOS reads the mute of an input, and "set volume" takes it off.
 #include <AudioToolbox/AudioToolbox.h>
 #include <CoreAudio/CoreAudio.h>
 #include <math.h>
 #include <signal.h>
 #include <spawn.h>
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
 
@@ -25,6 +29,11 @@ static struct direction {
 static bool get(AudioObjectID object, AudioObjectPropertySelector selector, AudioObjectPropertyScope scope, void *value, UInt32 size) {
   AudioObjectPropertyAddress address = {selector, scope, kAudioObjectPropertyElementMain};
   return AudioObjectHasProperty(object, &address) && AudioObjectGetPropertyData(object, &address, 0, NULL, &size, value) == noErr;
+}
+
+static bool set(AudioObjectID object, AudioObjectPropertySelector selector, AudioObjectPropertyScope scope, const void *value, UInt32 size) {
+  AudioObjectPropertyAddress address = {selector, scope, kAudioObjectPropertyElementMain};
+  return AudioObjectHasProperty(object, &address) && AudioObjectSetPropertyData(object, &address, 0, NULL, size, value) == noErr;
 }
 
 static void listen_to(AudioObjectID object, AudioObjectPropertySelector selector, AudioObjectPropertyScope scope, bool on) {
@@ -78,9 +87,7 @@ static void report(void) {
   posix_spawnp(&(pid_t){0}, sketchybar, NULL, NULL, arguments, environ);
 }
 
-int main(int argc, char **argv) {
-  if (argc != 2) return fprintf(stderr, "usage: audio_watch <sketchybar>\n"), 2;
-  sketchybar = argv[1];
+static void watch(void) {
   // SbarLua gives what it starts one minute to end.
   alarm(0);
   signal(SIGCHLD, SIG_IGN);
@@ -104,4 +111,28 @@ int main(int argc, char **argv) {
   dispatch_source_set_event_handler(bar, ^{ _exit(0); });
   dispatch_resume(bar);
   dispatch_main();
+}
+
+int main(int argc, char **argv) {
+  if (argc == 3 && !strcmp(argv[1], "watch")) {
+    sketchybar = argv[2];
+    watch();
+  }
+  if (argc != 4 || (strcmp(argv[2], "input") && strcmp(argv[2], "output")))
+    return fprintf(stderr, "usage: audio watch <sketchybar> | level input|output <0-100> | mute input|output on|off|toggle\n"), 2;
+
+  struct direction *d = strcmp(argv[2], "input") ? &output : &input;
+  get(kAudioObjectSystemObject, d->default_device, kAudioObjectPropertyScopeGlobal, &d->device, sizeof d->device);
+  bool done = false;
+  if (!strcmp(argv[1], "level")) {
+    Float32 level = fmin(fmax(atof(argv[3]), 0), 100) / 100;
+    done = set(d->device, kAudioHardwareServiceDeviceProperty_VirtualMainVolume, d->scope, &level, sizeof level);
+  } else if (!strcmp(argv[1], "mute")) {
+    UInt32 muted = 0;
+    get(d->device, kAudioDevicePropertyMute, d->scope, &muted, sizeof muted);
+    muted = strcmp(argv[3], "toggle") ? !strcmp(argv[3], "on") : !muted;
+    done = set(d->device, kAudioDevicePropertyMute, d->scope, &muted, sizeof muted);
+  }
+  if (!done) return fprintf(stderr, "audio: the %s did not take the %s\n", argv[2], argv[1]), 1;
+  return 0;
 }

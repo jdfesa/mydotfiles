@@ -11,11 +11,11 @@ require("items.volume.volume")
 -- The microphone starts muted, but only the first time after a boot.
 local start = bar.last_command().command
 for _, command in ipairs(bar.commands) do
-  start = command.command:find("-m mute", 1, true) and command.command or start
+  start = command.command:find("mute input on", 1, true) and command.command or start
 end
-assert(start:find('[ -e "$mark" ] || {', 1, true) and start:find("-t input -m mute", 1, true))
+assert(start:find('[ -e "$mark" ] || {', 1, true) and start:find("mute input on", 1, true))
 bar.wait()
-assert(bar.last_command().command:find("audio_watch", 1, true))
+assert(bar.last_command().command:find("watch sketchybar", 1, true))
 
 local function audio(changes)
   local env = { INPUT = "HyperX SoloCast", INPUT_VOLUME = "81", INPUT_MUTED = "1", OUTPUT = "USB Adapter", OUTPUT_VOLUME = "57", OUTPUT_MUTED = "0" }
@@ -36,7 +36,7 @@ assert(not open("widgets.volume"), "the first state is not a change")
 -- The name and the icon mute the microphone.
 for _, name in ipairs({ "mic", "mic.top", "mic.bottom" }) do
   bar.send(name, "mouse.clicked", { BUTTON = "left" })
-  assert(table.remove(bar.commands).command:find("-t input -m toggle", 1, true), name)
+  assert(table.remove(bar.commands).command:find("mute input toggle", 1, true), name)
 end
 audio({ INPUT_MUTED = "0", INPUT_VOLUME = "" })
 assert(bar.items["mic.top"].state.label.string == "HyperX-?" and bar.items["mic"].state.icon.color == "blue")
@@ -64,10 +64,10 @@ assert(not open("widgets.volume"))
 audio({ OUTPUT_VOLUME = "92" })
 for _, level in ipairs({ 97, 100, 100 }) do
   bar.send("widgets.volume", "mouse.scrolled", { SCROLL_DELTA = "2" })
-  assert(bar.last_command().command == "osascript -e 'set volume output volume " .. level .. "'")
+  assert(bar.last_command().command:find("level output " .. level .. "$"))
 end
 bar.send("mic", "mouse.scrolled", { SCROLL_DELTA = "-1" })
-assert(bar.last_command().command == "osascript -e 'set volume input volume 76'")
+assert(bar.last_command().command:find("level input 76$"))
 bar.wait()
 
 -- One click shows the level; two, mute.
@@ -75,7 +75,7 @@ local before = #bar.commands
 bar.send("widgets.volume", "mouse.clicked", { BUTTON = "left" })
 assert(open("widgets.volume") and #bar.commands == before)
 bar.send("widgets.volume", "mouse.clicked", { BUTTON = "left" })
-assert(bar.last_command().command:find("-t output -m toggle", 1, true))
+assert(bar.last_command().command:find("mute output toggle", 1, true))
 
 -- The right button changes the level for the devices, and closes them.
 bar.send("widgets.volume", "mouse.clicked", { BUTTON = "right" })
