@@ -1,12 +1,12 @@
 -- Do Not Disturb: a dim moon, purple and with "DND" while a Focus is on, like
 -- the Debian bar. Click: turns it on or off. Right click: the Focus settings.
--- shortcut: macOS keeps the Focus state in a private file that only exists
--- while a Focus is on; replace this if a release moves or renames it.
+-- shortcut: macOS keeps the Focus that is on in a private file; replace this if
+-- a release moves or renames it.
 local ASSERTIONS = (os.getenv("HOME") or "~") .. "/Library/DoNotDisturb/DB/Assertions.json"
 local QUERY = "/usr/bin/plutil -extract data.0.storeAssertionRecords json -o - '" .. ASSERTIONS .. "' 2>/dev/null | head -c 2"
 -- No command of macOS changes a Focus, but one runs a shortcut that does; the
 -- README explains how to create it. It reads its input to the end: give it none.
-local TOGGLE = "/usr/bin/shortcuts run 'Toggle Do Not Disturb' </dev/null 2>/dev/null"
+local TOGGLE = "/usr/bin/shortcuts run 'Set Focus' </dev/null 2>/dev/null"
 local SETTINGS = "open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'"
 
 local dnd = SBAR.add("item", "dnd", {

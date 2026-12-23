@@ -155,26 +155,25 @@ los ADR.
   - Integración en `main` y despliegue se verifican por separado. No recargar
     procesos ni mover ventanas automáticamente como parte de las pruebas aisladas.
 
-- [ ] **Completar No molestar en la SketchyBar de macOS.**
-  - Alcance: [`dnd`](os/macos/sketchybar/items/dnd/dnd.lua) muestra siempre la luna, gris o
-    violeta, y el clic ejecuta un atajo de *Shortcuts*, como en la
-    [barra de Debian](os/linux/wayland/quickshell/README.md#layout). Falta crear el atajo en
-    este equipo, con el paso 5 de [Install](os/macos/sketchybar/README.md#install), y
-    comprobarlo.
-  - Motivo: macOS no tiene un comando para cambiar un *Focus*, y las
-    [pruebas](os/macos/sketchybar/tests/test-dnd.lua) no cambian el del sistema.
+- [x] **Completar No molestar en la SketchyBar de macOS.**
+  - Resultado: la [luna](os/macos/sketchybar/README.md#do-not-disturb) se ve siempre, gris o
+    violeta, y un clic activa o desactiva No molestar, como en la
+    [barra de Debian](os/linux/wayland/quickshell/README.md#layout). Usa un atajo de
+    *Shortcuts* que se crea a mano, en el paso 5 de
+    [Install](os/macos/sketchybar/README.md#install), porque macOS no tiene un comando para
+    cambiar un *Focus*.
   - La [cápsula de estado](os/macos/sketchybar/items/status/status.lua) sigue agrupando
     volumen, red, No molestar y Homebrew, como la barra de referencia. No lleva su indicador
     de batería, un rayo cuando está enchufada, porque este equipo no tiene batería.
-  - Cierre: en la barra en uso, un clic activa No molestar y otro lo desactiva; la luna
-    refleja también los cambios hechos desde *Control Center* y la cápsula se ve bien en los
-    dos estados. La [captura](os/macos/sketchybar/screenshots/preview_right.png) del README
-    muestra la luna.
+  - Evidencia: [`dnd`](os/macos/sketchybar/items/dnd/dnd.lua) y su
+    [prueba](os/macos/sketchybar/tests/test-dnd.lua). En la barra en uso, con macOS 15.5, un
+    clic lo activó y otro lo desactivó, y un cambio hecho fuera de la barra se vio en 10
+    segundos o menos.
 
 - [ ] **Probar en uso los clics de la SketchyBar que cambian el sistema.**
-  - Alcance: elegir otro dispositivo de audio, silenciar la salida con doble clic, actualizar
-    un paquete de Homebrew, abrir un menú de la aplicación activa, vaciar la caché DNS y
-    renovar la concesión DHCP.
+  - Alcance: vaciar la caché DNS y renovar la concesión DHCP, que piden la contraseña. Los
+    demás clics de [Checking the Clicks](os/macos/sketchybar/README.md#checking-the-clicks)
+    ya se probaron en la barra en uso; el de Homebrew, hasta su pedido de confirmación.
   - Motivo: las [pruebas](os/macos/sketchybar/README.md#use) comprueban el comando que arma
     cada clic, no su efecto en el sistema.
   - Cierre: cada acción hecha con un clic en la barra en uso, y lo que falle, corregido.

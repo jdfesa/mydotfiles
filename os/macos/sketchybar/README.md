@@ -93,8 +93,12 @@ contraseña.
 ### Homebrew
 
 Busca actualizaciones cada media hora. El ícono es verde sin pendientes, amarillo desde
-10, violeta desde 30 y rojo desde 60. Un clic en un paquete lo actualiza en una pestaña de
-Kitty, y *Upgrade all* los actualiza todos. Para refrescar la cuenta desde una terminal:
+10, violeta desde 30 y rojo desde 60. Un clic en un paquete abre su actualización en una
+pestaña de Kitty, donde Homebrew muestra qué va a instalar y pide confirmación. *Upgrade all*
+los actualiza todos. En una Mac con procesador Intel, Homebrew ya no publica binarios y compila
+los paquetes desde el código: una actualización puede tardar y sumar dependencias.
+
+Para refrescar la cuenta desde una terminal:
 
 ```bash
 sketchybar --trigger brew_update
@@ -140,10 +144,12 @@ de macOS lo mueve, la luna queda siempre gris.
    ```bash
    brew tap FelixKratz/formulae
    brew tap joncrangle/tap
+   brew trust --formula felixkratz/formulae/sketchybar joncrangle/tap/sketchybar-system-stats
    brew install sketchybar sketchybar-system-stats lua switchaudio-osx
    brew install --cask font-meslo-lg-nerd-font font-sketchybar-app-font font-sf-pro
    ```
 
+   Homebrew ignora las fórmulas de otros taps hasta que se confía en ellas con `brew trust`.
    Los helpers en C se compilan al iniciar la barra y necesitan las herramientas de línea
    de comandos de Xcode (`xcode-select --install`).
 
@@ -166,12 +172,19 @@ de macOS lo mueve, la luna queda siempre gris.
 4. En *System Settings* → *Privacy & Security* → *Accessibility*, habilita `sketchybar`. Lo
    necesitan el menú Apple y los menús de la aplicación activa.
 
-5. Para el clic de No molestar, crea un atajo en la aplicación *Shortcuts*: `+`, acción *Set
-   Focus*, *Toggle* en lugar de *Turn*, y *Do Not Disturb*. Tiene que llamarse
-   `Toggle Do Not Disturb`. Este comando lo activa y, repetido, lo desactiva:
+5. Para el clic de No molestar, crea un atajo en *Shortcuts*, que viene con macOS y se abre
+   con `open -a Shortcuts`:
+
+   1. Abre un atajo nuevo con el botón `+`.
+   2. En la lista de la derecha, elige *Controls* y haz doble clic en *Set Focus*.
+   3. En la acción *Turn Do Not Disturb Off*, haz clic en *Turn* y elige *Toggle*.
+   4. Cierra la ventana. El atajo se guarda como `Set Focus`, que es el nombre que usa la
+      barra.
+
+   Este comando activa No molestar y, repetido, lo desactiva:
 
    ```bash
-   shortcuts run 'Toggle Do Not Disturb' </dev/null
+   shortcuts run 'Set Focus' </dev/null
    ```
 
 ## Structure
@@ -251,6 +264,21 @@ for test in os/macos/sketchybar/tests/test-*.lua; do lua "$test"; done
 for test in os/macos/sketchybar/tests/test-*.py; do python3 "$test"; done
 ```
 
+### Checking the Clicks
+
+Las pruebas comprueban el comando de cada clic, no su efecto. Después de instalar la barra o
+de actualizar macOS, estos clics se prueban en la barra en uso:
+
+| Clic | Resultado |
+|---|---|
+| en la luna, dos veces | No molestar se activa, con la luna violeta y `DND`, y se desactiva |
+| doble en el volumen, dos veces | la salida se silencia, con el ícono en rojo, y vuelve a sonar |
+| derecho en el volumen, y otra salida | cambia la salida; el mismo menú devuelve la anterior |
+| en la aplicación activa, y *Edit* | se abre ese menú, donde lo muestra macOS |
+| en Homebrew, y un paquete | una pestaña de Kitty muestra el cambio y pide confirmación; con `n` no instala nada |
+| en la red, y *Flush the DNS cache* | una pestaña de Kitty pide la contraseña y termina en `Done` |
+| en la red, y *Renew the DHCP lease* | igual; la conexión puede cortarse un momento |
+
 ## Common Problems
 
 | Síntoma | Qué revisar |
@@ -259,7 +287,7 @@ for test in os/macos/sketchybar/tests/test-*.py; do python3 "$test"; done
 | La barra queda vacía o hay un error de Lua | que exista `~/.local/share/sketchybar_lua/sketchybar.so` |
 | Un panel no abre | `helpers/panel_image/bin/panel_image`: si falta, ejecutar `make` en `helpers/` |
 | El menú de la aplicación solo ofrece *Allow Accessibility…* | el permiso del paso 4 de [Install](#install) |
-| Un clic en la luna abre los ajustes de *Focus* | que `shortcuts list` muestre el atajo del paso 5 de [Install](#install), con ese nombre |
+| Un clic en la luna abre los ajustes de *Focus* | que `shortcuts list` muestre `Set Focus`, el atajo del paso 5 de [Install](#install) |
 | La luna sigue gris con No molestar activo | que `sketchybar` tenga *Full Disk Access*, en *Privacy & Security*: macOS protege la carpeta `~/Library/DoNotDisturb` |
 | Faltan los workspaces | que AeroSpace responda a `aerospace list-workspaces --all`, y el [procedimiento de rescate](TROUBLESHOOTING.md#rescate-solo-aparece-la-app-actual-y-faltan-los-workspaces) |
 | No aparece `[S]` o `[R]` | que `aerospace.toml` llame a [`update_mode_indicator.sh`](../aerospace/scripts/update_mode_indicator.sh) |

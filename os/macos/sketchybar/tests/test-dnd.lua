@@ -18,7 +18,7 @@ for result, on in pairs({
   ["[{"] = true,
   ["[]"] = false,
   [""] = false,
-  ["/U"] = false, -- "/Users/…: file does not exist", from plutil
+  ["/U"] = false, -- an error of plutil, "/Users/…": no file or no records in it
 }) do
   bar.send("dnd", "routine")
   bar.last_command().callback(result, 0)
@@ -28,7 +28,7 @@ end
 -- A click changes it and asks for the state once that ends.
 bar.send("dnd", "mouse.clicked", { BUTTON = "left" })
 local click = bar.last_command()
-assert(click.command:find("shortcuts run 'Toggle Do Not Disturb' </dev/null", 1, true))
+assert(click.command:find("shortcuts run 'Set Focus' </dev/null", 1, true))
 assert(click.command:find("|| open .*Focus%-Settings"), "without the shortcut, the settings")
 click.callback("", 0)
 assert(bar.last_command().command:find("Assertions.json", 1, true))

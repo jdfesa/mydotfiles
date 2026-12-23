@@ -222,7 +222,8 @@ que macOS solicite, especialmente AeroSpace y Hammerspoon.
 
 - Sketchybar: consultar
   [`os/macos/sketchybar/README.md`](../os/macos/sketchybar/README.md) si faltan
-  fuentes o SbarLua.
+  fuentes o SbarLua. El clic de No molestar necesita un atajo que se crea a mano, en
+  el paso 5 de su [instalación](../os/macos/sketchybar/README.md#install).
 - Hammerspoon: consultar
   [`os/macos/hammerspoon/README.md`](../os/macos/hammerspoon/README.md) para
   permisos y GoMaCal.
