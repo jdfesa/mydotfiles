@@ -17,7 +17,7 @@ local order = {
   { "front_app", "items.front_app.front_app" },
   { "microphone", "items.microphone.microphone" },
   { "network_speed", "items.network_speed.network_speed" },
-  { "countdown", "items.countdown.countdown" },
+  { "timer", "items.timer.timer" },
 
   { "clock", "items.clock.clock" },
   { "weather", "items.weather.weather" },

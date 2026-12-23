@@ -68,7 +68,7 @@ MODULES = {
   front_app = { enable = true },
   microphone = { enable = true },
   network_speed = { enable = true },
-  countdown = { enable = true },
+  timer = { enable = true },
   -- Right, from the right edge.
   clock = { enable = true },
   weather = { enable = true },
