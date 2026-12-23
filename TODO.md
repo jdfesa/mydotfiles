@@ -155,6 +155,38 @@ los ADR.
   - Integración en `main` y despliegue se verifican por separado. No recargar
     procesos ni mover ventanas automáticamente como parte de las pruebas aisladas.
 
+- [ ] **Completar No molestar en la SketchyBar de macOS.**
+  - Alcance: [`dnd`](os/macos/sketchybar/items/dnd/dnd.lua) muestra una luna solo con un
+    modo de *Focus* activo, y el clic abre sus ajustes. Falta que la luna se vea siempre,
+    apagada o encendida, y que un clic lo active o desactive, como en la
+    [barra de Debian](os/linux/wayland/quickshell/README.md#layout).
+  - Motivo: macOS no tiene un comando para cambiar un *Focus*. La opción prevista es un
+    atajo de *Shortcuts* con la acción *Set Focus*, que se crea una vez a mano y se ejecuta
+    con `shortcuts run`.
+  - La [cápsula de estado](os/macos/sketchybar/items/status/status.lua) sigue agrupando
+    volumen, red, No molestar y Homebrew, como la barra de referencia. No lleva su indicador
+    de batería, un rayo cuando está enchufada, porque este equipo no tiene batería.
+  - Cierre: en la barra en uso, un clic activa No molestar y otro lo desactiva; la luna
+    refleja también los cambios hechos desde *Control Center* y la cápsula se ve bien en los
+    dos estados. El [README](os/macos/sketchybar/README.md#do-not-disturb) explica cómo crear
+    el atajo.
+
+- [ ] **Probar en uso los clics de la SketchyBar que cambian el sistema.**
+  - Alcance: elegir otro dispositivo de audio, silenciar la salida con doble clic, actualizar
+    un paquete de Homebrew, abrir un menú de la aplicación activa, vaciar la caché DNS y
+    renovar la concesión DHCP.
+  - Motivo: las [pruebas](os/macos/sketchybar/README.md#use) comprueban el comando que arma
+    cada clic, no su efecto en el sistema.
+  - Cierre: cada acción hecha con un clic en la barra en uso, y lo que falle, corregido.
+
+- [ ] **Retirar la configuración anterior de SketchyBar.**
+  - Alcance: `os/macos/old-sketchybar`, que se conserva para comparar durante el rediseño.
+    Ningún perfil la enlaza.
+  - Motivo: duplica archivos que ya están en el historial de Git y no debe llegar a `main`.
+  - Cierre: aceptada la barra nueva, borrar la carpeta antes de integrar el
+    [PR #50](https://github.com/jdfesa/mydotfiles/pull/50), que es un borrador hasta
+    entonces, y comprobar los enlaces con `scripts/check-doc-links`.
+
 ## Decisions Required
 
 Las siguientes revisiones no forman parte de una limpieza automática ni del
