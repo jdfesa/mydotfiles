@@ -144,7 +144,9 @@ function Menu:add_item()
   item:subscribe("mouse.clicked", function(env)
     local row = clickable()
     if row then
-      M.close()
+      if not row.keep_open then
+        M.close()
+      end
       if row.click then
         row.click(env)
       end
@@ -169,6 +171,7 @@ end
 ---   checked      the choice in use: green
 ---   command      the shell command, or
 ---   click        the Lua function that a click runs
+---   keep_open    does not close the menu with the click
 --- An empty table draws a line between two sections.
 function Menu:fill(rows, new_width)
   self.rows = rows

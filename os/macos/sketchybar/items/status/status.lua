@@ -1,8 +1,8 @@
 -- Volume, network, Do Not Disturb and brew updates in one pill, like the
 -- reference bar. Items on the right are added from the right edge.
 require("items.brew.brew")
-require("items.status.dnd")
-require("items.status.network")
+require("items.dnd.dnd")
+require("items.network.network")
 require("items.volume.volume")
 
 SBAR.add("bracket", "status", { "widgets.volume", "network", "dnd", "brew" }, {

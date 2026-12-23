@@ -1,5 +1,6 @@
 -- Do Not Disturb: a purple moon with "DND" while it is on, hidden when off,
--- like the reference bar.
+-- like the reference bar. Click: the Focus settings, as no command of macOS
+-- turns it off.
 -- shortcut: macOS keeps the Focus state in a private file that only exists
 -- while a Focus is on; replace this if a release moves or renames it.
 local ASSERTIONS = (os.getenv("HOME") or "~") .. "/Library/DoNotDisturb/DB/Assertions.json"
@@ -14,6 +15,10 @@ local dnd = SBAR.add("item", "dnd", {
   update_freq = 10,
   updates = true,
 })
+
+dnd:subscribe("mouse.clicked", function()
+  SBAR.exec("open 'x-apple.systempreferences:com.apple.Focus-Settings.extension'")
+end)
 
 dnd:subscribe({ "routine", "forced", "system_woke" }, function()
   SBAR.exec(QUERY, function(result)
