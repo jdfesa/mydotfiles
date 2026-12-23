@@ -73,20 +73,6 @@ MODULES = {
   status = { enable = true },
   meters = { enable = true },
   log_warning = { enable = true },
-
-  -- Previous layout, kept off until the redesign is finished.
-  menus = { enable = false },
-  calendar = { enable = false },
-  battery = { enable = false, style = "icon" },
-  wifi = { enable = false },
-  volume = { enable = false },
-  chat = { enable = false },
-  brew = { enable = false },
-  toggle_stats = { enable = false },
-  netspeed = { enable = false },
-  cpu = { enable = false },
-  mem = { enable = false },
-  music = { enable = false },
 }
 
 SPACES = {
@@ -94,19 +80,6 @@ SPACES = {
   ID_STYLE = nil,
   ITEM_PADDING = 12,
 }
-
-MUSIC = {
-  CONTROLLER = "media-control",
-  ALBUM_ART_SIZE = 1280,
-  TITLE_MAX_CHARS = 15,
-  DEFAULT_ARTIST = "Various Artists",
-  DEFAULT_ALBUM = "No Album",
-  DEFAULT_ALBUM_ART_PATH = ITEMS_HOME .. "music/default_albumarts/various_artists_mocha.jpg",
-  POPUP_WIDTH = 80,
-  POPUP_ITEMS = { shuffle = false, repeating = false },
-}
-
-WIFI = { PROXY_APP = "FlClash" }
 
 -- Names for outputs whose hardware name says little: this USB adapter drives
 -- a pair of speakers. Same as outputNames in the Debian bar.

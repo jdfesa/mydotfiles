@@ -3,7 +3,6 @@ SBAR = require("sketchybar")
 LOG = require("helpers.debug_info")
 COLORS = require("themes.init")
 ICONS = require("icons")
-GRAPH_UTILS = require("helpers.graph_utils")
 SBAR.begin_config()
 
 local preset_conf = PRESET_OPTIONS[PRESET] or PRESET_OPTIONS["gnix"]

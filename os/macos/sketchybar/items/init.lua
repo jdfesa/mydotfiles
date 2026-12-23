@@ -13,7 +13,6 @@ end
 -- right edge.
 local order = {
   { "logo", "items.logo.apple" },
-  { "menus", "items.menus.menus" },
   { "spaces", "items.spaces.spaces" },
   { "front_app", "items.front_app.front_app" },
   { "microphone", "items.microphone.microphone" },
@@ -25,19 +24,6 @@ local order = {
   { "status", "items.status.status" },
   { "meters", "items.meters.meters" },
   { "log_warning", "items.log_warning.log_warning" },
-
-  -- Previous layout, off in settings.lua.
-  { "calendar", "items.calendar.calendar" },
-  { "battery", "items.battery.battery" },
-  { "wifi", "items.monitor.wifi" },
-  { "volume", "items.volume.volume" },
-  { "chat", "items.chat.qq_wechat" },
-  { "brew", "items.brew.brew" },
-  { "toggle_stats", "items.toggle_stats.toggle_stats" },
-  { "cpu", "items.monitor.cpu" },
-  { "mem", "items.monitor.mem" },
-  { "netspeed", "items.monitor.netspeed" },
-  { "music", "items.music.music" },
 }
 
 for _, entry in ipairs(order) do
