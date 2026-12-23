@@ -43,6 +43,39 @@ function M.toggle(item, prepare, on_close)
   end
 end
 
+-- Closes a popup of M.flash two seconds from now, if nothing happens before.
+local function close_later()
+  local this, turn = open, {}
+  this.turn = turn
+  SBAR.delay(2, function()
+    if open == this and this.turn == turn and not this.held then
+      M.close()
+    end
+  end)
+end
+
+--- Opens the popup of `item` for two seconds, unless another one is open. Each
+--- call starts the time again.
+function M.flash(item)
+  if not open then
+    M.toggle(item)
+    open.timed = true
+  end
+  if open.item == item and open.timed then
+    close_later()
+  end
+end
+
+--- Keeps a popup of M.flash open while the pointer is over it.
+function M.hold(held)
+  if open and open.timed then
+    open.held = held
+    if not held then
+      close_later()
+    end
+  end
+end
+
 --- Styles the popup of `host`.
 function M.attach(host, align)
   host:set({
@@ -77,7 +110,7 @@ Menu.__index = Menu
 function M.menu(host, align, width)
   M.attach(host, align)
   local menu = setmetatable({ host = host, width = width, items = {}, rows = {} }, Menu)
-  menu:space("top")
+  menu.top = menu:space("top")
   return menu
 end
 
@@ -129,7 +162,7 @@ function Menu:add_item()
   end)
 end
 
---- Sets the rows, each one a table with
+--- Sets the rows, and another width if there is one. A row is a table with
 ---   name, value  the text on the left and, dimmed, on the right
 ---   color        of the name
 ---   title        a heading: dimmed
@@ -137,9 +170,16 @@ end
 ---   command      the shell command, or
 ---   click        the Lua function that a click runs
 --- An empty table draws a line between two sections.
-function Menu:fill(rows)
+function Menu:fill(rows, new_width)
   self.rows = rows
-  if #rows > #self.items then
+  if new_width and new_width ~= self.width then
+    self.width = new_width
+    self.top:set({ width = new_width })
+    if self.bottom then
+      self.bottom:set({ width = new_width })
+    end
+  end
+  if #rows > #self.items or not self.bottom then
     -- The rows go in the order they are added, and this one is the last.
     if self.bottom then
       SBAR.remove(self.bottom.name)

@@ -1,41 +1,37 @@
 -- Input device and level over the output device, like the reference bar: the
--- first word of each name, the input on a bigger line.
+-- first word of each name, the input on a bigger line. Click on any of them:
+-- mute the microphone. Wheel: 5 % per step. Right click: the devices.
+local AUDIO = require("helpers.audio")
 local stack = require("helpers.stack")
 
--- SketchyBar starts without the shell PATH.
-local SWITCH_AUDIO = "/usr/local/bin/SwitchAudioSource"
-local QUERY = SWITCH_AUDIO .. " -c -t input; " .. SWITCH_AUDIO .. " -c -t output; "
-  .. "osascript -e 'input volume of (get volume settings)'"
-
 local mic = SBAR.add("item", "mic", {
-  icon = { string = "\u{f130}", color = COLORS.blue },
+  -- As wide as the muted glyph, so the bar does not move with each click.
+  icon = { string = "\u{f130}", color = COLORS.blue, width = 21, align = "center" },
   label = { drawing = false },
   padding_right = 2,
-  update_freq = 10,
 })
 
 local devices = stack.add("mic", "left", UI.ITEM_GAP,
   { size = UI.SINGLE_SIZE, y = 5, label = { align = "center" } },
   { size = UI.STACKED_SIZE, y = -7, label = { align = "center" } })
 
+local input
+input = AUDIO.control("input", mic, { mic, devices.top, devices.bottom }, function()
+  input:mute("toggle")
+end)
+
 local function first_word(name)
   return name:match("^(%S+)") or name
 end
 
-local function update()
-  SBAR.exec(QUERY, function(result)
-    local input, output, level = tostring(result):match("^([^\n]*)\n([^\n]*)\n([^\n]*)")
-    if not input then
-      return
-    end
-    level = tonumber(level)
-    local color = level == 0 and COLORS.red or COLORS.blue
-    mic:set({ icon = { string = level == 0 and "\u{f131}" or "\u{f130}", color = color } })
-    devices:set(
-      { string = first_word(input) .. "-" .. (level or "?"), color = color },
-      { string = AUDIO_OUTPUT_NAMES[output] or first_word(output), color = COLORS.text }
-    )
-  end)
-end
+mic:subscribe("audio_change", function(env)
+  input:update(env)
+  local color = input.muted and COLORS.red or COLORS.blue
+  mic:set({ icon = { string = input.muted and "\u{f131}" or "\u{f130}", color = color } })
+  devices:set(
+    { string = input.name ~= "" and first_word(input.name) .. "-" .. (input.level or "?") or "No input", color = color },
+    { string = AUDIO_OUTPUT_NAMES[env.OUTPUT] or first_word(env.OUTPUT), color = COLORS.text }
+  )
+end)
 
-mic:subscribe({ "routine", "forced", "system_woke", "volume_change" }, update)
+input:start_muted()

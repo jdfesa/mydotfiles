@@ -3,46 +3,17 @@
 local config_dir = assert(arg[0]:match("^(.*)/tests/[^/]+$"))
 package.path = config_dir .. "/?.lua;" .. package.path
 
-UI = { ITEM_GAP = 5, RADIUS = 9 }
-COLORS = setmetatable({}, { __index = function(_, name) return name end })
+local bar = require("tests.fake_bar")
 ICONS = { brew = "B", brew_check = "ok" }
 
-local items, commands = {}, {}
-local function merge(into, changes)
-  for key, value in pairs(changes) do
-    if type(value) == "table" then
-      into[key] = merge(type(into[key]) == "table" and into[key] or {}, value)
-    else
-      into[key] = value
-    end
-  end
-  return into
-end
-SBAR = {
-  add = function(kind, name, properties)
-    if kind == "event" then return end
-    local item = { name = name, state = merge({}, properties or {}), handlers = {} }
-    function item:set(changes) merge(self.state, changes) end
-    function item:subscribe(events, handler)
-      for _, event in ipairs(type(events) == "table" and events or { events }) do
-        self.handlers[event] = handler
-      end
-    end
-    items[name] = item
-    return item
-  end,
-  remove = function(name) items[name] = nil end,
-  exec = function(command, callback) table.insert(commands, { command = command, callback = callback }) end,
-}
-
 require("items.brew.brew")
-local brew = items.brew
+local brew = bar.items.brew
 local function count(outdated, exit_code)
-  brew.handlers.brew_update()
-  commands[#commands].callback(outdated, exit_code)
+  bar.send("brew", "brew_update")
+  bar.last_command().callback(outdated, exit_code)
 end
 local function row(i)
-  return items["brew.menu." .. i].state
+  return bar.items["brew.menu." .. i].state
 end
 
 -- A failed command says nothing about the packages.
@@ -73,14 +44,14 @@ assert(row(2).icon.string == "cask" and row(2).label.string == "3 → 4")
 assert(row(5).drawing == false and row(4).drawing == true)
 
 -- The left button opens and closes the list; a click on a row closes it too.
-brew.handlers["mouse.clicked"]({ BUTTON = "left" })
+bar.send("brew", "mouse.clicked", { BUTTON = "left" })
 assert(brew.state.popup.drawing == true)
-items["brew.menu.1"].handlers["mouse.clicked"]({})
+bar.send("brew.menu.1", "mouse.clicked")
 assert(brew.state.popup.drawing == true, "a title is not a button")
-items["brew.menu.2"].handlers["mouse.clicked"]({})
+bar.send("brew.menu.2", "mouse.clicked")
 assert(brew.state.popup.drawing == false)
 
 -- The right button looks for updates in the background.
-brew.handlers["mouse.clicked"]({ BUTTON = "right" })
-assert(brew.state.label.string == "…" and commands[#commands].command:find("brew update .*&$"))
+bar.send("brew", "mouse.clicked", { BUTTON = "right" })
+assert(brew.state.label.string == "…" and bar.last_command().command:find("brew update .*&$"))
 print("ok - brew count, list and menu")
