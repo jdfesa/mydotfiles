@@ -7,22 +7,22 @@ local test_config = "/tmp/config dir's test"
 local original_getenv, original_open = os.getenv, io.open
 
 local function fixture(with_icons)
-  local switched, windows_changed
-  local sets, requests, counts = {}, {}, {}
+  local handlers = {}
+  local sets, requests, counts, menu = {}, {}, {}, {}
+  package.loaded["helpers.popup"] = {
+    menu = function()
+      return {
+        fill = function(_, rows) menu.rows = rows end,
+        toggle = function(_, prepare) prepare(function() menu.shown = true end) end,
+      }
+    end,
+  }
   UI = { ITEM_GAP = 5, STACKED_SIZE = 10 }
   SBAR = {
     add = function(kind, name, config)
       assert(kind == "item" and name == "front_app" and config.display == "active")
-      assert(config.click_script == "'/tmp/config dir'\\''s test/helpers/sketchymenu/app_menu.sh' toggle")
       return {
-        subscribe = function(_, event, handler)
-          if event == "front_app_switched" then
-            switched = handler
-          else
-            assert(event == "space_windows_change")
-            windows_changed = handler
-          end
-        end,
+        subscribe = function(_, event, handler) handlers[event] = handler end,
         set = function(_, properties) table.insert(sets, properties) end,
       }
     end,
@@ -42,7 +42,9 @@ local function fixture(with_icons)
     sets = sets,
     requests = requests,
     counts = counts,
-    windows_changed = windows_changed,
+    menu = menu,
+    click = handlers["mouse.clicked"],
+    windows_changed = handlers.space_windows_change,
     switch = function(name)
       io.open = function(path, mode)
         assert(path:sub(1, #test_config) == test_config and mode == "rb")
@@ -50,7 +52,7 @@ local function fixture(with_icons)
           return original_open(config_dir .. path:sub(#test_config + 1), mode)
         end
       end
-      switched({ INFO = name })
+      handlers.front_app_switched({ INFO = name })
       io.open = original_open
     end,
     check = function(image, glyph, scale)
@@ -136,6 +138,21 @@ local tests = {
     local sets = #f.sets
     f.counts[3].callback("Finder\nFinder\n", 0)
     assert(#f.sets == sets)
+  end },
+  { "menus of the app", function()
+    local f = fixture()
+    f.click()
+    local menus = "'/tmp/config dir'\\''s test/helpers/menus/bin/menus'"
+    assert(f.requests[1].command == menus .. " -l" and not f.menu.shown)
+    f.requests[1].callback("kitty\nShell\n :: a window\nHelp\n", 0)
+    assert(f.menu.shown and #f.menu.rows == 3)
+    assert(f.menu.rows[2].name == "Shell" and f.menu.rows[2].command == menus .. " -s 2")
+    assert(f.menu.rows[3].name == "Help" and f.menu.rows[3].command == menus .. " -s 4")
+
+    f.requests[1].callback("", 0)
+    assert(#f.menu.rows == 1 and not f.menu.rows[1].command)
+    f.requests[1].callback("", 1)
+    assert(#f.menu.rows == 1 and f.menu.rows[1].command:find("Privacy_Accessibility", 1, true))
   end },
   { "invalid events, shell quoting and failed lookups", function()
     local f = fixture()
