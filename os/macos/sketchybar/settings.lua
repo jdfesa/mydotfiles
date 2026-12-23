@@ -2,12 +2,11 @@
 WINDOW_MANAGER = "aerospace"
 --- @type "gnix" | "compact" | "flat"
 PRESET = "flat"
---- @type "quickshell" | "catppuccin_mocha" | "catppuccin_latte" | "rose_pine" | "tokyo_night"
+-- A file of themes/.
 THEME = "quickshell"
 
 -- CONFIG_DIR is set by SketchyBar, also when it runs a config from another folder.
 SBAR_HOME = (os.getenv("CONFIG_DIR") or ((os.getenv("HOME") or "~") .. "/.config/sketchybar")) .. "/"
-ITEMS_HOME = SBAR_HOME .. "items/"
 HELPERS_HOME = SBAR_HOME .. "helpers/"
 
 PRESET_OPTIONS = {
@@ -87,5 +86,4 @@ SPACES = {
 -- a pair of speakers. Same as outputNames in the Debian bar.
 AUDIO_OUTPUT_NAMES = { ["Redragon Gaming Headset"] = "Speakers" }
 
-PADDINGS = 3
 GROUP_PADDINGS = 5

@@ -17,24 +17,13 @@ local theme = {
   purple = 0xff987afb,
 }
 
--- Names of the Catppuccin themes, for items that still use them.
+-- Names of the Catppuccin palette, that log_warning, the calendar and the
+-- Spaces of macOS use.
 theme.base = 0xff0a0a0a
 theme.mantle = theme.base
-theme.crust = theme.base
-theme.surface0 = 0xff1e1e1e
 theme.surface1 = 0xff2e2e2e
-theme.surface2 = theme.frame
-theme.grey = theme.dim
-theme.overlay0 = theme.dim
 theme.subtext0 = theme.dim
-theme.subtext1 = theme.dim
 theme.lavender = theme.purple
 theme.mauve = theme.purple
-theme.peach = theme.yellow
-theme.maroon = theme.red
-theme.flamingo = theme.red
-theme.sky = theme.blue
-theme.sapphire = theme.blue
-theme.teal = theme.green
 
 return theme
