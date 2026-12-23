@@ -25,31 +25,33 @@ PRESET_OPTIONS = {
     MARGIN = 0,
     CORNER_RADIUS = 0,
   },
-  -- Full width and square, like the Debian bar.
+  -- Full width; the top edge and the sides of the border sit off screen, so
+  -- only the bottom line shows, like the reference bar.
   flat = {
-    BOREDER_WIDTH = 0,
-    HEIGHT = 34,
-    Y_OFFSET = 0,
-    MARGIN = 0,
+    BOREDER_WIDTH = 2,
+    HEIGHT = 36,
+    Y_OFFSET = -2,
+    MARGIN = -2,
     CORNER_RADIUS = 0,
   },
 }
 
--- Sizes of the Debian bar (os/linux/wayland/quickshell/bar/Theme.qml).
+-- Sizes of the reference bar, scaled to a 34 pt bar on a 1x display: its text
+-- is about 20 % bigger and its boxes a little smaller.
 UI = {
-  BOX_HEIGHT = 28,
+  STACKED_SIZE = 10, -- text that shares the height with another line
+  SINGLE_SIZE = 13, -- text alone on its line
+  ICON_SIZE = 17, -- glyphs
+  PADDING = 1,
+  ITEM_GAP = 5, -- between two items next to each other
+  BOX_HEIGHT = 28, -- framed graphs
+  PILL_HEIGHT = 24, -- the status pill and the workspaces
   RADIUS = 9,
-  MARGIN = 12,
-  BLOCK_GAP = 14,
-  GAP = 5,
-  SMALL_SIZE = 11,
-  TEXT_SIZE = 14,
-  ICON_SIZE = 22,
 }
 
 FONT = {
-  icon_font = "MesloLGM Nerd Font Mono",
-  label_font = "MesloLGM Nerd Font Mono",
+  icon_font = "MesloLGM Nerd Font",
+  label_font = "MesloLGM Nerd Font",
   -- Meslo only has Regular and Bold.
   style_map = {
     ["Regular"] = "Regular",

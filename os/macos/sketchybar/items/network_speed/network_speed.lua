@@ -1,20 +1,29 @@
 -- Download over upload, in bits per second, from stats_provider (init.lua).
 local stack = require("helpers.stack")
 
-local DOWN, UP = "\u{f0120}", "\u{f011d}"
+local function line(glyph, y)
+  return {
+    size = UI.STACKED_SIZE,
+    y = y,
+    icon = {
+      string = glyph,
+      color = COLORS.green,
+      font = { size = UI.STACKED_SIZE },
+      padding_right = 2,
+    },
+  }
+end
 
-local speeds = stack.add("netspeed", "left", UI.SMALL_SIZE + 1, UI.BLOCK_GAP, {}, {})
+local speeds = stack.add("netspeed", "left", UI.ITEM_GAP, line("\u{f0120}", 6), line("\u{f011d}", -6))
 
--- Fixed width, so the blocks next to it do not move.
 local function human(kilobytes)
   local bits = (tonumber(kilobytes) or 0) * 8192
-  local unit, size = "k", 1e3
-  if bits >= 1e9 then
-    unit, size = "G", 1e9
-  elseif bits >= 1e6 then
-    unit, size = "M", 1e6
+  if bits >= 1e6 then
+    return string.format("%.0fM", bits / 1e6)
+  elseif bits >= 1e3 then
+    return string.format("%.0fk", bits / 1e3)
   end
-  return string.format("%-4s", math.floor(bits / size + 0.5) .. unit)
+  return string.format("%db", bits)
 end
 
 speeds.bottom:subscribe("system_stats", function(env)
@@ -28,7 +37,7 @@ speeds.bottom:subscribe("system_stats", function(env)
     end
   end
   speeds:set(
-    { string = DOWN .. " " .. human(rx), color = COLORS.green },
-    { string = UP .. " " .. human(tx), color = COLORS.green }
+    { string = human(rx), color = COLORS.green },
+    { string = human(tx), color = COLORS.green }
   )
 end)

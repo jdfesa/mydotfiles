@@ -12,7 +12,7 @@ local function fixture(with_front_app)
   package.loaded["helpers.spaces_util.app_icons"] = { default = "?" }
   SPACES = { ITEM_PADDING = 4 }
   COLORS = { text = 1, dim = 2, purple = 3, pill = 4, transparent = 5, red = 6 }
-  UI = { TEXT_SIZE = 14, GAP = 5, RADIUS = 9, BOX_HEIGHT = 28 }
+  UI = { SINGLE_SIZE = 13, ITEM_GAP = 5, RADIUS = 9, PILL_HEIGHT = 24 }
   GROUP_PADDINGS = 2
   SBAR = {
     add = function(kind, name, config)

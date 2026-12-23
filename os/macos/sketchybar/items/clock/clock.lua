@@ -1,16 +1,12 @@
--- Date over time, like the Debian bar.
+-- Date over time, like the reference bar.
 local stack = require("helpers.stack")
 
-local clock = stack.add("clock", "right", UI.SMALL_SIZE, UI.BLOCK_GAP, {
-  label = { align = "center" },
-}, {
-  label = { align = "center" },
-  update_freq = 10,
-  updates = true,
-})
+local clock = stack.add("clock", "right", UI.ITEM_GAP,
+  { size = UI.STACKED_SIZE, y = 6, label = { align = "center" } },
+  { size = UI.STACKED_SIZE, y = -6, label = { align = "center" }, update_freq = 10, updates = true })
 
 clock.bottom:subscribe({ "forced", "routine", "system_woke" }, function()
-  clock:set({ string = os.date("%a %d-%m-%y") }, { string = os.date("%H:%M") })
+  clock:set({ string = os.date("%a %y%m%d") }, { string = os.date("%H:%M") })
 end)
 
 for _, item in ipairs({ clock.top, clock.bottom }) do

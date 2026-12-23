@@ -9,7 +9,7 @@ local original_getenv, original_open = os.getenv, io.open
 local function fixture(with_icons)
   local switched
   local sets, requests = {}, {}
-  UI = { BLOCK_GAP = 14, GAP = 5 }
+  UI = { ITEM_GAP = 5 }
   SBAR = {
     add = function(kind, name, config)
       assert(kind == "item" and name == "front_app" and config.display == "active")

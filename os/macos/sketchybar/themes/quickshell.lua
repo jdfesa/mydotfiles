@@ -1,11 +1,15 @@
--- Same palette as the Debian bar (os/linux/wayland/quickshell/bar/Theme.qml).
+-- Same palette as the Debian bar (os/linux/wayland/quickshell/bar/Theme.qml),
+-- with the backgrounds and frame of the reference SketchyBar.
 local theme = {
   bar = 0xcc0a0a0a,
+  bar_border = 0x601f1f1f,
   popup = 0xf20a0a0a,
-  pill = 0x26ffffff,
-  frame = 0xff5a5a5a,
+  pill = 0x603d3d3d,
+  pill_border = 0x601f1f1f,
+  frame = 0xff525252,
   text = 0xffffffff,
-  dim = 0xff8a8a8a,
+  dim = 0xffb7bfce,
+  magenta = 0xfffca6ff,
   red = 0xfff16c75,
   yellow = 0xfff1fc79,
   green = 0xff37f499,

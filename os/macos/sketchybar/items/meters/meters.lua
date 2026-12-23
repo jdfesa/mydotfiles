@@ -1,8 +1,6 @@
--- Disk, GPU, RAM and CPU like the Debian bar: a framed graph of the last minute
--- with the name over the usage. The purple area is the usage; the blue one is
--- the swap in RAM.
-
-local GRAPH_WIDTH = 44
+-- Disk, GPU, RAM and CPU like the reference bar: a framed graph with the name
+-- over the usage. The magenta area is the usage; the blue one is the swap in
+-- RAM.
 
 local function level(value, warning, critical)
   if value >= critical then
@@ -15,13 +13,13 @@ end
 
 -- Items on the right are added from the right edge, so the first meter added
 -- is the rightmost one.
-local function add_meter(name, gap_left, gap_right, with_secondary)
+local function add_meter(name, width, gap_left, gap_right, with_secondary)
   local meter = {}
-  meter.graph = SBAR.add("graph", "meter." .. name, GRAPH_WIDTH, {
+  meter.graph = SBAR.add("graph", "meter." .. name, width, {
     position = "right",
     padding_left = gap_left,
     padding_right = gap_right,
-    graph = { color = COLORS.purple, fill_color = COLORS.with_alpha(COLORS.purple, 0.3), line_width = 1 },
+    graph = { color = COLORS.magenta, fill_color = COLORS.with_alpha(COLORS.magenta, 0.3), line_width = 1 },
     background = {
       drawing = true,
       color = COLORS.transparent,
@@ -36,9 +34,9 @@ local function add_meter(name, gap_left, gap_right, with_secondary)
 
   -- A zero width item does not take space; the negative padding moves it back
   -- over the graph, after the gap on its left.
-  local overlay = -(GRAPH_WIDTH + gap_left)
+  local overlay = -(width + gap_left)
   if with_secondary then
-    meter.secondary = SBAR.add("graph", "meter." .. name .. ".secondary", GRAPH_WIDTH, {
+    meter.secondary = SBAR.add("graph", "meter." .. name .. ".secondary", width, {
       position = "right",
       width = 0,
       padding_right = overlay,
@@ -55,16 +53,18 @@ local function add_meter(name, gap_left, gap_right, with_secondary)
       padding_right = overlay,
       icon = { drawing = false },
       label = {
-        font = { size = UI.SMALL_SIZE },
-        width = GRAPH_WIDTH,
+        font = { size = UI.STACKED_SIZE },
+        width = width,
         align = "right",
-        padding_right = 3,
+        padding_right = 2,
         y_offset = y_offset,
       },
     })
   end
-  meter.title = text("title", UI.SMALL_SIZE / 2 + 1)
-  meter.usage = text("usage", -(UI.SMALL_SIZE / 2 + 1))
+  meter.title = text("title", 6)
+  meter.usage = text("usage", -6)
+
+  meter.unit = "%"
 
   function meter:push(value, secondary)
     value = tonumber(value) or 0
@@ -72,7 +72,7 @@ local function add_meter(name, gap_left, gap_right, with_secondary)
     if self.secondary then
       self.secondary:push({ (tonumber(secondary) or 0) / 100 })
     end
-    self.usage:set({ label = { string = math.floor(value + 0.5) .. "%", color = level(value, 50, 85) } })
+    self.usage:set({ label = { string = math.floor(value + 0.5) .. self.unit, color = level(value, 50, 85) } })
   end
 
   function meter:title_text(string, color)
@@ -82,11 +82,13 @@ local function add_meter(name, gap_left, gap_right, with_secondary)
   return meter
 end
 
-local cpu = add_meter("cpu", UI.GAP, UI.BLOCK_GAP, false)
-local ram = add_meter("ram", UI.GAP, 0, true)
-local gpu = add_meter("gpu", UI.GAP, 0, false)
-local disk = add_meter("disk", UI.BLOCK_GAP, 0, false)
+-- The disk meter only holds "D" and two digits, so it is narrower.
+local cpu = add_meter("cpu", 36, UI.ITEM_GAP, UI.ITEM_GAP, false)
+local ram = add_meter("ram", 36, UI.ITEM_GAP, 0, true)
+local gpu = add_meter("gpu", 36, UI.ITEM_GAP, 0, false)
+local disk = add_meter("disk", 24, UI.ITEM_GAP, 0, false)
 disk:title_text("D")
+disk.unit = ""
 cpu:title_text("C")
 gpu:title_text("G")
 ram:title_text("R")
@@ -96,7 +98,7 @@ cpu.graph:subscribe("system_stats", function(env)
   cpu:push(env.CPU_USAGE)
   local temperature = tonumber(env.CPU_TEMP)
   if temperature then
-    cpu:title_text("C " .. math.floor(temperature + 0.5) .. "°", level(temperature, 70, 85))
+    cpu:title_text("C " .. math.floor(temperature + 0.5) .. "°", level(temperature, 70, 90))
   end
   ram:push(env.RAM_USAGE, env.SWP_USAGE)
   ram:title_text("R " .. math.floor((tonumber(env.SWP_USED) or 0) + 0.5) .. "G")
@@ -114,7 +116,7 @@ gpu.graph:subscribe({ "routine", "forced" }, function()
       gpu:push(usage)
     end
     if temperature then
-      gpu:title_text("G " .. temperature .. "°", level(temperature, 70, 85))
+      gpu:title_text("G " .. temperature .. "°", level(temperature, 70, 90))
     end
   end)
 end)

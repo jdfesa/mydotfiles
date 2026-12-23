@@ -2,12 +2,12 @@ SBAR.exec("sketchybar --add event brew_update")
 
 local brew = SBAR.add("item", "brew", {
   position = "right",
-  padding_left = UI.MARGIN,
-  padding_right = UI.MARGIN,
+  padding_left = 6,
+  padding_right = 7,
   icon = {
-    string = "\u{f03d7}",
+    string = ICONS.brew,
     color = COLORS.text,
-    padding_right = UI.GAP,
+    padding_right = 2,
   },
   label = {
     string = "?",
@@ -53,10 +53,20 @@ local function get_brew_count()
 end
 
 -- 渲染 bar item
+-- The icon is colored by count, like the reference bar; a check mark when
+-- everything is up to date.
 local function render_bar_item(count)
-  brew:set({
-    label = { string = tostring(count), color = count > 0 and COLORS.yellow or COLORS.text },
-  })
+  local color, label = COLORS.text, tostring(count)
+  if count == 0 then
+    color, label = COLORS.green, ICONS.brew_check
+  elseif count >= 60 then
+    color = COLORS.red
+  elseif count >= 30 then
+    color = COLORS.purple
+  elseif count >= 10 then
+    color = COLORS.yellow
+  end
+  brew:set({ icon = { color = color }, label = { string = label } })
 end
 
 local function render_popup(outdated)

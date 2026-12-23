@@ -13,7 +13,7 @@ local QUERY = [[iface=$(/sbin/route -n get default 2>/dev/null | awk '/interface
 
 local network = SBAR.add("item", "network", {
   position = "right",
-  padding_left = UI.MARGIN,
+  padding_left = 6,
   icon = { string = OFFLINE, color = COLORS.red },
   label = { drawing = false },
   update_freq = 10,

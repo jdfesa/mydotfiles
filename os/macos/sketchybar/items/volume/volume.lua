@@ -1,10 +1,11 @@
 local popup_width = 150
 
+-- Only the icon, by level, like the reference bar.
 local volume_icon = SBAR.add("item", "widgets.volume", {
   position = "right",
-  padding_left = UI.MARGIN,
-  icon = { string = "\u{f028}", padding_right = UI.GAP },
-  label = { string = "--" },
+  padding_left = 7,
+  icon = { string = ICONS.volume._100 },
+  label = { drawing = false },
 })
 
 local volume_slider = SBAR.add("slider", popup_width, {
@@ -18,11 +19,19 @@ volume_icon:subscribe("volume_change", function(env)
   volume_slider:set({ slider = { percentage = volume } })
   SBAR.exec("osascript -e 'output muted of (get volume settings)'", function(muted)
     muted = muted == true or tostring(muted):match("^true") ~= nil
-    local color = muted and COLORS.red or COLORS.text
-    volume_icon:set({
-      icon = { string = muted and "\u{f075f}" or "\u{f028}", color = color },
-      label = { string = tostring(volume), color = color },
-    })
+    local icon = ICONS.volume._0
+    if muted then
+      icon = ICONS.volume._0
+    elseif volume > 60 then
+      icon = ICONS.volume._100
+    elseif volume > 30 then
+      icon = ICONS.volume._66
+    elseif volume > 10 then
+      icon = ICONS.volume._33
+    elseif volume > 0 then
+      icon = ICONS.volume._10
+    end
+    volume_icon:set({ icon = { string = icon, color = muted and COLORS.red or COLORS.text } })
   end)
 end)
 

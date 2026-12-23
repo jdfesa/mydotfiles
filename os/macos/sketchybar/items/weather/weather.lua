@@ -1,11 +1,10 @@
 local weather = SBAR.add("item", "weather", {
   position = "right",
-  padding_left = UI.BLOCK_GAP,
+  padding_left = UI.ITEM_GAP,
   update_freq = 1200, -- 20 min
   icon = {
-    font = { size = UI.ICON_SIZE + 6 },
     color = COLORS.yellow,
-    padding_right = UI.GAP,
+    padding_right = 2,
   },
   script = " "
 })

@@ -1,4 +1,5 @@
--- Input device and level over the output device, like the Debian bar.
+-- Input device and level over the output device, like the reference bar: the
+-- first word of each name, the input on a bigger line.
 local stack = require("helpers.stack")
 
 -- SketchyBar starts without the shell PATH.
@@ -9,11 +10,17 @@ local QUERY = SWITCH_AUDIO .. " -c -t input; " .. SWITCH_AUDIO .. " -c -t output
 local mic = SBAR.add("item", "mic", {
   icon = { string = "\u{f130}", color = COLORS.blue },
   label = { drawing = false },
-  padding_right = UI.GAP,
-  update_freq = 5,
+  padding_right = 2,
+  update_freq = 10,
 })
 
-local devices = stack.add("mic", "left", UI.SMALL_SIZE, UI.BLOCK_GAP, {}, {})
+local devices = stack.add("mic", "left", UI.ITEM_GAP,
+  { size = UI.SINGLE_SIZE, y = 5 },
+  { size = UI.STACKED_SIZE, y = -7 })
+
+local function first_word(name)
+  return name:match("^(%S+)") or name
+end
 
 local function update()
   SBAR.exec(QUERY, function(result)
@@ -21,13 +28,12 @@ local function update()
     if not input then
       return
     end
-    -- macOS has no input mute: level 0 is the muted microphone.
     level = tonumber(level)
     local color = level == 0 and COLORS.red or COLORS.blue
     mic:set({ icon = { string = level == 0 and "\u{f131}" or "\u{f130}", color = color } })
     devices:set(
-      { string = input .. "-" .. (level or "?"), color = color },
-      { string = AUDIO_OUTPUT_NAMES[output] or output, color = COLORS.text }
+      { string = first_word(input) .. "-" .. (level or "?"), color = color },
+      { string = AUDIO_OUTPUT_NAMES[output] or first_word(output), color = COLORS.text }
     )
   end)
 end
