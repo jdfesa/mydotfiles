@@ -31,22 +31,49 @@ local Panel = {}
 Panel.__index = Panel
 
 --- A panel below `host`, with `width` points of content. `paint(panel)` adds the
---- content, from panel.y down, every time the panel is drawn.
-function M.new(host, title, width, paint)
-  POPUP.attach(host, "center")
-  host:set({ popup = { horizontal = true, background = { border_width = 0 } } })
-  -- A popup only shows with an item in it.
-  SBAR.add("item", host.name .. ".panel", {
-    position = "popup." .. host.name,
-    width = width + 2 * M.MARGIN,
-    icon = { drawing = false },
-    label = { drawing = false },
-  })
+--- content, from panel.y down, every time the panel is drawn. `options`:
+---   align  side of the host the panel lines up with, "center" by default
+---   band   a strip of the panel that takes clicks: { y, height, click }, with
+---          y from the top of the panel; click(x) gets the place in the content
+function M.new(host, title, width, paint, options)
+  options = options or {}
+  local band = options.band
+  POPUP.attach(host, options.align or "center")
+  -- The items of the popup are transparent, and give the picture its height.
+  host:set({ popup = { height = 1, background = { border_width = 0 } } })
+  local total = width + 2 * M.MARGIN
+
+  local function add(kind, name, height, properties)
+    properties.position = "popup." .. host.name
+    properties.icon, properties.label = { drawing = false }, { drawing = false }
+    properties.background = { drawing = true, color = COLORS.transparent, height = height }
+    if kind == "slider" then
+      return SBAR.add(kind, host.name .. ".panel." .. name, total, properties)
+    end
+    properties.width = total
+    return SBAR.add(kind, host.name .. ".panel." .. name, properties)
+  end
+
+  if band then
+    add("item", "top", band.y, {})
+    -- Only a slider tells where a click was.
+    add("slider", "band", band.height, {
+      slider = {
+        highlight_color = COLORS.transparent,
+        background = { color = COLORS.transparent, height = band.height },
+        knob = { drawing = false },
+      },
+    }):subscribe("mouse.clicked", function(env)
+      band.click((tonumber(env.PERCENTAGE) or 0) / 100 * total - M.MARGIN)
+    end)
+  end
   return setmetatable({
     host = host,
     title = title,
     width = width,
     paint = paint,
+    above = band and band.y + band.height or 0,
+    rest = add("item", "rest", 1, {}),
     file = FOLDER .. "sketchybar." .. host.name .. ".png",
   }, Panel)
 end
@@ -61,6 +88,18 @@ function Panel:text(x, string, color, style)
   style = style or {}
   self:shape("text %d %d %s %d %s 0x%08x %s", M.MARGIN + x, self.y + (style.y or 0), style.align or "l",
     style.size or TEXT_SIZE, style.bold and "Bold" or "Regular", color or COLORS.text, (tostring(string):gsub("\n", " ")))
+end
+
+--- A box at `x` and `y` points below the current row: filled, or only its frame
+--- when `line` gives a width for it.
+function Panel:rect(x, y, width, height, color, radius, line)
+  self:shape("rect %d %d %d %d 0x%08x %d %d", M.MARGIN + x, self.y + y, width, height, color, radius or 0, line or 0)
+end
+
+--- A line between two sections, with the gap above and below.
+function Panel:line()
+  self:rect(M.GAP, M.GAP, self.width - 2 * M.GAP, 1, COLORS.frame)
+  self:next(1 + 2 * M.GAP)
 end
 
 --- A usage bar: squares from green to red, and the rest dimmed.
@@ -124,6 +163,7 @@ function Panel:draw()
     if exit_code ~= 0 then
       print("panel_image failed with code " .. tostring(exit_code) .. " for " .. self.host.name)
     elseif self.open then
+      self.rest:set({ background = { height = height - self.above } })
       self.host:set({ popup = { background = { image = { string = self.file } } } })
       self.show()
     end
