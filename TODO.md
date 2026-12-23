@@ -178,13 +178,11 @@ los ADR.
     cada clic, no su efecto en el sistema.
   - Cierre: cada acción hecha con un clic en la barra en uso, y lo que falle, corregido.
 
-- [ ] **Retirar la configuración anterior de SketchyBar.**
-  - Alcance: `os/macos/old-sketchybar`, que se conserva para comparar durante el rediseño.
-    Ningún perfil la enlaza.
-  - Motivo: duplica archivos que ya están en el historial de Git y no debe llegar a `main`.
-  - Cierre: aceptada la barra nueva, borrar la carpeta antes de integrar el
-    [PR #50](https://github.com/jdfesa/mydotfiles/pull/50), que es un borrador hasta
-    entonces, y comprobar los enlaces con `scripts/check-doc-links`.
+- [x] **Retirar la configuración anterior de SketchyBar.**
+  - Resultado: se borró `os/macos/old-sketchybar`, una copia para comparar durante el
+    rediseño que ningún perfil enlazaba.
+  - Evidencia: sus archivos siguen en el historial de Git, en la
+    [versión anterior al rediseño](https://github.com/jdfesa/mydotfiles/tree/8bd0beca9779703a648c257e0491585d36742f3f/os/macos/sketchybar).
 
 ## Decisions Required
 
