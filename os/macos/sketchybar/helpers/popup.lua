@@ -1,15 +1,14 @@
--- Panels and menus below an item, one open at a time. SketchyBar gets no event
--- for a click outside the bar, so an open popup closes with a second click on
--- its item, when one of its entries runs, when another popup opens, or when
--- another app or space takes the focus. It does not close when the pointer
--- leaves the bar: on its way down to the popup, the pointer crosses a gap
--- where it is over neither.
+-- Popups below an item, one open at a time. SketchyBar gets no event for a
+-- click outside the bar, so an open popup closes with a second click on its
+-- item, when one of its entries runs, when another popup opens, or when another
+-- app or space takes the focus. It does not close when the pointer leaves the
+-- bar: on its way down to the popup, the pointer crosses a gap where it is over
+-- neither.
 local M = {}
 local open
 
-local NAME_WIDTH = 170
-local VALUE_WIDTH = 110
-M.WIDTH = NAME_WIDTH + VALUE_WIDTH + 20
+local TEXT_SIZE, CHAR = 12, 7.23 -- Meslo, and the width of its characters
+local ROW_HEIGHT, ROW_PADDING = 22, 8
 
 function M.close()
   if open then
@@ -44,12 +43,13 @@ function M.toggle(item, prepare, on_close)
   end
 end
 
---- Styles the popup of `host`. `height` is the height of a row, 20 by default.
-function M.attach(host, align, height)
+--- Styles the popup of `host`.
+function M.attach(host, align)
   host:set({
     popup = {
       align = align,
-      height = height or 20,
+      -- The least a row can measure; each row sets its own height.
+      height = UI.ITEM_GAP,
       y_offset = UI.ITEM_GAP,
       background = {
         color = COLORS.popup,
@@ -61,48 +61,133 @@ function M.attach(host, align, height)
   })
 end
 
---- A popup row: a name on the left and its value on the right. A row with a
---- shell `command` or a Lua `click` function runs it when clicked and lights
---- up under the pointer, like the Debian menus. SketchyBar itself runs the
---- command, so it does not depend on the Lua event.
-function M.row(host, name, props)
-  props = props or {}
-  local row = SBAR.add("item", name, {
-    position = "popup." .. host.name,
-    icon = {
-      string = props.name or "",
-      color = props.color or COLORS.text,
-      font = { size = UI.STACKED_SIZE + 1 },
-      width = props.value == false and M.WIDTH - 20 or NAME_WIDTH,
-      padding_left = 10,
-    },
-    label = {
-      drawing = props.value ~= false,
-      string = props.value or "",
-      color = props.color or COLORS.text,
-      font = { size = UI.STACKED_SIZE + 1 },
-      width = VALUE_WIDTH,
-      align = "right",
-      padding_right = 10,
-    },
-    background = { color = COLORS.transparent, height = 20, corner_radius = UI.RADIUS - UI.ITEM_GAP },
-    click_script = props.command,
-  })
-  if props.click or props.command then
-    row:subscribe("mouse.clicked", function(env)
-      M.close()
-      if props.click then
-        props.click(env)
-      end
-    end)
-    row:subscribe("mouse.entered", function()
-      row:set({ background = { color = COLORS.pill } })
-    end)
-    row:subscribe("mouse.exited", function()
-      row:set({ background = { color = COLORS.transparent } })
-    end)
+-- The first `count` characters, with a mark when there were more.
+local function cut(text, count)
+  if utf8.len(text) and utf8.len(text) > count then
+    return text:sub(1, utf8.offset(text, count) - 1) .. "…"
   end
-  return row
+  return text
+end
+
+local Menu = {}
+Menu.__index = Menu
+
+--- A menu below `host`, `width` points wide, like the Debian ones (Menu.qml and
+--- MenuRow.qml).
+function M.menu(host, align, width)
+  M.attach(host, align)
+  local menu = setmetatable({ host = host, width = width, items = {}, rows = {} }, Menu)
+  menu:space("top")
+  return menu
+end
+
+-- An empty row, or a line between two sections.
+function Menu:space(name)
+  return SBAR.add("item", self.host.name .. ".menu." .. name, {
+    position = "popup." .. self.host.name,
+    width = self.width,
+    icon = { drawing = false },
+    label = { drawing = false },
+  })
+end
+
+function Menu:add_item()
+  local index = #self.items + 1
+  local item = SBAR.add("item", self.host.name .. ".menu." .. index, {
+    position = "popup." .. self.host.name,
+    padding_left = UI.ITEM_GAP,
+    padding_right = UI.ITEM_GAP,
+    icon = { font = { size = TEXT_SIZE }, padding_left = ROW_PADDING },
+    label = { font = { size = TEXT_SIZE }, padding_right = ROW_PADDING, align = "right" },
+    background = { corner_radius = UI.RADIUS - UI.ITEM_GAP },
+  })
+  self.items[index] = item
+
+  local function clickable()
+    local row = self.rows[index]
+    return row and (row.click or row.command) and row
+  end
+  -- SketchyBar itself runs the command of a row.
+  item:subscribe("mouse.clicked", function(env)
+    local row = clickable()
+    if row then
+      M.close()
+      if row.click then
+        row.click(env)
+      end
+    end
+  end)
+  item:subscribe("mouse.entered", function()
+    if clickable() then
+      item:set({ background = { color = COLORS.pill } })
+    end
+  end)
+  item:subscribe("mouse.exited", function()
+    if clickable() then
+      item:set({ background = { color = COLORS.transparent } })
+    end
+  end)
+end
+
+--- Sets the rows, each one a table with
+---   name, value  the text on the left and, dimmed, on the right
+---   color        of the name
+---   title        a heading: dimmed
+---   checked      the choice in use: green
+---   command      the shell command, or
+---   click        the Lua function that a click runs
+--- An empty table draws a line between two sections.
+function Menu:fill(rows)
+  self.rows = rows
+  if #rows > #self.items then
+    -- The rows go in the order they are added, and this one is the last.
+    if self.bottom then
+      SBAR.remove(self.bottom.name)
+    end
+    while #self.items < #rows do
+      self:add_item()
+    end
+    self.bottom = self:space("bottom")
+  end
+
+  local width = self.width - 2 * UI.ITEM_GAP
+  for i, item in ipairs(self.items) do
+    local row = rows[i]
+    if not row then
+      item:set({ drawing = false })
+    elseif not row.name then
+      item:set({
+        drawing = true,
+        icon = { string = "", width = width },
+        label = { drawing = false },
+        background = { color = COLORS.frame, height = 1 },
+        click_script = "",
+      })
+    else
+      local value = row.value and tostring(row.value) or ""
+      local value_width = value ~= "" and math.ceil(utf8.len(value) * CHAR) + ROW_PADDING or 0
+      item:set({
+        drawing = true,
+        icon = {
+          string = cut(row.name, (width - value_width - 2 * ROW_PADDING) // CHAR),
+          color = row.color or row.title and COLORS.dim or row.checked and COLORS.green or COLORS.text,
+          width = width - value_width,
+        },
+        label = {
+          drawing = value ~= "",
+          string = value,
+          color = row.value_color or COLORS.dim,
+          width = value_width,
+        },
+        background = { color = COLORS.transparent, height = ROW_HEIGHT },
+        click_script = row.command or "",
+      })
+    end
+  end
+end
+
+function Menu:toggle(prepare)
+  M.toggle(self.host, prepare)
 end
 
 local watcher = SBAR.add("item", "popup.watcher", { drawing = false })
