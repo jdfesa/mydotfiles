@@ -22,7 +22,7 @@ local order = {
   { "clock", "items.clock.clock" },
   { "weather", "items.weather.weather" },
   { "status", "items.status.status" },
-  { "meters", "items.meters.meters" },
+  { "meters", "items.meters.panels" },
   { "log_warning", "items.log_warning.log_warning" },
 }
 

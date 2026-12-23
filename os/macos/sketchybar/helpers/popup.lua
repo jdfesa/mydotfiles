@@ -21,17 +21,26 @@ function M.close()
   end
 end
 
---- Opens the popup of `item`, or closes it if it is the one open.
-function M.toggle(item, on_open, on_close)
+--- Opens the popup of `item`, or closes it if it is the one open. A popup that
+--- needs time to fill itself gets `prepare`, called with the function that
+--- shows it.
+function M.toggle(item, prepare, on_close)
   local same = open and open.item == item
   M.close()
   if same then
     return
   end
-  item:set({ popup = { drawing = true } })
-  open = { item = item, on_close = on_close }
-  if on_open then
-    on_open()
+  local this = { item = item, on_close = on_close }
+  open = this
+  local function show()
+    if open == this then
+      item:set({ popup = { drawing = true } })
+    end
+  end
+  if prepare then
+    prepare(show)
+  else
+    show()
   end
 end
 
@@ -41,7 +50,7 @@ function M.attach(host, align, height)
     popup = {
       align = align,
       height = height or 20,
-      y_offset = 2,
+      y_offset = UI.ITEM_GAP,
       background = {
         color = COLORS.popup,
         border_color = COLORS.purple,
@@ -94,22 +103,6 @@ function M.row(host, name, props)
     end)
   end
   return row
-end
-
---- Runs `refresh` now and every `seconds` until the popup closes; returns the
---- function that stops it.
-function M.every(seconds, refresh)
-  local running = true
-  local function tick()
-    if running then
-      refresh()
-      SBAR.delay(seconds, tick)
-    end
-  end
-  tick()
-  return function()
-    running = false
-  end
 end
 
 local watcher = SBAR.add("item", "popup.watcher", { drawing = false })
