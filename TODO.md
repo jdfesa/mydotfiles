@@ -170,12 +170,14 @@ los ADR.
     clic lo activó y otro lo desactivó, y un cambio hecho fuera de la barra se vio en 10
     segundos o menos.
 
-- [ ] **Probar en uso los clics de la SketchyBar que cambian el sistema.**
-  - Alcance: vaciar la caché DNS y renovar la concesión DHCP, que piden la contraseña. Los
-    demás clics de [Checking the Clicks](os/macos/sketchybar/README.md#checking-the-clicks)
-    ya se probaron en la barra en uso; el de Homebrew, hasta su pedido de confirmación.
+- [ ] **Probar en uso los clics de red de la SketchyBar que piden la contraseña.**
+  - Alcance: *Flush the DNS cache* y *Renew the DHCP lease*, en el
+    [menú de red](os/macos/sketchybar/README.md#network-menu). Los demás clics de
+    [Checking the Clicks](os/macos/sketchybar/README.md#checking-the-clicks) ya se probaron en
+    la barra en uso; el de Homebrew, hasta su pedido de confirmación.
   - Motivo: las [pruebas](os/macos/sketchybar/README.md#use) comprueban el comando que arma
-    cada clic, no su efecto en el sistema.
+    cada clic, no su efecto en el sistema. Queda para otra ocasión y no impide integrar la
+    barra.
   - Cierre: cada acción hecha con un clic en la barra en uso, y lo que falle, corregido.
 
 - [x] **Retirar la configuración anterior de SketchyBar.**

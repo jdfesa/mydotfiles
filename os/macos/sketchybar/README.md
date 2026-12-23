@@ -14,6 +14,10 @@ propio. La base en Lua viene de la
 
 ![Paneles de GPU, RAM, CPU, disco y calendario](screenshots/panels.png)
 
+![Menús de red, Homebrew, sonido y temporizador, y panel del clima](screenshots/menus.png)
+
+Los menús y el panel del clima de la última imagen tienen datos de ejemplo.
+
 ## Layout
 
 [`items/init.lua`](items/init.lua) carga los bloques: los de la izquierda en orden y los de
