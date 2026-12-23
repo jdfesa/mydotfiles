@@ -14,16 +14,15 @@ local function line(glyph, y)
   }
 end
 
-local speeds = stack.add("netspeed", "left", UI.ITEM_GAP, line("\u{f0120}", 6), line("\u{f011d}", -6))
+local speeds = stack.add("netspeed", "left", UI.ITEM_GAP, line("\u{f019}", 6), line("\u{f093}", -6))
 
 local function human(kilobytes)
   local bits = (tonumber(kilobytes) or 0) * 8192
-  if bits >= 1e6 then
-    return string.format("%.0fM", bits / 1e6)
-  elseif bits >= 1e3 then
-    return string.format("%.0fk", bits / 1e3)
-  end
-  return string.format("%db", bits)
+  local text = bits >= 1e9 and string.format("%.0fG", bits / 1e9)
+    or bits >= 1e6 and string.format("%.0fM", bits / 1e6)
+    or string.format("%.0fk", bits / 1e3)
+  -- Fixed width, so the items next to it do not move.
+  return string.format("%-4s", text)
 end
 
 speeds.bottom:subscribe("system_stats", function(env)

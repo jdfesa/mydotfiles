@@ -15,8 +15,8 @@ local mic = SBAR.add("item", "mic", {
 })
 
 local devices = stack.add("mic", "left", UI.ITEM_GAP,
-  { size = UI.SINGLE_SIZE, y = 5 },
-  { size = UI.STACKED_SIZE, y = -7 })
+  { size = UI.SINGLE_SIZE, y = 5, label = { align = "center" } },
+  { size = UI.STACKED_SIZE, y = -7, label = { align = "center" } })
 
 local function first_word(name)
   return name:match("^(%S+)") or name

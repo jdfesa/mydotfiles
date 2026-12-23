@@ -216,14 +216,15 @@ function Window_Manager:update_space_labels()
     SBAR.exec(
       AEROSPACE .. " list-windows --workspace " .. workspace .. " --format '%{app-name}' ",
       function(apps)
-        local icon_line = ""
+        local icons = {}
         for _, name in ipairs(parse_string_to_table(apps)) do
           if name and name ~= "" then
             local icon = app_icons[name] or app_icons["default"] or "?"
-            icon_line = icon_line .. icon
+            table.insert(icons, icon)
           end
         end
-        icon_line = icon_line ~= "" and icon_line or "—"
+        -- A thin space: the icons of this font have no room around them.
+        local icon_line = #icons > 0 and table.concat(icons, "\u{2009}") or "—"
         if workspace_items[workspace] then
           SBAR.animate("tanh", 10, function()
             workspace_items[workspace]:set({ label = icon_line })
