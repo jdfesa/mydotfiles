@@ -33,7 +33,7 @@ la derecha desde el borde. Cada bloque tiene su carpeta y se apaga en `MODULES`,
 | [`meters`](items/meters/meters.lua) | disco, GPU, RAM y CPU | su panel | *Activity Monitor*; en el disco, *Disk Utility* | |
 | [`volume`](items/volume/volume.lua) | volumen de la salida | control de nivel; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`network`](items/network/network.lua) | cable, Wi-Fi, celular por USB, VPN o sin conexión; en amarillo y con un `!`, conectado pero sin internet | su menú | ajustes de red | |
-| [`dnd`](items/dnd/dnd.lua) | No molestar, solo cuando está activo | ajustes de *Focus* | ajustes de *Focus* | |
+| [`dnd`](items/dnd/dnd.lua) | No molestar: una luna gris, o violeta y con `DND` cuando está activo | [lo activa o desactiva](#do-not-disturb) | ajustes de *Focus* | |
 | [`brew`](items/brew/brew.lua) | paquetes de Homebrew desactualizados | lista | busca actualizaciones | |
 | [`weather`](items/weather/weather.lua) | temperatura y, si se espera, lluvia de las próximas dos horas | su panel | pronóstico en el navegador | |
 | [`clock`](items/clock/clock.lua) | fecha y hora | su calendario | *Calendar* | |
@@ -122,9 +122,13 @@ sigue aunque la barra se recargue. Al terminar muestra una notificación y suena
 
 ### Do Not Disturb
 
-macOS no tiene un comando para activar o desactivar un modo de *Focus*, así que el ícono solo
-informa el estado. Lo lee de un archivo privado del sistema: si una versión de macOS lo
-mueve, el ícono deja de aparecer.
+macOS no tiene un comando para cambiar un modo de *Focus*, así que el clic ejecuta un atajo de
+*Shortcuts* que se crea una vez a mano, en el paso 5 de [Install](#install). Mientras no
+exista, abre los ajustes de *Focus*.
+
+El estado se lee después de cada clic y cada 10 segundos, que es lo que puede tardar en verse
+un cambio hecho desde *Control Center*. Sale de un archivo privado del sistema: si una versión
+de macOS lo mueve, la luna queda siempre gris.
 
 ## Install
 
@@ -161,6 +165,14 @@ mueve, el ícono deja de aparecer.
 
 4. En *System Settings* → *Privacy & Security* → *Accessibility*, habilita `sketchybar`. Lo
    necesitan el menú Apple y los menús de la aplicación activa.
+
+5. Para el clic de No molestar, crea un atajo en la aplicación *Shortcuts*: `+`, acción *Set
+   Focus*, *Toggle* en lugar de *Turn*, y *Do Not Disturb*. Tiene que llamarse
+   `Toggle Do Not Disturb`. Este comando lo activa y, repetido, lo desactiva:
+
+   ```bash
+   shortcuts run 'Toggle Do Not Disturb' </dev/null
+   ```
 
 ## Structure
 
@@ -247,6 +259,8 @@ for test in os/macos/sketchybar/tests/test-*.py; do python3 "$test"; done
 | La barra queda vacía o hay un error de Lua | que exista `~/.local/share/sketchybar_lua/sketchybar.so` |
 | Un panel no abre | `helpers/panel_image/bin/panel_image`: si falta, ejecutar `make` en `helpers/` |
 | El menú de la aplicación solo ofrece *Allow Accessibility…* | el permiso del paso 4 de [Install](#install) |
+| Un clic en la luna abre los ajustes de *Focus* | que `shortcuts list` muestre el atajo del paso 5 de [Install](#install), con ese nombre |
+| La luna sigue gris con No molestar activo | que `sketchybar` tenga *Full Disk Access*, en *Privacy & Security*: macOS protege la carpeta `~/Library/DoNotDisturb` |
 | Faltan los workspaces | que AeroSpace responda a `aerospace list-workspaces --all`, y el [procedimiento de rescate](TROUBLESHOOTING.md#rescate-solo-aparece-la-app-actual-y-faltan-los-workspaces) |
 | No aparece `[S]` o `[R]` | que `aerospace.toml` llame a [`update_mode_indicator.sh`](../aerospace/scripts/update_mode_indicator.sh) |
 
