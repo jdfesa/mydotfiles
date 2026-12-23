@@ -124,7 +124,7 @@ class HighlightTests(unittest.TestCase):
         for workspace, call in zip(workspaces, calls):
             active = workspace == focused
             state = "on" if active else "off"
-            color = "0xffb4befe" if active else "0xff45475a"
+            color = "0xff987afb" if active else "0x00000000"
             self.assertEqual(call, ["--set", f"space.{workspace}",
                                     f"icon.highlight={state}", f"label.highlight={state}",
                                     f"background.border_color={color}"])

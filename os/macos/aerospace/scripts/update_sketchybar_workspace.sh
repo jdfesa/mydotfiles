@@ -11,9 +11,9 @@ SBAR="${SKETCHYBAR_BIN:-/usr/local/bin/sketchybar}"
 # Las rutas alternativas permiten probar el hook sin tocar la sesión gráfica.
 WORKSPACES=$("$AEROSPACE" list-workspaces --all) || exit 1
 
-# Colores Catppuccin Mocha (ARGB hex)
-COLOR_LAVENDER=0xffb4befe   # borde activo
-COLOR_SURFACE1=0xff45475a   # borde inactivo
+# Colores de la barra (ARGB hex), los de sketchybar/themes/quickshell.lua
+COLOR_ACTIVE=0xff987afb     # borde activo, violeta
+COLOR_INACTIVE=0x00000000   # sin borde
 
 while IFS= read -r ws; do
   [ -n "$ws" ] || continue
@@ -21,11 +21,11 @@ while IFS= read -r ws; do
     "$SBAR" --set "space.$ws" \
       icon.highlight=on \
       label.highlight=on \
-      background.border_color="$COLOR_LAVENDER"
+      background.border_color="$COLOR_ACTIVE"
   else
     "$SBAR" --set "space.$ws" \
       icon.highlight=off \
       label.highlight=off \
-      background.border_color="$COLOR_SURFACE1"
+      background.border_color="$COLOR_INACTIVE"
   fi
 done <<< "$WORKSPACES"

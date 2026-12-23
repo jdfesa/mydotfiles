@@ -2,9 +2,12 @@ SBAR.exec("sketchybar --add event brew_update")
 
 local brew = SBAR.add("item", "brew", {
   position = "right",
+  padding_left = UI.MARGIN,
+  padding_right = UI.MARGIN,
   icon = {
-    string = ICONS.brew,
+    string = "\u{f03d7}",
     color = COLORS.text,
+    padding_right = UI.GAP,
   },
   label = {
     string = "?",
@@ -51,23 +54,8 @@ end
 
 -- 渲染 bar item
 local function render_bar_item(count)
-  local color = COLORS.green
-  local label = ICONS.brew_check
-
-  if count >= 30 then
-    color = COLORS.red
-    label = tostring(count)
-  elseif count >= 10 then
-    color = COLORS.yellow
-    label = tostring(count)
-  elseif count >= 1 then
-    color = COLORS.peach
-    label = tostring(count)
-  end
-
   brew:set({
-    icon = { color = color },
-    label = { string = label },
+    label = { string = tostring(count), color = count > 0 and COLORS.yellow or COLORS.text },
   })
 end
 

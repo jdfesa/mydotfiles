@@ -1,16 +1,9 @@
--- Padding item required because of bracket
-SBAR.add("item", { width = 5 })
-
-local apple = SBAR.add("item", {
+SBAR.add("item", "logo", {
   icon = {
-    font = { size = 22.0 },
     string = ICONS.apple,
-    color = COLORS.lavender,
-    padding_right = 8,
-    padding_left = 8,
+    color = COLORS.green,
   },
   label = { drawing = false },
-  padding_left = 1,
-  padding_right = 1,
+  padding_right = UI.BLOCK_GAP,
   click_script = "$CONFIG_DIR/helpers/menus/bin/menus -s 0",
 })

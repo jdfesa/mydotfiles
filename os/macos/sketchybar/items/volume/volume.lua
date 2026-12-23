@@ -2,40 +2,28 @@ local popup_width = 150
 
 local volume_icon = SBAR.add("item", "widgets.volume", {
   position = "right",
-  icon = {
-    string = ICONS.volume._100,
-    width = 0,
-    align = "left",
-    color = COLORS.yellow,
-  },
-  label = {
-    width = 25,
-    align = "left",
-    color = COLORS.yellow,
-  },
+  padding_left = UI.MARGIN,
+  icon = { string = "\u{f028}", padding_right = UI.GAP },
+  label = { string = "--" },
 })
 
 local volume_slider = SBAR.add("slider", popup_width, {
   position = "popup." .. volume_icon.name,
-  background = { color = COLORS.base, height = 2, y_offset = -20 },
+  background = { color = COLORS.pill, height = 2, y_offset = -20 },
   click_script = 'osascript -e "set volume output volume $PERCENTAGE"',
 })
 
 volume_icon:subscribe("volume_change", function(env)
-  local volume = tonumber(env.INFO)
-  local new_icon = ICONS.volume._0
-  if volume > 60 then
-    new_icon = ICONS.volume._100
-  elseif volume > 30 then
-    new_icon = ICONS.volume._66
-  elseif volume > 10 then
-    new_icon = ICONS.volume._33
-  elseif volume > 0 then
-    new_icon = ICONS.volume._10
-  end
-
-  volume_icon:set({ icon = new_icon })
+  local volume = tonumber(env.INFO) or 0
   volume_slider:set({ slider = { percentage = volume } })
+  SBAR.exec("osascript -e 'output muted of (get volume settings)'", function(muted)
+    muted = muted == true or tostring(muted):match("^true") ~= nil
+    local color = muted and COLORS.red or COLORS.text
+    volume_icon:set({
+      icon = { string = muted and "\u{f075f}" or "\u{f028}", color = color },
+      label = { string = tostring(volume), color = color },
+    })
+  end)
 end)
 
 local function volume_collapse_details()

@@ -8,6 +8,10 @@ end
 window_manager:init()
 window_manager:start_watcher()
 
+if not (MODULES.menus and MODULES.menus.enable) then
+  return
+end
+
 -- Add an indicator to switch between menus and spaces
 local spaces_indicator = SBAR.add("item", {
   padding_left = -3,

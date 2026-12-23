@@ -14,6 +14,10 @@ end
 local front_app = SBAR.add("item", "front_app", {
   display = "active",
   icon = { drawing = true, font = "sketchybar-app-font:Regular:16.0" },
+  -- Only the icon, like the Debian bar; the label keeps the name for queries.
+  label = { drawing = false },
+  padding_left = UI.BLOCK_GAP - UI.GAP,
+  padding_right = UI.BLOCK_GAP,
   updates = true,
   click_script = shell_quote(config_dir .. "/helpers/sketchymenu/app_menu.sh") .. " toggle",
 })

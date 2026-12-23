@@ -9,75 +9,39 @@ local function is_enabled(mod)
   return MODULES[mod] and MODULES[mod].enable ~= false
 end
 
-if is_enabled("logo") then
-  safe_require("items.logo.apple")
-end
-if is_enabled("menus") then
-  safe_require("items.menus.menus")
-end
-if is_enabled("spaces") then
-  safe_require("items.spaces.spaces")
-end
-if is_enabled("front_app") then
-  safe_require("items.front_app.front_app")
-end
-if is_enabled("log_warning") then
-  safe_require("items.log_warning.log_warning")
-end
-if is_enabled("calendar") then
-  safe_require("items.calendar.calendar")
-end
+-- Load order is bar order: left items from the left edge, right items from the
+-- right edge.
+local order = {
+  { "logo", "items.logo.apple" },
+  { "menus", "items.menus.menus" },
+  { "spaces", "items.spaces.spaces" },
+  { "front_app", "items.front_app.front_app" },
+  { "microphone", "items.microphone.microphone" },
+  { "network_speed", "items.network_speed.network_speed" },
+  { "countdown", "items.countdown.countdown" },
 
-if is_enabled("battery") then
-  safe_require("items.battery.battery")
-end
-if is_enabled("wifi") then
-  safe_require("items.monitor.wifi")
-end
-if is_enabled("volume") then
-  safe_require("items.volume.volume")
-end
-if is_enabled("chat") then
-  safe_require("items.chat.qq_wechat")
-end
-if is_enabled("brew") then
-  safe_require("items.brew.brew")
-end
-if is_enabled("toggle_stats") then
-  safe_require("items.toggle_stats.toggle_stats")
-end
-if is_enabled("cpu") then
-  safe_require("items.monitor.cpu")
-end
-if is_enabled("mem") then
-  safe_require("items.monitor.mem")
-end
-if is_enabled("netspeed") then
-  safe_require("items.monitor.netspeed")
-end
+  { "clock", "items.clock.clock" },
+  { "weather", "items.weather.weather" },
+  { "status", "items.status.status" },
+  { "meters", "items.meters.meters" },
+  { "log_warning", "items.log_warning.log_warning" },
 
-if is_enabled("music") then
-  safe_require("items.music.music")
-end
-if is_enabled("weather") then
-  safe_require("items.weather.weather")
-end
+  -- Previous layout, off in settings.lua.
+  { "calendar", "items.calendar.calendar" },
+  { "battery", "items.battery.battery" },
+  { "wifi", "items.monitor.wifi" },
+  { "volume", "items.volume.volume" },
+  { "chat", "items.chat.qq_wechat" },
+  { "brew", "items.brew.brew" },
+  { "toggle_stats", "items.toggle_stats.toggle_stats" },
+  { "cpu", "items.monitor.cpu" },
+  { "mem", "items.monitor.mem" },
+  { "netspeed", "items.monitor.netspeed" },
+  { "music", "items.music.music" },
+}
 
--- 🧱 Optional bracket (no border if battery text style)
-if is_enabled("battery") and is_enabled("brew") then
-  local border_width = 2
-  if MODULES.battery and MODULES.battery.style == "text" then
-    border_width = 0
+for _, entry in ipairs(order) do
+  if is_enabled(entry[1]) then
+    safe_require(entry[2])
   end
-
-  SBAR.add("bracket", "stats_bracket", {
-    is_enabled("battery") and "battery" or nil,
-    is_enabled("brew") and "brew" or nil,
-  }, {
-    background = {
-      color = COLORS.base,
-      border_color = COLORS.surface0,
-      border_width = border_width,
-    },
-  })
 end
