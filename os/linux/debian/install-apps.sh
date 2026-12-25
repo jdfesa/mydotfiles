@@ -41,6 +41,7 @@ packages=(
 # Installed for this user, without sudo. A failure is reported and never stops the script.
 flatpaks=(
   com.github.marktext.marktext # Markdown editor, default for .md files in Plasma
+  md.obsidian.Obsidian         # notes vault, pinned by os/linux/kde/setup-dock.sh
 )
 
 # shellcheck source=/dev/null

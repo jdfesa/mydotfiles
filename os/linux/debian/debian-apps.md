@@ -21,7 +21,7 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
 | 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
 | 7 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
-| 8 | MarkText (editor de Markdown) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
+| 8 | MarkText (editor de Markdown), Obsidian (bóveda de notas) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
 | 9 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
 | 10 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
 | 11 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
@@ -73,8 +73,8 @@ aplicación, el script lo avisa y termina bien. A mano:
 
 ```bash
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub com.github.marktext.marktext
-flatpak info com.github.marktext.marktext
+flatpak install --user flathub com.github.marktext.marktext md.obsidian.Obsidian
+flatpak list --app
 ```
 
 Se actualizan desde Discover, junto con el resto del sistema, o con `flatpak update`. Si
@@ -102,6 +102,16 @@ flatpak override --user --filesystem=/ruta/del/disco com.github.marktext.marktex
 Para que Plasma abra con él los `.md`, ver
 [Default Markdown Editor](../kde/README.md#default-markdown-editor). Para quitarlo con
 sus datos: `flatpak uninstall --user --delete-data com.github.marktext.marktext`.
+
+### Obsidian
+
+[Notas en Markdown](https://obsidian.md) organizadas en una bóveda; para un archivo suelto
+se usa [MarkText](#marktext). Es gratuito, pero no es software libre. Flathub lo marca como
+verificado por `obsidian.md`. Instalado en la versión 1.15.1; ocupa unos 670 MB. Ve la
+carpeta personal y los discos montados en `/media`, `/mnt` y `/run/media`.
+
+Las notas no están en este repositorio: después de instalarlo se abre la carpeta de la
+bóveda con *Open folder as vault*. [`setup-dock.sh`](../kde/setup-dock.sh) lo ancla al dock.
 
 ## Manual Installs
 
