@@ -351,3 +351,18 @@ este ajuste.
 predeterminada. Para moverlo, en System Settings → Keyboard →
 Shortcuts, quita `Ctrl+Alt+T` de Konsole y asígnalo a Kitty con «Add New →
 Application».
+
+## Default Markdown Editor
+
+Los archivos `.md` se abren con [MarkText](../debian/debian-apps.md#marktext). Plasma guarda
+la elección en `~/.config/mimeapps.list`, junto con las demás aplicaciones
+predeterminadas, y lo reescribe; por eso no se enlaza:
+
+```bash
+xdg-mime default com.github.marktext.marktext.desktop text/markdown
+xdg-mime query default text/markdown
+```
+
+El primer comando puede avisar `qtpaths: not found`; el cambio se aplica igual. Kate sigue
+siendo el editor de los demás archivos de texto, y para abrir un `.md` con ella: clic
+derecho → *Open With*. Para volver a Kate se repite el comando con `org.kde.kate.desktop`.

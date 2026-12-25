@@ -3,7 +3,7 @@
 Esta carpeta se reserva para diferencias de Debian, como paquetes de APT y
 rutas propias de la distribución. [`debian-apps.md`](debian-apps.md) registra
 cada herramienta instalada, en orden, con su comando; [`install-apps.sh`](install-apps.sh)
-instala las que vienen de APT. No hay inventario de hardware. Los perfiles de
+instala las que vienen de APT y de Flathub. No hay inventario de hardware. Los perfiles de
 sesión despliegan [Kitty](kitty/README.md) y [Fuzzel](../wayland/fuzzel/fuzzel.ini),
 iguales en Plasma y en Sway; los atajos están en [Debian Shortcuts](shortcuts.md).
 Las reglas para cambiar esta parte están en [`CONTRIBUTING.md`](CONTRIBUTING.md).
@@ -78,8 +78,8 @@ command -v kitty gh starship
 
 - Comprueba versiones, rutas y paquetes en Debian. No ejecutes los scripts de
   [Arch](../arch/README.md) ni copies listas de `pacman` como manifiestos de APT.
-- Registra cada herramienta en [Debian Apps](debian-apps.md#adding-a-tool); solo
-  los paquetes APT estables entran en `install-apps.sh`.
+- Registra cada herramienta en [Debian Apps](debian-apps.md#adding-a-tool);
+  `install-apps.sh` instala solo los paquetes APT estables y las aplicaciones de Flathub.
 - Agrega a `debian-workstation` solo herramientas válidas para ambas sesiones.
   Reutiliza capas existentes cuando todas sus entradas sean compatibles.
 - Reserva cada ajuste gráfico para su perfil. Si ambos necesitan el mismo

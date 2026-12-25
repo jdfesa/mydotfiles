@@ -24,7 +24,10 @@ se toma la que menos cambia el sistema:
 2. Un release oficial del proyecto, instalado sin `sudo` en el directorio personal
    (`~/.local`, `~/.icons` o el que el programa exija), con su versión fija y su checksum
    o firma verificados.
-3. Si hace falta `sudo` o compilar contra bibliotecas del sistema: un paquete `.deb`
+3. Una aplicación gráfica de Flathub, instalada para el usuario y sin `sudo`, si su
+   paquete parte del release oficial del proyecto. Flatpak comprueba la firma y la
+   actualiza sin tocar las bibliotecas del sistema.
+4. Si hace falta `sudo` o compilar contra bibliotecas del sistema: un paquete `.deb`
    propio que APT registre y pueda quitar, construido desde un commit fijo y con la
    dependencia exacta de lo que necesita, como
    [Rounded Corners](debian-apps.md#rounded-corners).
@@ -40,7 +43,9 @@ comando, aunque no se pueda automatizar. En el mismo cambio se agrega a
 [`install-apps.sh`](install-apps.sh):
 
 - un paquete APT estable, a la lista `packages`, que el script instala;
-- una descarga de terceros, cuyo formato puede cambiar, solo como comprobación con
+- una aplicación de Flathub, a la lista `flatpaks`, que el script instala sin fallar si
+  Flathub no responde;
+- otra descarga de terceros, cuyo formato puede cambiar, solo como comprobación con
   `report_manual`, que informa sin instalar ni fallar.
 
 Cada instalación manual documenta la versión, el comando de descarga y la verificación:

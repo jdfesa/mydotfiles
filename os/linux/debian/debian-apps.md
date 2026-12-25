@@ -2,10 +2,11 @@
 
 Inventario de las herramientas instaladas en Debian, en el orden en que se
 instalan en un sistema nuevo. [`install-apps.sh`](install-apps.sh) instala las
-que vienen de APT: paquetes firmados por Debian cuyo nombre e instalación no
-deberían cambiar en años. Las que dependen de releases de terceros quedan
-documentadas aquí con su comando, porque el formato de esas descargas puede
-cambiar; se instalan a mano y se verifica cada una.
+que vienen de APT, paquetes firmados por Debian cuyo nombre e instalación no
+deberían cambiar en años, y las [aplicaciones de Flathub](#flathub-apps). Las que
+dependen de otros releases de terceros quedan documentadas aquí con su comando,
+porque el formato de esas descargas puede cambiar; se instalan a mano y se verifica
+cada una.
 
 Verificado en Debian 13 (KDE Plasma, amd64).
 
@@ -19,14 +20,16 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 4 | Fuzzel (lanzador de aplicaciones), Flameshot (capturas) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
 | 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
-| 7 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 8 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 9 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
-| 10 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
-| 11 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
-| 12 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
-| 13 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
-| 14 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
+| 7 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
+| 8 | MarkText (editor de Markdown) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
+| 9 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 10 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 11 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 12 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
+| 13 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
+| 14 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
+| 15 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
+| 16 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -43,7 +46,7 @@ Sin argumentos, el script comprueba que todos los paquetes existan en las
 fuentes de APT, muestra cuáles faltan y no cambia nada. Con `--execute` ejecuta
 `apt-get update` y `apt-get install` con `sudo`; APT pide confirmación antes de
 instalar. Si un paquete deja de existir, el script se detiene antes de usar
-`sudo`.
+`sudo`. Después instala las [aplicaciones de Flathub](#flathub-apps) que falten.
 
 Quickshell es la excepción: Debian 13 solo lo ofrece en `trixie-backports`, que un
 sistema nuevo no trae habilitado. Si falta, `--execute` agrega esa fuente oficial
@@ -60,6 +63,45 @@ nueva de KWin.
 El script también comprueba las [instalaciones manuales](#manual-installs): las
 informa como presentes o le indica la sección que hay que seguir, pero nunca las
 instala ni falla por ellas.
+
+## Flathub Apps
+
+`install-apps.sh --execute` también agrega [Flathub](https://flathub.org) e instala desde
+ahí las aplicaciones de su lista `flatpaks`, para el usuario y sin `sudo`. Flatpak
+comprueba la firma de Flathub en cada descarga. Si Flathub no responde o retira una
+aplicación, el script lo avisa y termina bien. A mano:
+
+```bash
+flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install --user flathub com.github.marktext.marktext
+flatpak info com.github.marktext.marktext
+```
+
+Se actualizan desde Discover, junto con el resto del sistema, o con `flatpak update`. Si
+Flatpak se acaba de instalar, las aplicaciones aparecen en los menús después de cerrar la
+sesión y volver a entrar.
+
+### MarkText
+
+[Editor de Markdown](https://github.com/marktext/marktext) con licencia MIT, para abrir
+un archivo suelto: se escribe sobre el texto con formato, y `Ctrl+E` cambia al código y
+vuelve. Instalado en la versión 0.24.0. Ocupa unos 480 MB, sin contar los componentes que
+comparte con otras aplicaciones de Flatpak.
+
+Flathub no lo marca como verificado por sus autores, pero su
+[manifiesto](https://github.com/flathub/com.github.marktext.marktext) descarga el
+binario del release oficial y comprueba su SHA-256; el de 0.24.0 coincide con el que
+publica GitHub. MarkText solo ve la carpeta personal y `/tmp`. Un `.md` de otro disco se
+abre igual desde Dolphin, que le pasa solo ese archivo, pero sin las imágenes que tenga al
+lado. Para que vea la carpeta completa:
+
+```bash
+flatpak override --user --filesystem=/ruta/del/disco com.github.marktext.marktext
+```
+
+Para que Plasma abra con él los `.md`, ver
+[Default Markdown Editor](../kde/README.md#default-markdown-editor). Para quitarlo con
+sus datos: `flatpak uninstall --user --delete-data com.github.marktext.marktext`.
 
 ## Manual Installs
 
@@ -280,24 +322,26 @@ Con las herramientas instaladas, desde la raíz del clon:
    `scripts/link debian-kde`.
 4. Zsh como shell de login: [Login Shell](README.md#login-shell).
 5. Kitty como terminal de Plasma: [Default Terminal](../kde/README.md#default-terminal).
-6. Mosaico de ventanas: `os/linux/kde/setup-tiling.sh --execute`; ver
+6. MarkText para los archivos `.md`:
+   [Default Markdown Editor](../kde/README.md#default-markdown-editor).
+7. Mosaico de ventanas: `os/linux/kde/setup-tiling.sh --execute`; ver
    [Tiling](../kde/README.md#tiling).
-7. Atajos de Plasma, después del mosaico: `os/linux/kde/apply-shortcuts.sh --execute`;
+8. Atajos de Plasma, después del mosaico: `os/linux/kde/apply-shortcuts.sh --execute`;
    ver [Debian Shortcuts](shortcuts.md).
-8. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
+9. Barra superior de Plasma: `os/linux/kde/setup-bar.sh --execute`; ver
    [Quickshell Bar](../wayland/quickshell/README.md#install).
-9. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
-   [Dock](../kde/README.md#dock).
-10. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
-11. Colores, estilo del dock, barra de título y cursor:
+10. Dock en lugar del panel inferior: `os/linux/kde/setup-dock.sh --execute`; ver
+    [Dock](../kde/README.md#dock).
+11. Íconos: `os/linux/kde/setup-icons.sh --execute`; ver [Icons](../kde/README.md#icons).
+12. Colores, estilo del dock, barra de título y cursor:
     `os/linux/kde/setup-theme.sh --execute`; después, en Helium, *Use GTK*. Ver
     [Theme](../kde/README.md#theme).
-12. Esquinas redondeadas y borde de la ventana activa:
+13. Esquinas redondeadas y borde de la ventana activa:
     `os/linux/kde/setup-corners.sh --execute`; ver
     [Window Corners](../kde/README.md#window-corners).
-13. Carpetas sincronizadas en *Places*, después de vincular [Dropbox](#dropbox):
+14. Carpetas sincronizadas en *Places*, después de vincular [Dropbox](#dropbox):
     `os/linux/kde/setup-places.sh --execute`; ver [Places](../kde/README.md#places).
-14. Capturas en la carpeta de Dropbox: `os/linux/kde/setup-flameshot.sh --execute`; ver
+15. Capturas en la carpeta de Dropbox: `os/linux/kde/setup-flameshot.sh --execute`; ver
     [Screenshots](../kde/README.md#screenshots).
 
 ## Adding a Tool
@@ -306,6 +350,8 @@ Cada herramienta nueva se agrega a la tabla de este archivo, en el lugar que le
 corresponde en el orden de instalación, y también a `install-apps.sh`:
 
 - Si viene de APT y su paquete es estable, se agrega a la lista `packages`.
+- Si es una aplicación gráfica de Flathub, su ID se agrega a la lista `flatpaks` y su
+  procedencia queda en [Flathub Apps](#flathub-apps).
 - Si no, su comando queda en [Manual Installs](#manual-installs) y el script
   solo la comprueba con `report_manual`, para que un cambio de terceros no lo
   rompa.

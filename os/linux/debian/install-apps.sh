@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Install the Debian tools whose APT packages should stay stable for years.
-# Third-party releases are documented in debian-apps.md and only checked here.
+# Install the Debian tools whose APT packages should stay stable for years, and the
+# Flathub apps. Other third-party releases are documented in debian-apps.md and only
+# checked here.
 set -Eeuo pipefail
 
 usage() {
@@ -30,9 +31,16 @@ packages=(
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
   quickshell # Plasma top bar; Debian 13 only has it in backports, see below
   flameshot  # screenshots with Super+Shift+S, configured by os/linux/kde/setup-flameshot.sh
+  flatpak    # installs the Flathub apps below
+  plasma-discover-backend-flatpak # Discover updates the Flathub apps too
   # Build the Rounded Corners effect, see build-rounded-corners.sh
   cmake gettext extra-cmake-modules kwin-dev qt6-base-private-dev qt6-base-dev-tools
   libkf6configwidgets-dev libkf6kcmutils-dev g++ dpkg-dev file
+)
+
+# Installed for this user, without sudo. A failure is reported and never stops the script.
+flatpaks=(
+  com.github.marktext.marktext # Markdown editor, default for .md files in Plasma
 )
 
 # shellcheck source=/dev/null
@@ -69,6 +77,16 @@ for package in "${packages[@]}"; do
     printf '  %-24s installed %s\n' "$package" "$(dpkg-query -W -f='${Version}' "$package")"
   else
     printf '  %-24s missing\n' "$package"
+  fi
+done
+
+printf '\nFlathub apps, installed for this user:\n'
+flatpak_installed() { flatpak info "$1" >/dev/null 2>&1; }
+for app in "${flatpaks[@]}"; do
+  if flatpak_installed "$app"; then
+    printf '  %-28s present\n' "$app"
+  else
+    printf '  %-28s missing\n' "$app"
   fi
 done
 
@@ -109,4 +127,17 @@ if (( enable_backports )); then
 fi
 sudo apt-get update
 sudo apt-get install "${packages[@]}"
-printf '\nAPT_PACKAGES_OK\nNext steps: os/linux/debian/debian-apps.md\n'
+printf '\nAPT_PACKAGES_OK\n'
+
+missing_flatpaks=()
+for app in "${flatpaks[@]}"; do
+  flatpak_installed "$app" || missing_flatpaks+=("$app")
+done
+if (( ${#missing_flatpaks[@]} )); then
+  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+  for app in "${missing_flatpaks[@]}"; do
+    flatpak install --user --noninteractive flathub "$app" ||
+      printf 'WARNING: %s was not installed, see os/linux/debian/debian-apps.md#flathub-apps\n' "$app" >&2
+  done
+fi
+printf 'Next steps: os/linux/debian/debian-apps.md\n'
