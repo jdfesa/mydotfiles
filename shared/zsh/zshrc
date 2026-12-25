@@ -88,6 +88,12 @@ if command -v direnv >/dev/null 2>&1; then
   eval "$(direnv hook zsh)"
 fi
 
+# Herd Lite: PHP and Composer for Laravel, only where its installer put them.
+if [[ -d "$HOME/.config/herd-lite/bin" ]]; then
+  export PATH="$HOME/.config/herd-lite/bin:$PATH"
+  export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:${PHP_INI_SCAN_DIR:-}"
+fi
+
 # Zoxide: smart directory jumping.
 # Keep this at the end so its chpwd hook remains intact.
 if command -v zoxide >/dev/null 2>&1; then

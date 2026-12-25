@@ -40,6 +40,11 @@ Actualmente incluye:
 - `ripgrep`, usado mediante aliases para busqueda rapida con `rg`.
 - `fzf`, inicializado con `source <(fzf --zsh)` para historial y selectores interactivos.
 - `direnv`, inicializado de forma opcional para cargar variables por proyecto solo despues de aprobar `.envrc`.
+- [Herd Lite](https://php.new), que instala PHP, Composer y el comando `laravel` en
+  `~/.config/herd-lite/bin`; se usa en macOS. Solo se carga si esa carpeta
+  existe, así que no cambia nada donde PHP viene del sistema. Se instala con
+  `/bin/bash -c "$(curl -fsSL https://php.new/install/mac)"`. El instalador puede agregar sus
+  propias líneas al final de `zshrc`: hay que borrarlas, porque este bloque las reemplaza.
 - `zoxide`, inicializado al final del archivo con `eval "$(zoxide init zsh)"`.
 
 Para validar una terminal nueva:
