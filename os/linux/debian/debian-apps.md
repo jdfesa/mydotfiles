@@ -136,6 +136,7 @@ Ve la carpeta personal y los discos montados, pero no `/tmp`, y corre aislado de
 - Las extensiones no ven los programas de `/usr/bin` del sistema, sino los del paquete, que
   trae Git, Python y GCC. Para otro lenguaje se agrega su extensión de Flathub, como
   explica su [guía](https://github.com/flathub/com.visualstudio.code#support-for-language-extension).
+  PHP no tiene una para este entorno; ver la [tarea pendiente](../../../TODO.md#desktop-trial).
 - No hay un comando `code`: desde un terminal se abre una carpeta con
   `flatpak run com.visualstudio.code .`.
 

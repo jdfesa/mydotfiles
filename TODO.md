@@ -122,6 +122,23 @@ los ADR.
   - Cierre: la carpeta sincroniza en los dos sentidos sin intervención, sobrevive a un
     reinicio, y la instalación y la configuración están documentadas sin datos privados.
 
+- [ ] **Preparar PHP para los editores en Debian.**
+  - Alcance: PHP y Composer del sistema, usados desde Neovim, el editor previsto, y desde
+    [VS Code](os/linux/debian/debian-apps.md#vs-code), el de apoyo mientras tanto.
+  - Motivo: VS Code corre aislado y no encuentra `/usr/bin/php`. El terminal integrado sí lo
+    usa, pero fallan la validación de sintaxis y las extensiones que ejecutan PHP. Flathub
+    no publica una extensión de PHP para el entorno 26.08 que usa VS Code. Neovim corre en
+    el sistema y no tiene ese límite, pero falta instalarlo en Debian. Además, PHP y Composer
+    están instalados desde APT sin figurar en
+    [`install-apps.sh`](os/linux/debian/install-apps.sh): se perderían al reinstalar.
+  - Opción probada: un script que ejecuta `/app/bin/host-spawn php "$@"` detecta desde el
+    entorno de VS Code un error de sintaxis con `php -l`. Falta asignarlo a
+    `php.validate.executablePath` y comprobarlo en el editor.
+  - Cierre: PHP y Composer están en el inventario y en el script de instalación; Neovim
+    muestra los [diagnósticos de Intelephense](shared/nvim/README.md#php-diagnostics) en
+    Debian; y VS Code marca un error de sintaxis en un archivo de prueba, o queda
+    documentado que PHP se trabaja solo en Neovim.
+
 - [x] **Redondear las ventanas de Plasma y marcar la activa.**
   - Resultado: [esquinas redondeadas y borde violeta](os/linux/kde/README.md#window-corners)
     en la ventana activa, gris tenue en las demás, también en mosaico.
