@@ -42,6 +42,7 @@ packages=(
 flatpaks=(
   com.github.marktext.marktext # Markdown editor, default for .md files in Plasma
   md.obsidian.Obsidian         # notes vault, pinned by os/linux/kde/setup-dock.sh
+  com.visualstudio.code        # code editor, configured in os/linux/debian/vscode
 )
 
 # shellcheck source=/dev/null

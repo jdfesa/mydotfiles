@@ -1,0 +1,13 @@
+{
+  "terminal.integrated.fontFamily": "MesloLGM Nerd Font Mono",
+  // The Flathub build is sandboxed: host-spawn opens the system's zsh instead of the
+  // sandbox's shell, so the terminal has the same tools as Kitty.
+  "terminal.integrated.defaultProfile.linux": "zsh",
+  "terminal.integrated.profiles.linux": {
+    "zsh": {
+      "path": "/app/bin/host-spawn",
+      "args": ["zsh"],
+      "icon": "terminal"
+    }
+  }
+}

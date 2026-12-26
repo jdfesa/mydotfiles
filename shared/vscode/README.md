@@ -36,6 +36,13 @@ caso, ajusta `terminal.integrated.fontFamily` en los **ajustes de usuario (JSON)
 a `JetBrainsMono Nerd Font Mono` sin borrar otras preferencias. Comprueba que
 `fc-match` devuelva esa familia y que los símbolos se vean en un terminal integrado nuevo.
 
+## Debian
+
+El perfil `debian-kde` enlaza una [configuración propia](../../os/linux/debian/vscode/settings.json)
+para el paquete de Flathub: la fuente del terminal y el zsh del sistema. No aplica los
+ajustes de macOS. Instalación y límites del paquete, en
+[Debian Apps](../../os/linux/debian/debian-apps.md#vs-code).
+
 ## Archivos
 
 - `settings.json`: configuracion activa. VS Code la lee por symlink.

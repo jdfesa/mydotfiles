@@ -26,5 +26,8 @@ os/linux/kde/theme/gtk-window-buttons.css|$HOME/.config/gtk-3.0/window-buttons.c
 os/linux/wayland/quickshell/bar|$HOME/.config/quickshell/bar
 os/linux/kde/quickshell-bar.desktop|$HOME/.config/autostart/quickshell-bar.desktop
 os/linux/kde/quickshell-bar.desktop|$HOME/.local/share/applications/quickshell-bar.desktop
+# VS Code from Flathub, which reads its settings inside its own folder; see
+# os/linux/debian/debian-apps.md#vs-code.
+os/linux/debian/vscode/settings.json|$HOME/.var/app/com.visualstudio.code/config/Code/User/settings.json
 # Dropbox at login; see os/linux/debian/debian-apps.md#dropbox.
 os/linux/debian/dropboxd.desktop|$HOME/.config/autostart/dropboxd.desktop

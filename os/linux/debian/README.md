@@ -21,6 +21,7 @@ debian-workstation            → layers/shared-terminal → ~/.config/starship.
 │                             → ~/.config/quickshell/bar
 │                             → ~/.config/autostart/quickshell-bar.desktop
 │                             → ~/.local/share/applications/quickshell-bar.desktop
+│                             → ~/.var/app/com.visualstudio.code/config/Code/User/settings.json
 └── debian-sway               → Sway sobre Wayland (opcional) + layers/debian-kitty, layers/debian-fuzzel
 ```
 
