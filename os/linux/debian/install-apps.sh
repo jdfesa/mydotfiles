@@ -31,6 +31,8 @@ packages=(
   fuzzel     # application launcher, configured in os/linux/wayland/fuzzel
   quickshell # Plasma top bar; Debian 13 only has it in backports, see below
   flameshot  # screenshots with Super+Shift+S, configured by os/linux/kde/setup-flameshot.sh
+  # PHP for Neovim and VS Code, with the extensions Composer projects usually need
+  php-cli php-curl php-mbstring php-sqlite3 php-xml php-zip composer
   flatpak    # installs the Flathub apps below
   plasma-discover-backend-flatpak # Discover updates the Flathub apps too
   # Build the Rounded Corners effect, see build-rounded-corners.sh

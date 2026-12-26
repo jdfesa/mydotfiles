@@ -29,5 +29,8 @@ os/linux/kde/quickshell-bar.desktop|$HOME/.local/share/applications/quickshell-b
 # VS Code from Flathub, which reads its settings inside its own folder; see
 # os/linux/debian/debian-apps.md#vs-code.
 os/linux/debian/vscode/settings.json|$HOME/.var/app/com.visualstudio.code/config/Code/User/settings.json
+# Its launcher adds this folder to PATH, so extensions find the system's PHP.
+os/linux/debian/vscode/host-command|$HOME/.var/app/com.visualstudio.code/data/node_modules/bin/php
+os/linux/debian/vscode/host-command|$HOME/.var/app/com.visualstudio.code/data/node_modules/bin/composer
 # Dropbox at login; see os/linux/debian/debian-apps.md#dropbox.
 os/linux/debian/dropboxd.desktop|$HOME/.config/autostart/dropboxd.desktop

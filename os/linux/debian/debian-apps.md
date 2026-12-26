@@ -20,16 +20,17 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 4 | Fuzzel (lanzador de aplicaciones), Flameshot (capturas) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
 | 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
-| 7 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
-| 8 | MarkText (editor de Markdown), Obsidian (bóveda de notas), VS Code (editor de código) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
-| 9 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 10 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 11 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
-| 12 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
-| 13 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
-| 14 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
-| 15 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
-| 16 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
+| 7 | PHP, sus extensiones y Composer | APT | [`install-apps.sh`](#apt-packages) |
+| 8 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
+| 9 | MarkText (editor de Markdown), Obsidian (bóveda de notas), VS Code (editor de código) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
+| 10 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 11 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 12 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 13 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
+| 14 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
+| 15 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
+| 16 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
+| 17 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -136,7 +137,11 @@ Ve la carpeta personal y los discos montados, pero no `/tmp`, y corre aislado de
 - Las extensiones no ven los programas de `/usr/bin` del sistema, sino los del paquete, que
   trae Git, Python y GCC. Para otro lenguaje se agrega su extensión de Flathub, como
   explica su [guía](https://github.com/flathub/com.visualstudio.code#support-for-language-extension).
-  PHP no tiene una para este entorno; ver la [tarea pendiente](../../../TODO.md#desktop-trial).
+- PHP y Composer sí son los del sistema, porque Flathub no tiene una extensión de PHP para
+  este entorno. El perfil enlaza [`host-command`](vscode/host-command) con esos dos nombres
+  en una carpeta que VS Code agrega a su `PATH`, así que el editor marca los errores de
+  sintaxis sin más ajustes. Una extensión que le pase a PHP un archivo de `/tmp` falla: el
+  sistema no ve el `/tmp` del paquete.
 - No hay un comando `code`: desde un terminal se abre una carpeta con
   `flatpak run com.visualstudio.code .`.
 
