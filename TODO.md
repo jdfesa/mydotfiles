@@ -122,6 +122,17 @@ los ADR.
   - Cierre: la carpeta sincroniza en los dos sentidos sin intervención, sobrevive a un
     reinicio, y la instalación y la configuración están documentadas sin datos privados.
 
+- [ ] **Instalar Neovim en Debian con los diagnósticos de PHP.**
+  - Alcance: Neovim con la [configuración compartida](shared/nvim/README.md) y el PHP del
+    sistema. Es el editor previsto para PHP; [VS Code](os/linux/debian/debian-apps.md#vs-code)
+    ya lo usa y queda como apoyo.
+  - Motivo: Neovim no está instalado en Debian ni enlazado en sus perfiles. La
+    configuración [requiere la 0.11 o superior](shared/nvim/docs/RESTORE.md) y Debian 13 trae
+    la 0.10.4, así que hace falta el release oficial.
+  - Cierre: la instalación está en el inventario, el perfil enlaza la configuración y un
+    error de sintaxis en un archivo de prueba aparece con
+    [Intelephense](shared/nvim/README.md#php-diagnostics).
+
 - [x] **Redondear las ventanas de Plasma y marcar la activa.**
   - Resultado: [esquinas redondeadas y borde violeta](os/linux/kde/README.md#window-corners)
     en la ventana activa, gris tenue en las demás, también en mosaico.

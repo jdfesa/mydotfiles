@@ -1,0 +1,3 @@
+#!/bin/sh
+# Runs the system's command from VS Code's sandbox. The link's name picks the command.
+exec /app/bin/host-spawn "$(basename "$0")" "$@"

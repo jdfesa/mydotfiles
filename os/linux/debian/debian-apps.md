@@ -20,16 +20,17 @@ Verificado en Debian 13 (KDE Plasma, amd64).
 | 4 | Fuzzel (lanzador de aplicaciones), Flameshot (capturas) | APT | [`install-apps.sh`](#apt-packages) |
 | 5 | Quickshell (barra superior de Plasma) | APT, `trixie-backports` | [`install-apps.sh`](#apt-packages) |
 | 6 | Paquetes para compilar Rounded Corners | APT | [`install-apps.sh`](#apt-packages) |
-| 7 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
-| 8 | MarkText (editor de Markdown), Obsidian (bóveda de notas) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
-| 9 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
-| 10 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
-| 11 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
-| 12 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
-| 13 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
-| 14 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
-| 15 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
-| 16 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
+| 7 | PHP, sus extensiones y Composer | APT | [`install-apps.sh`](#apt-packages) |
+| 8 | Flatpak y su integración con Discover | APT | [`install-apps.sh`](#apt-packages) |
+| 9 | MarkText (editor de Markdown), Obsidian (bóveda de notas), VS Code (editor de código) | Flathub, para el usuario | [`install-apps.sh`](#flathub-apps) |
+| 10 | GitHub CLI | release oficial en `~/.local` | [GitHub CLI](#github-cli) |
+| 11 | Kitty ≥ 0.49 | release oficial en `~/.local` | [Kitty](#kitty) |
+| 12 | MesloLGM Nerd Font Mono | release oficial en `~/.local` | [Font](#font) |
+| 13 | Krohnkite (mosaico de ventanas de Plasma) | release oficial en `~/.local` | [Krohnkite](#krohnkite) |
+| 14 | Gruvbox Plus (íconos) | release oficial en `~/.local` | [Gruvbox Plus](#gruvbox-plus) |
+| 15 | Rounded Corners (efecto de KWin) | código fuente, compilado como `.deb` | [Rounded Corners](#rounded-corners) |
+| 16 | Apple Cursor (cursor de macOS) | release oficial en `~/.icons` | [Apple Cursor](#apple-cursor) |
+| 17 | Dropbox | release oficial en `~/.dropbox-dist` | [Dropbox](#dropbox) |
 
 Después se aplica la [configuración](#configuration).
 
@@ -73,7 +74,7 @@ aplicación, el script lo avisa y termina bien. A mano:
 
 ```bash
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user flathub com.github.marktext.marktext md.obsidian.Obsidian
+flatpak install --user flathub com.github.marktext.marktext md.obsidian.Obsidian com.visualstudio.code
 flatpak list --app
 ```
 
@@ -112,6 +113,41 @@ carpeta personal y los discos montados en `/media`, `/mnt` y `/run/media`.
 
 Las notas no están en este repositorio: después de instalarlo se abre la carpeta de la
 bóveda con *Open folder as vault*. [`setup-dock.sh`](../kde/setup-dock.sh) lo ancla al dock.
+
+### VS Code
+
+[Editor de código](https://code.visualstudio.com) de Microsoft, gratuito, pero con licencia
+propietaria. Instalado en la versión 1.151.1. Ocupa unos 980 MB, más
+1,8 GB del entorno de desarrollo de Flatpak. Se prefiere el paquete de Flathub al `.deb` de
+Microsoft porque ese paquete agrega un repositorio de terceros a APT, y el `.tar.gz` oficial
+no se actualiza solo.
+Flathub no lo marca como verificado por Microsoft, pero su
+[manifiesto](https://github.com/flathub/com.visualstudio.code) descarga el `.deb` oficial
+y comprueba su SHA-256.
+
+El perfil `debian-kde` enlaza su [configuración](vscode/settings.json) en
+`~/.var/app/com.visualstudio.code/config/Code/User/settings.json`: la fuente del terminal y
+el zsh del sistema. VS Code escribe en ese mismo archivo lo que se cambia desde *Settings*,
+así que esos cambios aparecen en `git status`.
+
+Ve la carpeta personal y los discos montados, pero no `/tmp`, y corre aislado del sistema:
+
+- El terminal integrado abre el zsh del sistema con `host-spawn`, así que tiene las mismas
+  herramientas que Kitty.
+- Las extensiones no ven los programas de `/usr/bin` del sistema, sino los del paquete, que
+  trae Git, Python y GCC. Para otro lenguaje se agrega su extensión de Flathub, como
+  explica su [guía](https://github.com/flathub/com.visualstudio.code#support-for-language-extension).
+- PHP y Composer sí son los del sistema, porque Flathub no tiene una extensión de PHP para
+  este entorno. El perfil enlaza [`host-command`](vscode/host-command) con esos dos nombres
+  en una carpeta que VS Code agrega a su `PATH`, así que el editor marca los errores de
+  sintaxis sin más ajustes. Una extensión que le pase a PHP un archivo de `/tmp` falla: el
+  sistema no ve el `/tmp` del paquete.
+- No hay un comando `code`: desde un terminal se abre una carpeta con
+  `flatpak run com.visualstudio.code .`.
+
+No cambia con qué programa se abren los archivos: solo se asocia con los `.code-workspace`.
+Para quitarlo con sus datos:
+`flatpak uninstall --user --delete-data com.visualstudio.code`.
 
 ## Manual Installs
 
