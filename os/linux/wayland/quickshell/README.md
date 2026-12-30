@@ -29,7 +29,7 @@ Cada bloque tiene su archivo:
 | [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo y con un `!` al lado, conectado pero sin internet | su panel | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
-| [`Updates`](bar/Updates.qml) | actualizaciones de APT pendientes | abre Discover | abre Discover | |
+| [`Updates`](bar/Updates.qml) | cuántos paquetes de APT y Flatpak tienen una actualización pendiente; con un `!`, APT falló | lista con la versión instalada y la nueva | busca actualizaciones | |
 | [`Weather`](bar/Weather.qml) | temperatura y, si se espera, lluvia de las próximas dos horas | su panel | pronóstico en el navegador | |
 | [`Clock`](bar/Clock.qml) | fecha y hora | su calendario | su calendario | |
 
@@ -141,6 +141,24 @@ el del centro de la pantalla, sin apagar todos los demás; por eso
 
 ```bash
 quickshell -c bar ipc call powerMode next
+```
+
+La lista de actualizaciones ([`Updates`](bar/Updates.qml)) muestra cada paquete con la
+versión instalada y la nueva, como el bloque de Homebrew de la
+[barra de macOS](../../../macos/sketchybar/README.md#homebrew). Un clic en un paquete abre su
+actualización en una ventana de Kitty, y *Upgrade all* los actualiza todos. Flatpak siempre
+pide confirmación. APT pide la contraseña; en un solo paquete no pregunta nada más, salvo que
+el cambio incluya otros. Al terminar, la cuenta se actualiza sola. *new build* indica la misma
+versión compilada otra vez, algo común en los componentes de Flatpak.
+
+[`Packages`](bar/Packages.qml) lee la cuenta cada diez minutos: en APT, de las listas que
+Debian descarga una vez por día; en Flatpak, de Flathub o, sin conexión, de lo último que
+descargó. El clic derecho descarga antes las listas de APT con PackageKit, que no pide
+contraseña, y muestra `…` mientras tanto. Para releer la cuenta después de actualizar desde
+otra terminal o desde Discover:
+
+```bash
+quickshell -c bar ipc call updates list
 ```
 
 Las notificaciones ([`Notifications`](bar/Notifications.qml)) aparecen debajo del
