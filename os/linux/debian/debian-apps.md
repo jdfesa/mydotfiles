@@ -78,9 +78,10 @@ flatpak install --user flathub com.github.marktext.marktext md.obsidian.Obsidian
 flatpak list --app
 ```
 
-Se actualizan desde Discover, junto con el resto del sistema, o con `flatpak update`. Si
-Flatpak se acaba de instalar, las aplicaciones aparecen en los menús después de cerrar la
-sesión y volver a entrar.
+Se actualizan desde la [barra superior](../wayland/quickshell/README.md#layout) o desde
+Discover, junto con el resto del sistema, o con `flatpak update`. Si Flatpak se acaba de
+instalar, las aplicaciones aparecen en los menús después de cerrar la sesión y volver a
+entrar.
 
 ### MarkText
 
