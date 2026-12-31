@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell.Services.Pipewire
 
-// Click: level slider. Double click: mute. Wheel: 5% per step.
+// Click: open or close the level slider. Double click: mute. Wheel: 5% per step.
 // Right click: device menu.
 Block {
     id: root
@@ -13,6 +13,8 @@ Block {
         if (mouse.button === Qt.RightButton) {
             level.visible = false;
             Menus.toggle(menu);
+        } else if (level.visible) {
+            level.visible = false;
         } else {
             Menus.close();
             level.show();
