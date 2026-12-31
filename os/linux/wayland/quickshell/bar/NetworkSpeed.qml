@@ -1,12 +1,21 @@
 import QtQuick
 import org.kde.ksysguard.sensors as Sensors
 
-// Download over upload, in bits per second.
+// Download over upload, in bits per second. Click: the traffic panel.
 Block {
+    id: root
+
+    onClicked: Menus.toggle(panel)
+
+    NetworkSpeedPanel {
+        id: panel
+        anchor.item: root
+    }
+
     function human(bits: real): string {
-        const [unit, size] = bits >= 1e9 ? ["G", 1e9] : bits >= 1e6 ? ["M", 1e6] : ["k", 1e3];
+        const [value, unit] = panel.scaled(bits);
         // Fixed width, so the blocks next to it do not move.
-        return (Math.round(bits / size) + unit).padEnd(4);
+        return (Math.round(value) + unit).padEnd(4);
     }
 
     Sensors.Sensor {

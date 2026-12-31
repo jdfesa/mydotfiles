@@ -19,7 +19,7 @@ Cada bloque tiene su archivo:
 | [`Desktops`](bar/Desktops.qml) | [escritorios virtuales](../../kde/README.md#virtual-desktops) con ventanas, y el actual | va a ese escritorio | va a ese escritorio | |
 | [`FrontApp`](bar/FrontApp.qml) | ícono de la ventana activa | | | |
 | [`Microphone`](bar/Microphone.qml) | entrada y nivel, sobre la salida | silencia el micrófono | dispositivos de audio | nivel ±5 % |
-| [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | | | |
+| [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | su panel | su panel | |
 | [`Countdown`](bar/Countdown.qml) | ciclos *Sit/Stand* y temporizadores | menú | menú | |
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
@@ -52,6 +52,13 @@ modelo, la frecuencia, el uso total, cada núcleo lógico con su uso y temperatu
 carga promedio; los sensores de cada núcleo solo se leen con el panel abierto. Se
 cierran con un clic fuera del panel. btop queda para la terminal; ver
 [Btop](../../../../shared/btop/README.md#debian).
+
+El panel de tráfico ([`NetworkSpeedPanel`](bar/NetworkSpeedPanel.qml)) usa el mismo aspecto
+y suma la bajada y la subida de todas las conexiones: la velocidad actual, el pico de los
+últimos tres minutos, el total desde que arrancó el equipo y un gráfico con la bajada hacia
+arriba y la subida hacia abajo. Cada mitad del gráfico tiene su propia escala, la de su
+pico. No separa el tráfico por aplicación, porque leerlo requiere permisos de
+administrador.
 
 El panel de red ([`NetworkMenu`](bar/NetworkMenu.qml)) muestra la conexión en uso y sus
 datos: velocidad del enlace, IPv4 e IPv6, puerta de enlace, DNS, interfaz y MAC; en Wi-Fi
