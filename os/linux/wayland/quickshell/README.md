@@ -19,7 +19,7 @@ Cada bloque tiene su archivo:
 | [`Desktops`](bar/Desktops.qml) | [escritorios virtuales](../../kde/README.md#virtual-desktops) con ventanas, y el actual | va a ese escritorio | va a ese escritorio | |
 | [`FrontApp`](bar/FrontApp.qml) | ícono de la ventana activa | | | |
 | [`Microphone`](bar/Microphone.qml) | entrada y nivel, sobre la salida | silencia el micrófono | dispositivos de audio | nivel ±5 % |
-| [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | | | |
+| [`NetworkSpeed`](bar/NetworkSpeed.qml) | bajada y subida, en bits por segundo | su panel | su panel | |
 | [`Countdown`](bar/Countdown.qml) | ciclos *Sit/Stand* y temporizadores | menú | menú | |
 | [`Media`](bar/Media.qml) | artista, título y avance | reproduce o pausa | pista siguiente | |
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
@@ -52,6 +52,21 @@ modelo, la frecuencia, el uso total, cada núcleo lógico con su uso y temperatu
 carga promedio; los sensores de cada núcleo solo se leen con el panel abierto. Se
 cierran con un clic fuera del panel. btop queda para la terminal; ver
 [Btop](../../../../shared/btop/README.md#debian).
+
+El panel de tráfico ([`NetworkSpeedPanel`](bar/NetworkSpeedPanel.qml)) usa el mismo aspecto
+y suma la bajada y la subida de todas las conexiones: la velocidad actual, el pico de los
+últimos tres minutos, el total desde que arrancó el equipo y un gráfico con la bajada hacia
+arriba y la subida hacia abajo. Cada mitad del gráfico tiene su propia escala, la de su
+pico.
+
+Debajo están los cinco programas que más datos movieron desde que se abrió el panel, con su
+bajada y subida actuales. Los procesos con el mismo nombre se suman, y lo que se ejecuta en
+una terminal aparece con su nombre, como `curl`, no como Kitty. Los datos son los del
+Monitor del sistema de Plasma: `ksgrd_network_helper`, de `libksysguard-bin`, captura los
+paquetes sin `sudo` y solo funciona con el panel abierto. No ve los procesos de otros
+usuarios, como las descargas de APT, que solo cuentan en el total. Un programa que solo se
+conecta con el propio equipo, como un servidor local, se omite con los datos de `ss`; si
+además usa la red, su cifra suma las dos cosas.
 
 El panel de red ([`NetworkMenu`](bar/NetworkMenu.qml)) muestra la conexión en uso y sus
 datos: velocidad del enlace, IPv4 e IPv6, puerta de enlace, DNS, interfaz y MAC; en Wi-Fi
