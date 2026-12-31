@@ -25,7 +25,7 @@ Cada bloque tiene su archivo:
 | [`Sessions`](bar/Sessions.qml) | sesiones de Claude Code, Codex y OpenCode en terminales | | | |
 | [`Meters`](bar/Meters.qml) | disco, GPU, RAM y CPU | su panel | su panel | |
 | [`Tray`](bar/Tray.qml) | íconos de aplicaciones en segundo plano; en Dropbox, el estado de la sincronización | abre la aplicación; en Dropbox, su panel | menú de la aplicación | la que defina la aplicación |
-| [`Volume`](bar/Volume.qml) | volumen de la salida | control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
+| [`Volume`](bar/Volume.qml) | volumen de la salida | abre o cierra el control de volumen; doble clic, silencia | dispositivos de audio | volumen ±5 % |
 | [`Network`](bar/Network.qml) | cable, Wi-Fi con su señal, el celular por USB o sin conexión; en amarillo y con un `!` al lado, conectado pero sin internet | su panel | ajustes de red | |
 | [`PowerMode`](bar/PowerMode.qml) | modo de energía: ahorro (hoja), equilibrado (balanza) o rendimiento (velocímetro) | elige el modo | elige el modo | |
 | [`DoNotDisturb`](bar/DoNotDisturb.qml) | No molestar de Plasma y notificaciones sin leer | lo activa o desactiva | historial de notificaciones | |
@@ -137,8 +137,9 @@ archivos de `.obsidian/` se omiten porque Obsidian los reescribe todo el tiempo.
 
 El control de nivel ([`LevelPopup`](bar/LevelPopup.qml)) aparece debajo del volumen o
 del micrófono ante cualquier cambio, también con las teclas multimedia, y se cierra a
-los dos segundos si el puntero no está encima. Reemplaza los carteles que Plasma
-muestra en el centro de la pantalla. Para recuperarlos:
+los dos segundos si el puntero no está encima; el del volumen, también con otro clic en su
+ícono. Reemplaza los carteles que Plasma muestra en el centro de la pantalla. Para
+recuperarlos:
 
 ```bash
 for key in VolumeOsd MuteOsd MicrophoneSensitivityOsd; do
