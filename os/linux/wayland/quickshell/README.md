@@ -57,8 +57,16 @@ El panel de tráfico ([`NetworkSpeedPanel`](bar/NetworkSpeedPanel.qml)) usa el m
 y suma la bajada y la subida de todas las conexiones: la velocidad actual, el pico de los
 últimos tres minutos, el total desde que arrancó el equipo y un gráfico con la bajada hacia
 arriba y la subida hacia abajo. Cada mitad del gráfico tiene su propia escala, la de su
-pico. No separa el tráfico por aplicación, porque leerlo requiere permisos de
-administrador.
+pico.
+
+Debajo están los cinco programas que más datos movieron desde que se abrió el panel, con su
+bajada y subida actuales. Los procesos con el mismo nombre se suman, y lo que se ejecuta en
+una terminal aparece con su nombre, como `curl`, no como Kitty. Los datos son los del
+Monitor del sistema de Plasma: `ksgrd_network_helper`, de `libksysguard-bin`, captura los
+paquetes sin `sudo` y solo funciona con el panel abierto. No ve los procesos de otros
+usuarios, como las descargas de APT, que solo cuentan en el total. Un programa que solo se
+conecta con el propio equipo, como un servidor local, se omite con los datos de `ss`; si
+además usa la red, su cifra suma las dos cosas.
 
 El panel de red ([`NetworkMenu`](bar/NetworkMenu.qml)) muestra la conexión en uso y sus
 datos: velocidad del enlace, IPv4 e IPv6, puerta de enlace, DNS, interfaz y MAC; en Wi-Fi
